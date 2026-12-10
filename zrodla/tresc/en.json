@@ -64,7 +64,7 @@
     "cta": "Let’s talk"
   },
   "hero": {
-    "tytul": "We check every property before anyone signs.",
+    "tytul": "We check every property **before anyone signs.**",
     "lede": "Land and mortgage register, encumbrances, inheritance status, arrears to the owners’ association, floor area against the documents. We check all of it and give the buyer the findings in writing.",
     "przycisk_sprzedaje": "I’m selling a property",
     "przycisk_kupuje": "I’m buying a property",
@@ -114,7 +114,7 @@
   },
   "porownanie": {
     "kicker": "Why it matters",
-    "tytul": "The biggest financial decision of your life. Made on the strength of a dozen or so photos.",
+    "tytul": "The biggest financial decision of your life. **Made on the strength of a dozen or so photos.**",
     "lede": "A listing shows what you can see. The documents tell you the rest: entries in the land and mortgage register, resolutions of the owners’ association, differences in floor area and unfinished inheritance matters.",
     "wskazowka": "Drag the line across the illustration to see what a listing usually leaves out.",
     "ogloszenie": {
@@ -159,7 +159,7 @@
   },
   "uslugi": {
     "kicker": "Services",
-    "tytul": "Four services. Each one starts with the documents.",
+    "tytul": "Four services. **Each one starts with the documents.**",
     "dla_kogo": "For",
     "wynagrodzenie": "Fee",
     "licznik": "Service {n} of {m}",
@@ -216,7 +216,7 @@
   },
   "raport": {
     "kicker": "Verification Report",
-    "tytul": "A document you can put on the table and show your family.",
+    "tytul": "A document you can put on the table **and show your family.**",
     "lede": "The report is analytical: it sets out facts established from documents and sources, compares them and analyses them. Every finding states its source and the date and time it was checked. The buyer receives the report in print, in a folder, before signing the preliminary agreement. We deliver the report within 5 working days of your order. If an office or a housing cooperative takes longer to issue a document, we note this in the report and send a supplement.",
     "czym_nie_jest_aria": "What the report is not",
     "czym_nie_jest": [
@@ -291,7 +291,7 @@
   },
   "krakow": {
     "kicker": "Kraków and the surrounding area",
-    "tytul": "Here, a listing won’t tell you everything.",
+    "tytul": "Here, **a listing won’t tell you everything.**",
     "lede": "The Kraków market has its own pitfalls. Besides the land register and the owners’ association’s documents, we check things that in this region can change a property’s value or a buyer’s plans.",
     "karty": [
       {
@@ -322,7 +322,7 @@
   },
   "proces": {
     "kicker": "How we work",
-    "tytul": "Five stages, from the first conversation to the notarial deed.",
+    "tytul": "Five stages, **from the first conversation to the notarial deed.**",
     "lede": "Nothing is signed at the first meeting. We leave the agreement with you to read at your own pace.",
     "kroki": [
       {
@@ -388,7 +388,7 @@
   },
   "sprawy": {
     "kicker": "Difficult cases",
-    "tytul": "Difficult cases. Clean transactions.",
+    "tytul": "Difficult cases. **Clean transactions.**",
     "lede": "These cases can be seen through to the end. They take months of work on documents, conversations with people in a difficult situation, and patience.",
     "akapity": [
       "We start by establishing the legal and factual position. We set out for you in writing what needs to be done, in what order and how long it may take. This stage is priced separately, and you can stop there if you wish."
@@ -406,7 +406,7 @@
   },
   "o_nas": {
     "kicker": "About us",
-    "tytul": "For years, we were not allowed to take anything on trust.",
+    "tytul": "For years, we were not allowed to **take anything on trust.**",
     "lede": "We worked where every document had to be read to the end and every piece of information confirmed from an independent source. Other people’s affairs depended on how thorough we were. We have brought the same method to property transactions.",
     "zdjecie_alt": "Michał Lewandowski and Agata Ceglińska, owners of AM Nieruchomości",
     "osoby": [
@@ -448,7 +448,7 @@
   },
   "obszar": {
     "kicker": "Where we work",
-    "tytul": "Kraków and the four counties around it.",
+    "tytul": "Kraków **and the four counties around it.**",
     "lede": "We work without a fixed office: we meet at the property, at your place or wherever suits you. That way we can go wherever the case is.",
     "grupy": [
       {
@@ -537,7 +537,7 @@
   },
   "faq": {
     "kicker": "Rules and FAQ",
-    "tytul": "Rules, regulations and answers to common questions.",
+    "tytul": "Rules, regulations **and answers to common questions.**",
     "lede": "We operate within Polish law on real estate management, personal data protection, consumer rights, and anti-money laundering and counter-terrorist financing.",
     "widoczne": 5,
     "wiecej": "More questions ({n})",
@@ -628,7 +628,7 @@
   },
   "kontakt": {
     "kicker": "Contact",
-    "tytul": "Let’s start with a conversation.",
+    "tytul": "Let’s start **with a conversation.**",
     "lede": "Just describe your situation briefly. We will call or write back and arrange a meeting. The first conversation is without obligation.",
     "przycisk_telefon": "Phone",
     "przycisk_email": "E-mail",

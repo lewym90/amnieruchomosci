@@ -50,13 +50,14 @@ amnieruchomosci/
 │   ├── strona_tagi.py        ← filtry szablonów → apps/strona/templatetags/strona.py
 │   ├── szablony/strona/      ← szablony Django → apps/strona/templates/strona/
 │   │   ├── glowna.html       ← cała strona (head, nawigacja, pętla sekcji, stopka, okna)
-│   │   ├── sekcje/*.html     ← po jednym pliku na sekcję + _rzut.html, _pytanie.html
+│   │   ├── sekcje/*.html     ← po jednym pliku na sekcję + _fasada.html (rysunek w hero), _pytanie.html
 │   │   ├── stopka.html, okna.html
 │   │   └── sw.js             ← service worker (szablon)
 │   ├── tresc/
 │   │   ├── wspolne.json      ← dane firmy, adresy programu, układ sekcji, języki, zdjęcia
 │   │   └── pl.json, en.json, uk.json  ← CAŁA treść strony, po jednym pliku na język
 │   └── statyczne/strona/     ← css/strona.css, js/strona.js, img/, fonty/ → apps/strona/static/strona/
+├── narzedzia/fasada.py      ← generuje sekcje/_fasada.html (rysunek kamienicy w hero); uruchamiać tylko przy zmianie rysunku
 ├── index.html, en/, uk/, static/, manifest.webmanifest, sw.js  ← WYNIK budowania (nie edytować)
 └── docs/PRZEKAZANIE-MOJA-AGENCJA.md  ← ten plik
 ```
@@ -75,7 +76,7 @@ zamienia:
 | zapis | wynik |
 |---|---|
 | `==tekst==` | wyróżnienie `<mark>` (używane w ilustracji „Dokumenty”) |
-| `**tekst**` | pogrubienie |
+| `**tekst**` | wyróżnienie; w tytułach sekcji (h1, h2) wyświetla się kursywą w jaśniejszym złocie |
 | `[tekst](#kotwica)` | link do części strony |
 | `[tekst](okno:rodo)` | przycisk otwierający okno: `rodo`, `aml`, `cookies`, `nota` |
 | `[tekst](https://…)` | link zewnętrzny |
