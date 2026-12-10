@@ -806,6 +806,7 @@
         }
       ],
       "formularz_program": "Dane z formularza trafiają bezpośrednio do programu, w którym prowadzimy sprawy biura, i są tam przechowywane przez okres wskazany wyżej.",
+      "formularz_strona": "Dane z formularza są zapisywane na serwerze tej strony, a biuro dostaje o nich powiadomienie e-mailem. Przechowujemy je przez okres wskazany wyżej.",
       "formularz_poczta": "Formularz nie zapisuje danych na serwerze strony. Po wypełnieniu przygotowuje wiadomość e-mail, którą wysyłają Państwo samodzielnie z własnego programu pocztowego.",
       "poza_eog": "Jeżeli którykolwiek dostawca przetwarza dane poza Europejskim Obszarem Gospodarczym, należy to tu wskazać wraz z podstawą przekazania."
     },
