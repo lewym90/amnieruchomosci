@@ -1,0 +1,31 @@
+AM NIERUCHOMOŚCI – STRONA DO WGRANIA NA HOSTING
+================================================
+
+CZEGO POTRZEBUJE HOSTING
+- PHP w wersji 7.4 lub nowszej (najlepiej 8.x) – ma to praktycznie każdy hosting w Polsce.
+- Nie trzeba bazy danych. Wszystko jest w plikach (katalog „dane”).
+
+JAK WGRAĆ
+1. Zaloguj się do panelu hostingu i otwórz „Menedżer plików” (File Manager).
+2. Wejdź do katalogu domeny (zwykle „public_html” albo „domains/twojadomena.pl/public_html”).
+   Usuń z niego domyślną stronę hostingu (np. index.html), jeśli jest.
+3. Wgraj plik am-nieruchomosci-hosting.zip i wybierz „Rozpakuj” (Extract).
+   Po rozpakowaniu w katalogu domeny mają być bezpośrednio: index.php, api.php, panel, static, dane…
+4. Usuń plik ZIP z serwera.
+5. Otwórz adres strony w przeglądarce – strona działa.
+
+PANEL EDYCJI
+- Adres: twojadomena.pl/panel/
+- Hasło: dostałeś je razem z tym plikiem. Zmienisz je w panelu: Ustawienia → Zmiana hasła.
+- Po zalogowaniu wracasz na stronę. Klikasz dowolny tekst i poprawiasz go na miejscu
+  (Enter = zapisz). Na dole jest pasek: Układ, Dane firmy, Oferty, Zapytania,
+  Wszystkie teksty, Historia, Ustawienia, Pomoc.
+
+WAŻNE
+- Strona startuje jako niewidoczna dla Google. Włączysz to w panelu (Ustawienia → Strona publiczna)
+  dopiero po rejestracji firmy i uzupełnieniu „Dane firmy”.
+- Formularz kontaktowy zapisuje zapytania w panelu (Zapytania) i wysyła powiadomienie na e-mail
+  wpisany w „Dane firmy”.
+- Raz w miesiącu: Ustawienia → Pobierz kopię danych (plik zostaw u siebie).
+- Kiedy hosting pozwala włączyć bezpłatny certyfikat SSL (Let's Encrypt) – włącz go,
+  żeby strona działała pod https://.

@@ -812,6 +812,7 @@
         }
       ],
       "formularz_program": "Data from the form goes directly to the software we use to run the agency’s cases and is kept there for the period stated above.",
+      "formularz_strona": "Form data is stored on this website’s server, and the office receives an e-mail notification about it. We keep it for the period stated above.",
       "formularz_poczta": "The form does not store any data on the website’s server. Once completed, it prepares an e-mail which you send yourself from your own e-mail program.",
       "poza_eog": "If any provider processes data outside the European Economic Area, this must be stated here together with the legal basis for the transfer."
     },

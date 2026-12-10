@@ -1,0 +1,1 @@
+<div class="ticker" aria-hidden="true"<?= sek('pasek') ?>><div class="tk-track"<?= li('pasek.lista') ?>><?php foreach ($t['pasek']['lista'] as $i => $p): ?><span<?= el("pasek.lista.$i") ?><?= ed("pasek.lista.$i") ?>><?= h($p) ?></span><i></i><?php endforeach; ?><?php foreach ($t['pasek']['lista'] as $p): ?><span><?= h($p) ?></span><i></i><?php endforeach; ?></div></div>
