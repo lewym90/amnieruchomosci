@@ -5,7 +5,7 @@ Ten sam plik trafia do Mojej Agencji jako `apps/strona/templatetags/strona.py`
 
 Lekki zapis w treściach (żeby w panelu nie trzeba było pisać HTML):
     ==tekst==          wyróżnienie (<mark>)
-    **tekst**          pogrubienie
+    **tekst**          wyróżnienie (w h1 i h2: kursywa w złocie)
     [tekst](#kotwica)  link do części strony
     [tekst](okno:id)   przycisk otwierający okno (rodo, aml, cookies, nota)
     [tekst](https://…) link zewnętrzny
