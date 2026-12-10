@@ -31,9 +31,9 @@
 <meta name="apple-mobile-web-app-title" content="AM Nieruchomości">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<link rel="preload" href="/amnieruchomosci/static/strona/fonty/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/amnieruchomosci/static/strona/fonty/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/amnieruchomosci/static/strona/fonty/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/amnieruchomosci/static/strona/css/strona.css?v=37a55d592c">
+<link rel="stylesheet" href="/amnieruchomosci/static/strona/css/strona.css?v=d98ee1fb0a">
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("am-seen"))document.documentElement.classList.add("seen");else sessionStorage.setItem("am-seen","1")}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "AM Nieruchomości", "url": "https://lewym90.github.io/amnieruchomosci/", "description": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy od strony prawnej i faktycznej, a wynik przekazujemy kupującemu na piśmie. Sprzedaż, najem, sprawy spadkowe i nieuregulowany stan prawny.", "image": "https://lewym90.github.io/amnieruchomosci/static/strona/img/og.jpg", "logo": "https://lewym90.github.io/amnieruchomosci/static/strona/img/logo.webp", "areaServed": [{"@type": "City", "name": "Kraków"}, {"@type": "AdministrativeArea", "name": "Powiat krakowski"}, {"@type": "AdministrativeArea", "name": "Powiat wielicki"}, {"@type": "AdministrativeArea", "name": "Powiat myślenicki"}, {"@type": "AdministrativeArea", "name": "Powiat bocheński"}], "knowsLanguage": ["pl", "en", "uk"]}</script>
 </head>
@@ -62,32 +62,33 @@
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
-  <canvas id="plan" aria-hidden="true"></canvas>
-  <svg class="plan-svg" viewBox="-4 -10 116 84" aria-hidden="true" focusable="false"><defs><linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8A44D" stop-opacity="0"/><stop offset="1" stop-color="#C8A44D" stop-opacity=".12"/></linearGradient></defs><g class="scan"><rect x="-6" y="-14" width="118" height="10" fill="url(#scanG)"/><line x1="-6" y1="-4" x2="112" y2="-4" stroke="#E6CE94" stroke-opacity=".85" stroke-width=".2"/></g><line class="pw" pathLength="1" x1="0" y1="0" x2="100" y2="0" style="animation-delay:0.00s;animation-duration:0.36s"/><line class="pw" pathLength="1" x1="100" y1="0" x2="100" y2="70" style="animation-delay:0.36s;animation-duration:0.25s"/><line class="pw" pathLength="1" x1="100" y1="70" x2="0" y2="70" style="animation-delay:0.62s;animation-duration:0.36s"/><line class="pw" pathLength="1" x1="0" y1="70" x2="0" y2="0" style="animation-delay:0.98s;animation-duration:0.25s"/><line class="pw" pathLength="1" x1="40" y1="0" x2="40" y2="26" style="animation-delay:1.23s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="40" y1="34" x2="40" y2="70" style="animation-delay:1.32s;animation-duration:0.13s"/><line class="pw" pathLength="1" x1="40" y1="40" x2="60" y2="40" style="animation-delay:1.46s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="68" y1="40" x2="100" y2="40" style="animation-delay:1.53s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="72" y1="40" x2="72" y2="56" style="animation-delay:1.64s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="72" y1="63" x2="72" y2="70" style="animation-delay:1.70s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="0" y1="48" x2="12" y2="48" style="animation-delay:1.73s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="20" y1="48" x2="28" y2="48" style="animation-delay:1.77s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="28" y1="48" x2="28" y2="70" style="animation-delay:1.80s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="60" y1="0" x2="60" y2="14" style="animation-delay:1.88s;animation-duration:0.12s"/><line class="pw" pathLength="1" x1="60" y1="22" x2="60" y2="40" style="animation-delay:1.93s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="8" y1="0" x2="30" y2="0" style="animation-delay:1.99s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="8" y1="1.4" x2="30" y2="1.4" style="animation-delay:1.99s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="48" y1="0" x2="56" y2="0" style="animation-delay:2.07s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="48" y1="1.4" x2="56" y2="1.4" style="animation-delay:2.07s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="74" y1="0" x2="94" y2="0" style="animation-delay:2.10s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="74" y1="1.4" x2="94" y2="1.4" style="animation-delay:2.10s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="100" y1="10" x2="100" y2="32" style="animation-delay:2.18s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="98.6" y1="10" x2="98.6" y2="32" style="animation-delay:2.18s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="100" y1="48" x2="100" y2="62" style="animation-delay:2.26s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="98.6" y1="48" x2="98.6" y2="62" style="animation-delay:2.26s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="0" y1="14" x2="0" y2="34" style="animation-delay:2.31s;animation-duration:0.12s"/><line class="pg" pathLength="1" x1="1.4" y1="14" x2="1.4" y2="34" style="animation-delay:2.31s;animation-duration:0.12s"/><path class="pa" d="M40.00 34.00A8 8 0 0 1 32.00 26.00" style="animation-delay:2.38s"/><path class="pa" d="M52.00 40.00A8 8 0 0 1 60.00 32.00" style="animation-delay:2.42s"/><path class="pa" d="M20.00 48.00A8 8 0 0 1 12.00 56.00" style="animation-delay:2.47s"/><path class="pa" d="M72.00 49.00A7 7 0 0 1 79.00 56.00" style="animation-delay:2.51s"/><path class="pa" d="M60.00 22.00A8 8 0 0 1 52.00 14.00" style="animation-delay:2.55s"/><path class="pd" d="M0 -6H100M0 -8V-4M40 -8V-4M60 -8V-4M100 -8V-4M106 0V70M104 0H108M104 40H108M104 70H108"/><circle class="pn" cx="0" cy="0" r=".5" style="animation-delay:2.08s,2.60s"/><circle class="pn" cx="100" cy="0" r=".5" style="animation-delay:2.08s,2.90s"/><circle class="pn" cx="100" cy="70" r=".5" style="animation-delay:2.08s,3.20s"/><circle class="pn" cx="0" cy="70" r=".5" style="animation-delay:2.08s,3.50s"/><circle class="pn" cx="40" cy="0" r=".5" style="animation-delay:2.08s,3.80s"/><circle class="pn" cx="40" cy="70" r=".5" style="animation-delay:2.08s,4.10s"/><circle class="pn" cx="60" cy="40" r=".5" style="animation-delay:2.08s,4.40s"/><circle class="pn" cx="100" cy="40" r=".5" style="animation-delay:2.08s,4.70s"/><circle class="pn" cx="72" cy="70" r=".5" style="animation-delay:2.08s,5.00s"/><circle class="pn" cx="28" cy="70" r=".5" style="animation-delay:2.08s,5.30s"/></svg>
-
-  <div class="wrap">
-    <div>
-      <h1 id="h1">Sprawdzamy każdą nieruchomość, zanim ktokolwiek podpisze.</h1>
+  <div class="wrap hero-in">
+    <div class="hero-tekst">
+      <p class="area"><span class="pkt" aria-hidden="true"></span>Kraków i okolice</p>
+      <h1 id="h1">Sprawdzamy każdą nieruchomość, <b>zanim ktokolwiek podpisze.</b></h1>
       <p class="lede">Księga wieczysta, obciążenia, stan spadkowy, zadłużenie wobec wspólnoty, zgodność metrażu z dokumentacją. Sprawdzamy to wszystko i przekazujemy kupującemu na piśmie.</p>
       <div class="ctas">
-        <a class="btn" href="#kontakt" data-tab="sell">Sprzedaję nieruchomość</a>
+        <a class="btn strz" href="#kontakt" data-tab="sell">Sprzedaję nieruchomość</a>
         <a class="btn ghost" href="#kontakt" data-tab="buy">Kupuję nieruchomość</a>
       </div>
-      <div class="area">Kraków i okolice</div>
     </div>
-    <aside class="check" aria-label="Zakres weryfikacji">
-      <h2>Zakres weryfikacji</h2>
-      <ol id="checklist">
-        <li><b>Księga wieczysta, działy I–IV</b><svg viewBox="0 0 20 20" fill="none" stroke="#C8A44D" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-        <li><b>Obciążenia i roszczenia</b><svg viewBox="0 0 20 20" fill="none" stroke="#C8A44D" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-        <li><b>Podstawa nabycia</b><svg viewBox="0 0 20 20" fill="none" stroke="#C8A44D" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-        <li><b>Zadłużenie wobec wspólnoty</b><svg viewBox="0 0 20 20" fill="none" stroke="#C8A44D" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-        <li><b>Metraż: dokument i pomiar</b><svg viewBox="0 0 20 20" fill="none" stroke="#C8A44D" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-        <li><b>Umocowanie sprzedającego</b><svg viewBox="0 0 20 20" fill="none" stroke="#C8A44D" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-        </ol>
-      <p class="note">To sześć z jedenastu sekcji raportu. Wszystkie opisujemy niżej.</p>
-    </aside>
+    <div class="hero-rys" id="hero-rys">
+      <svg class="fasada" viewBox="-6 0 452 520" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="fz-swiatlo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A0"/><stop offset="1" stop-color="#B9873C"/></linearGradient><linearGradient id="fz-skan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6A15B" stop-opacity="0"/><stop offset="1" stop-color="#C6A15B" stop-opacity=".16"/></linearGradient><pattern id="fz-siatka" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#EDE8DF" stroke-opacity=".05" stroke-width=".6"/></pattern><radialGradient id="fz-poswiata" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#C6A15B" stop-opacity=".10"/><stop offset="1" stop-color="#C6A15B" stop-opacity="0"/></radialGradient></defs><rect class="fz-siatka" x="-6" y="0" width="452" height="520" fill="url(#fz-siatka)"/><ellipse class="fz-poswiata" cx="200" cy="320" rx="260" ry="240" fill="url(#fz-poswiata)"/><g class="fz-szyby"><path class="fz-ok zap" d="M57.0 484V441.0A15.0 15.0 0 0 1 87.0 441.0V484Z" style="animation-delay:4.89s"/><path class="fz-ok" d="M121.0 484V441.0A15.0 15.0 0 0 1 151.0 441.0V484Z"/><path class="fz-ok zap" d="M249.0 484V441.0A15.0 15.0 0 0 1 279.0 441.0V484Z" style="animation-delay:4.89s"/><path class="fz-ok" d="M313.0 484V441.0A15.0 15.0 0 0 1 343.0 441.0V484Z"/><path class="fz-ok" d="M57.0 328H87.0V386H57.0Z"/><path class="fz-ok zap" d="M121.0 328H151.0V386H121.0Z" style="animation-delay:4.32s"/><path class="fz-ok zap" d="M185.0 328H215.0V386H185.0Z" style="animation-delay:4.32s"/><path class="fz-ok" d="M249.0 328H279.0V386H249.0Z"/><path class="fz-ok zap" d="M313.0 328H343.0V386H313.0Z" style="animation-delay:4.32s"/><path class="fz-ok zap" d="M57.0 236H87.0V288H57.0Z" style="animation-delay:3.77s"/><path class="fz-ok" d="M121.0 236H151.0V288H121.0Z"/><path class="fz-ok" d="M185.0 236H215.0V288H185.0Z"/><path class="fz-ok zap" d="M249.0 236H279.0V288H249.0Z" style="animation-delay:3.77s"/><path class="fz-ok" d="M313.0 236H343.0V288H313.0Z"/><path class="fz-ok" d="M58.0 152H86.0V200H58.0Z"/><path class="fz-ok" d="M122.0 152H150.0V200H122.0Z"/><path class="fz-ok zap" d="M186.0 152H214.0V200H186.0Z" style="animation-delay:3.28s"/><path class="fz-ok" d="M250.0 152H278.0V200H250.0Z"/><path class="fz-ok" d="M314.0 152H342.0V200H314.0Z"/></g><g class="fz-linie" fill="none"><path class="fw" pathLength="1" d="M26 500H374" style="animation-delay:0.00s;animation-duration:0.19s"/><path class="fw" pathLength="1" d="M40 500V120" style="animation-delay:0.11s;animation-duration:0.18s"/><path class="fw" pathLength="1" d="M360 500V120" style="animation-delay:0.20s;animation-duration:0.18s"/><path class="fw" pathLength="1" d="M28 120H372M32 128H368M40 135H360" style="animation-delay:0.30s;animation-duration:0.22s"/><path class="fw" pathLength="1" d="M40 120L56 70H344L360 120" style="animation-delay:0.42s;animation-duration:0.25s"/><path class="fw" pathLength="1" d="M40 400H360M36 404H364" style="animation-delay:0.56s;animation-duration:0.17s"/><path class="fw" pathLength="1" d="M40 305H360M36 309H364" style="animation-delay:0.62s;animation-duration:0.17s"/><path class="fw" pathLength="1" d="M40 215H360" style="animation-delay:0.69s;animation-duration:0.12s"/><path class="fw" pathLength="1" d="M36 492H364" style="animation-delay:0.75s;animation-duration:0.14s"/><path class="fd" pathLength="1" d="M48 400V135M352 400V135" style="animation-delay:0.80s;animation-duration:0.22s"/><path class="fd fb" pathLength="1" d="M40 412H360M40 424H360M40 436H360M40 448H360M40 460H360M40 472H360M40 484H360" style="animation-delay:0.88s;animation-duration:0.33s"/><path class="fd" pathLength="1" d="M36 128V135M44 128V135M52 128V135M60 128V135M68 128V135M76 128V135M84 128V135M92 128V135M100 128V135M108 128V135M116 128V135M124 128V135M132 128V135M140 128V135M148 128V135M156 128V135M164 128V135M172 128V135M180 128V135M188 128V135M196 128V135M204 128V135M212 128V135M220 128V135M228 128V135M236 128V135M244 128V135M252 128V135M260 128V135M268 128V135M276 128V135M284 128V135M292 128V135M300 128V135M308 128V135M316 128V135M324 128V135M332 128V135M340 128V135M348 128V135M356 128V135M364 128V135" style="animation-delay:0.99s;animation-duration:0.22s"/><path class="fd" pathLength="1" d="M124 116V88H148V116M120 89L136 76L152 89M136 92V112" style="animation-delay:1.08s;animation-duration:0.11s"/><path class="fd" pathLength="1" d="M252 116V88H276V116M248 89L264 76L280 89M264 92V112" style="animation-delay:1.12s;animation-duration:0.11s"/><path class="fd" pathLength="1" d="M100 70V48H114V70M98 48H116" style="animation-delay:1.17s;animation-duration:0.09s"/><path class="fd" pathLength="1" d="M288 70V48H302V70M286 48H304" style="animation-delay:1.20s;animation-duration:0.09s"/><path class="fd" pathLength="1" d="M200 70V112M188 112H212" style="animation-delay:1.23s;animation-duration:0.08s"/><path class="fo" pathLength="1" d="M57.0 484V441.0A15.0 15.0 0 0 1 87.0 441.0V484Z" style="animation-delay:1.27s;animation-duration:0.09s"/><path class="fd" pathLength="1" d="M72 441.0V484M57.0 441.0H87.0" style="animation-delay:1.28s;animation-duration:0.06s"/><path class="fo" pathLength="1" d="M121.0 484V441.0A15.0 15.0 0 0 1 151.0 441.0V484Z" style="animation-delay:1.30s;animation-duration:0.09s"/><path class="fd" pathLength="1" d="M136 441.0V484M121.0 441.0H151.0" style="animation-delay:1.32s;animation-duration:0.06s"/><path class="fo" pathLength="1" d="M182 500V430A18 18 0 0 1 218 430V500" style="animation-delay:1.33s;animation-duration:0.12s"/><path class="fd" pathLength="1" d="M200 412V419M186 470H214M200 430V500" style="animation-delay:1.35s;animation-duration:0.07s"/><path class="fo" pathLength="1" d="M249.0 484V441.0A15.0 15.0 0 0 1 279.0 441.0V484Z" style="animation-delay:1.37s;animation-duration:0.09s"/><path class="fd" pathLength="1" d="M264 441.0V484M249.0 441.0H279.0" style="animation-delay:1.39s;animation-duration:0.06s"/><path class="fo" pathLength="1" d="M313.0 484V441.0A15.0 15.0 0 0 1 343.0 441.0V484Z" style="animation-delay:1.40s;animation-duration:0.09s"/><path class="fd" pathLength="1" d="M328 441.0V484M313.0 441.0H343.0" style="animation-delay:1.42s;animation-duration:0.06s"/><path class="fo" pathLength="1" d="M57.0 328H87.0V386H57.0Z" style="animation-delay:1.43s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M72 346.56V386M57.0 346.56H87.0" style="animation-delay:1.45s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M52 322L72 309L92 322Z" style="animation-delay:1.46s;animation-duration:0.07s"/><path class="fd" pathLength="1" d="M53 388H91" style="animation-delay:1.48s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M121.0 328H151.0V386H121.0Z" style="animation-delay:1.49s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M136 346.56V386M121.0 346.56H151.0" style="animation-delay:1.51s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M116 322L136 309L156 322Z" style="animation-delay:1.52s;animation-duration:0.07s"/><path class="fd" pathLength="1" d="M117 388H155" style="animation-delay:1.54s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M185.0 328H215.0V386H185.0Z" style="animation-delay:1.55s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M200 346.56V386M185.0 346.56H215.0" style="animation-delay:1.57s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M180 322L200 309L220 322Z" style="animation-delay:1.58s;animation-duration:0.07s"/><path class="fd" pathLength="1" d="M181 388H219" style="animation-delay:1.59s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M249.0 328H279.0V386H249.0Z" style="animation-delay:1.60s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M264 346.56V386M249.0 346.56H279.0" style="animation-delay:1.62s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M244 322L264 309L284 322Z" style="animation-delay:1.64s;animation-duration:0.07s"/><path class="fd" pathLength="1" d="M245 388H283" style="animation-delay:1.65s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M313.0 328H343.0V386H313.0Z" style="animation-delay:1.66s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M328 346.56V386M313.0 346.56H343.0" style="animation-delay:1.68s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M308 322L328 309L348 322Z" style="animation-delay:1.69s;animation-duration:0.07s"/><path class="fd" pathLength="1" d="M309 388H347" style="animation-delay:1.71s;animation-duration:0.04s"/><path class="fd" pathLength="1" d="M166 392H234M166 396H234M168 372H232M170 372V392M176 372V392M182 372V392M188 372V392M194 372V392M200 372V392M206 372V392M212 372V392M218 372V392M224 372V392M230 372V392" style="animation-delay:1.72s;animation-duration:0.17s"/><path class="fo" pathLength="1" d="M57.0 236H87.0V288H57.0Z" style="animation-delay:1.77s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M72 252.64V288M57.0 252.64H87.0" style="animation-delay:1.78s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M53 232Q72 220 91 232" style="animation-delay:1.80s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M54 291H90" style="animation-delay:1.81s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M121.0 236H151.0V288H121.0Z" style="animation-delay:1.82s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M136 252.64V288M121.0 252.64H151.0" style="animation-delay:1.84s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M117 232Q136 220 155 232" style="animation-delay:1.85s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M118 291H154" style="animation-delay:1.86s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M185.0 236H215.0V288H185.0Z" style="animation-delay:1.87s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M200 252.64V288M185.0 252.64H215.0" style="animation-delay:1.89s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M181 232Q200 220 219 232" style="animation-delay:1.90s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M182 291H218" style="animation-delay:1.91s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M249.0 236H279.0V288H249.0Z" style="animation-delay:1.92s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M264 252.64V288M249.0 252.64H279.0" style="animation-delay:1.94s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M245 232Q264 220 283 232" style="animation-delay:1.95s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M246 291H282" style="animation-delay:1.96s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M313.0 236H343.0V288H313.0Z" style="animation-delay:1.97s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M328 252.64V288M313.0 252.64H343.0" style="animation-delay:1.99s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M309 232Q328 220 347 232" style="animation-delay:2.01s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M310 291H346" style="animation-delay:2.02s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M58.0 152H86.0V200H58.0Z" style="animation-delay:2.03s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M72 167.36V200M58.0 167.36H86.0" style="animation-delay:2.05s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M69 152L72 158L75 152" style="animation-delay:2.06s;animation-duration:0.03s"/><path class="fd" pathLength="1" d="M55 203H89" style="animation-delay:2.07s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M122.0 152H150.0V200H122.0Z" style="animation-delay:2.08s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M136 167.36V200M122.0 167.36H150.0" style="animation-delay:2.10s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M133 152L136 158L139 152" style="animation-delay:2.11s;animation-duration:0.03s"/><path class="fd" pathLength="1" d="M119 203H153" style="animation-delay:2.12s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M186.0 152H214.0V200H186.0Z" style="animation-delay:2.13s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M200 167.36V200M186.0 167.36H214.0" style="animation-delay:2.15s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M197 152L200 158L203 152" style="animation-delay:2.16s;animation-duration:0.03s"/><path class="fd" pathLength="1" d="M183 203H217" style="animation-delay:2.17s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M250.0 152H278.0V200H250.0Z" style="animation-delay:2.18s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M264 167.36V200M250.0 167.36H278.0" style="animation-delay:2.20s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M261 152L264 158L267 152" style="animation-delay:2.22s;animation-duration:0.03s"/><path class="fd" pathLength="1" d="M247 203H281" style="animation-delay:2.23s;animation-duration:0.04s"/><path class="fo" pathLength="1" d="M314.0 152H342.0V200H314.0Z" style="animation-delay:2.24s;animation-duration:0.08s"/><path class="fd" pathLength="1" d="M328 167.36V200M314.0 167.36H342.0" style="animation-delay:2.26s;animation-duration:0.06s"/><path class="fd" pathLength="1" d="M325 152L328 158L331 152" style="animation-delay:2.27s;animation-duration:0.03s"/><path class="fd" pathLength="1" d="M311 203H345" style="animation-delay:2.28s;animation-duration:0.04s"/><path class="fm" pathLength="1" d="M40 36H360M40 32V40M104 32V40M168 32V40M232 32V40M296 32V40M360 32V40" style="animation-delay:2.29s;animation-duration:0.22s"/><path class="fm" pathLength="1" d="M384 500V70M380 500H388M380 400H388M380 305H388M380 215H388M380 135H388M380 70H388" style="animation-delay:2.34s;animation-duration:0.22s"/></g><g class="fz-wym" style="animation-delay:2.20s"><text x="200" y="30" text-anchor="middle">16,40</text><text x="398" y="452" text-anchor="start">+0,00</text><text x="398" y="355" text-anchor="start">+4,10</text><text x="398" y="262" text-anchor="start">+7,85</text><text x="398" y="177" text-anchor="start">+11,30</text><text x="398" y="104" text-anchor="start">+14,60</text></g><g class="fz-skan" style="animation-delay:2.55s"><rect x="-6" y="0" width="452" height="34" fill="url(#fz-skan)"/><path d="M-6 34H446" stroke="#E4CF9E" stroke-opacity=".9" stroke-width=".6"/></g></svg>
+      <aside class="check" aria-label="Zakres weryfikacji">
+        <h2>Zakres weryfikacji</h2>
+        <ol id="checklist">
+          <li><b>Księga wieczysta, działy I–IV</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
+          <li><b>Obciążenia i roszczenia</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
+          <li><b>Podstawa nabycia</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
+          <li><b>Zadłużenie wobec wspólnoty</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
+          <li><b>Metraż: dokument i pomiar</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
+          <li><b>Umocowanie sprzedającego</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
+          </ol>
+        <p class="note">To sześć z jedenastu sekcji raportu. Wszystkie opisujemy niżej.</p>
+      </aside>
+    </div>
   </div>
+  <div class="wrap hero-dol" aria-hidden="true"><span>50°03′N&nbsp;&nbsp;19°56′E</span><i></i></div>
 </section>
 
 <section class="rules" aria-label="Nasze zasady">
@@ -104,7 +105,7 @@
   <div class="wrap split-h">
     <div>
       <span class="kicker">Po co to wszystko</span>
-      <h2 id="h-widac">Największa decyzja finansowa w życiu. Podejmowana na podstawie kilkunastu zdjęć.</h2>
+      <h2 id="h-widac">Największa decyzja finansowa w życiu. <b>Podejmowana na podstawie kilkunastu zdjęć.</b></h2>
       <p class="lede odstep">Ogłoszenie pokazuje to, co widać. Dokumenty mówią resztę: o wpisach w księdze wieczystej, uchwałach wspólnoty, różnicach w metrażu i niezamkniętych sprawach spadkowych.</p>
       <p class="muted">Wystarczy przesunąć linię na ilustracji, żeby zobaczyć, czego zwykle nie ma w ogłoszeniu.</p>
     </div>
@@ -140,7 +141,7 @@
 <section class="sec bez-gory" id="uslugi" aria-labelledby="h-uslugi">
   <div class="wrap">
     <div class="svc-head">
-      <div><span class="kicker">Usługi</span><h2 id="h-uslugi">Cztery usługi. Każda zaczyna się od dokumentów.</h2></div>
+      <div><span class="kicker">Usługi</span><h2 id="h-uslugi">Cztery usługi. <b>Każda zaczyna się od dokumentów.</b></h2></div>
     </div>
     <div class="svc">
       <article class="svc-row" aria-label="Usługa 1 z 4">
@@ -186,7 +187,7 @@
   <div class="wrap report-grid">
     <div>
       <span class="kicker">Raport Weryfikacyjny</span>
-      <h2 id="h-raport">Dokument, który można położyć na stole i pokazać rodzinie.</h2>
+      <h2 id="h-raport">Dokument, który można położyć na stole <b>i pokazać rodzinie.</b></h2>
       <p class="lede odstep">Raport ma charakter analityczny: zawiera fakty ustalone na podstawie dokumentów i źródeł, ich zestawienie oraz analizę. Każde ustalenie ma wskazane źródło oraz datę i godzinę sprawdzenia. Kupujący otrzymuje raport przed podpisaniem umowy przedwstępnej, w wersji drukowanej, w teczce. Raport przekazujemy w ciągu 5 dni roboczych od zlecenia. Jeśli urząd lub spółdzielnia wydaje dokument dłużej, zaznaczamy to w raporcie i dosyłamy uzupełnienie.</p>
       <ul class="nots" aria-label="Czym raport nie jest">
         <li>Nie jest opinią prawną ani poradą w jakiejkolwiek dziedzinie.</li>
@@ -223,11 +224,11 @@
   </div>
 </section>
 
-<section class="sec krakow" id="krakow" aria-labelledby="h-krakow">
+<section class="sec krakow jasna" id="krakow" aria-labelledby="h-krakow">
   <div class="wrap">
     <div class="krakow-head">
       <span class="kicker">Kraków i okolice</span>
-      <h2 id="h-krakow">Tu ogłoszenie nie powie Państwu wszystkiego.</h2>
+      <h2 id="h-krakow">Tu ogłoszenie <b>nie powie Państwu wszystkiego.</b></h2>
       <p class="lede odstep">Krakowski rynek ma swoje pułapki. Oprócz księgi wieczystej i dokumentów wspólnoty sprawdzamy sprawy, które w tym regionie potrafią zmienić wartość nieruchomości albo plany kupującego.</p>
     </div>
     <ul class="krakow-karty">
@@ -245,7 +246,7 @@
   <div class="wrap proc">
     <div class="proc-sticky">
       <span class="kicker">Jak pracujemy</span>
-      <h2 id="h-proces">Pięć etapów, od pierwszej rozmowy do aktu notarialnego.</h2>
+      <h2 id="h-proces">Pięć etapów, <b>od pierwszej rozmowy do aktu notarialnego.</b></h2>
       <p class="lede odstep">Na pierwszym spotkaniu niczego nie podpisujemy. Umowę zostawiamy Państwu do spokojnego przeczytania.</p>
     </div>
     <div>
@@ -282,7 +283,7 @@
   <div class="wrap">
     <div>
       <span class="kicker">Sprawy trudne</span>
-      <h2 id="h-hard">Trudne sprawy. Czyste transakcje.</h2>
+      <h2 id="h-hard">Trudne sprawy. <b>Czyste transakcje.</b></h2>
       <p class="lede odstep">Te sprawy da się doprowadzić do końca. Wymagają miesięcy pracy na dokumentach, rozmów z ludźmi w trudnej sytuacji i cierpliwości.</p>
       <p>Zaczynamy od ustalenia stanu faktycznego i prawnego. Przedstawiamy Państwu na piśmie, jakie czynności są do wykonania, w jakiej kolejności i ile mogą potrwać. Ten etap jest wyceniany osobno i można na nim poprzestać.</p>
       <p class="muted">Tam, gdzie sprawa wymaga postępowania sądowego lub pomocy prawnej, wskazujemy, że potrzebny jest adwokat, radca prawny lub notariusz.</p>
@@ -306,7 +307,7 @@
     </figure>
     <div>
       <span class="kicker">O nas</span>
-      <h2 id="h-onas">Przez lata nie wolno nam było niczego przyjąć na słowo.</h2>
+      <h2 id="h-onas">Przez lata nie wolno nam było <b>niczego przyjąć na słowo.</b></h2>
       <p class="lede odstep">Pracowaliśmy zawodowo tam, gdzie każdy dokument trzeba było przeczytać do końca, a każdą informację potwierdzić w niezależnym źródle. Od naszej rzetelności zależały sprawy innych ludzi. Tę samą metodę pracy przenieśliśmy do obrotu nieruchomościami.</p>
       <div class="people">
         <div>
@@ -335,11 +336,11 @@
   <small>Sprawdzone przed podpisaniem umowy i prowadzone aż do aktu notarialnego.</small>
 </section>
 
-<section class="sec bez-gory" id="obszar" aria-labelledby="h-obszar">
+<section class="sec jasna" id="obszar" aria-labelledby="h-obszar">
   <div class="wrap obszar">
     <div>
       <span class="kicker">Obszar działania</span>
-      <h2 id="h-obszar">Kraków i cztery powiaty wokół niego.</h2>
+      <h2 id="h-obszar">Kraków <b>i cztery powiaty wokół niego.</b></h2>
       <p class="lede odstep">Pracujemy bez stacjonarnego biura: spotykamy się w nieruchomości, u Państwa albo w umówionym miejscu. Dzięki temu dojeżdżamy tam, gdzie jest sprawa.</p>
       <p class="muted">Poza tym obszarem przyjmujemy sprawy po indywidualnym uzgodnieniu, zwłaszcza Raporty Weryfikacyjne i sprawy trudne.</p>
     </div>
@@ -368,11 +369,11 @@
   </div>
 </section>
 
-<section class="sec bez-gory" id="formalnosci" aria-labelledby="h-faq">
+<section class="sec bez-gory jasna" id="formalnosci" aria-labelledby="h-faq">
   <div class="wrap faq">
     <div>
       <span class="kicker">Formalności</span>
-      <h2 id="h-faq">Zasady, przepisy i odpowiedzi na częste pytania.</h2>
+      <h2 id="h-faq">Zasady, przepisy <b>i odpowiedzi na częste pytania.</b></h2>
       <p class="lede odstep">Działamy w granicach przepisów o gospodarce nieruchomościami, ochronie danych osobowych, prawach konsumenta oraz przeciwdziałaniu praniu pieniędzy i finansowaniu terroryzmu.</p>
     </div>
     <div>
@@ -414,7 +415,7 @@
   <div class="wrap contact">
     <div>
       <span class="kicker">Kontakt</span>
-      <h2 id="h-kontakt">Zacznijmy od rozmowy.</h2>
+      <h2 id="h-kontakt">Zacznijmy <b>od rozmowy.</b></h2>
       <p class="lede odstep">Wystarczy krótko opisać sytuację. Oddzwonimy lub odpiszemy i umówimy spotkanie. Pierwsza rozmowa do niczego nie zobowiązuje.</p>
       
       <div class="cdata">
@@ -566,6 +567,7 @@
       <p>© 2026 AM Nieruchomości. Treści na stronie mają charakter informacyjny i nie stanowią oferty w rozumieniu art. 66 Kodeksu cywilnego ani porady.</p>
     </div>
   </div>
+  <p class="foot-mark" aria-hidden="true">AM Nieruchomości</p>
 </footer>
 
 <dialog id="dlg-oferta" class="dlg-oferta" aria-labelledby="do-t">
@@ -627,6 +629,6 @@
 
 
 <script id="dane-strony" type="application/json">{"jezyk": "pl", "program": {"oferty": "https://188-68-247-201.sslip.io/agencja/publiczne/oferty.json", "zapytania": ""}, "email": "", "teksty": {"suwak_wartosc": "Dokumenty ods\u0142oni\u0119te w {p}%", "oferta": "Oferta", "zdjecie": "zdj\u0119cie {n}", "ai_oferta": "Cz\u0119\u015b\u0107 zdj\u0119\u0107 zmodyfikowano z u\u017cyciem AI. Opis zmian znajduje si\u0119 w tre\u015bci og\u0142oszenia.", "etykiety": {"rodzaj": "Rodzaj", "okolica": "Okolica", "powierzchnia": "Powierzchnia", "pokoje": "Pokoje", "pietro": "Pi\u0119tro", "rok": "Rok budowy", "dzialka": "Dzia\u0142ka", "rynek": "Rynek", "numer": "Numer oferty", "oplaty": "Op\u0142aty dodatkowe"}, "parter": "parter", "pietro": "pi\u0119tro {n}", "z_pieter": "{n} z {m}", "miesiecznie": "z\u0142 / mies.", "zl": "z\u0142", "zl_m2": "z\u0142/m\u00b2", "mapa": "Okolica na mapie", "mapa_nota": "Lokalizacja jest przybli\u017cona. Dok\u0142adny adres podajemy przy umawianiu ogl\u0105dania.", "opis_po_polsku": "", "zapytaj": "Pytam o t\u0119 ofert\u0119", "zapytanie_oferta": "Pytam o ofert\u0119 {numer}: {tytul}.", "udostepnij": "Udost\u0119pnij", "skopiowano": "Link skopiowany", "typy": {"mieszkanie": "Mieszkanie", "dom": "Dom", "dzialka": "Dzia\u0142ka", "lokal_uzytkowy": "Lokal u\u017cytkowy", "garaz": "Gara\u017c", "inne": "Nieruchomo\u015b\u0107"}, "tryby": {"sprzedaz": "sprzeda\u017c", "najem": "najem"}, "rynki": {"pierwotny": "Pierwotny", "wtorny": "Wt\u00f3rny"}, "pokoje": {"one": "pok\u00f3j", "few": "pokoje", "many": "pokoi", "other": "pokoju"}, "transakcje": {"one": "transakcja doprowadzona do ko\u0144ca", "few": "transakcje doprowadzone do ko\u0144ca", "many": "transakcji doprowadzonych do ko\u0144ca", "other": "transakcji doprowadzonych do ko\u0144ca"}, "transakcje_rok": "{liczba} {forma} w {rok} r.", "krok": "Krok {n} z 3", "blad_lokalizacja": "Prosimy poda\u0107 miejscowo\u015b\u0107 lub dzielnic\u0119.", "blad_zgoda": "Prosimy potwierdzi\u0107 zapoznanie si\u0119 z informacj\u0105 o przetwarzaniu danych osobowych.", "blad_brak": "Prosimy poda\u0107 imi\u0119 oraz telefon lub e-mail.", "blad_wysylki": "Nie uda\u0142o si\u0119 wys\u0142a\u0107 zapytania. Mo\u017cna spr\u00f3bowa\u0107 ponownie albo wys\u0142a\u0107 je z programu pocztowego.", "wysylanie": "Wysy\u0142anie\u2026", "wyslane_tytul": "Dzi\u0119kujemy. Zapytanie dotar\u0142o.", "wyslane_tekst": "Odpowiemy w ci\u0105gu jednego dnia roboczego.", "poczta_tytul": "Zapytanie jest gotowe do wys\u0142ania.", "poczta_tekst": "Wystarczy otworzy\u0107 je w programie pocztowym i wys\u0142a\u0107. Odpowiemy w ci\u0105gu jednego dnia roboczego.", "poczta_przycisk": "Otwieram program pocztowy", "podglad_tytul": "Podgl\u0105d zapytania", "podglad_tekst": "Formularz nie jest jeszcze pod\u0142\u0105czony do programu biura. Tak wygl\u0105da\u0142oby wys\u0142ane zapytanie:", "nowe": "Nowe zapytanie", "temat": "Zapytanie ze strony: {opis}", "pola": {"sprawa": "Rodzaj sprawy", "rodzaj": "Nieruchomo\u015b\u0107", "lokalizacja": "Lokalizacja", "metraz": "Powierzchnia", "sytuacja": "Sytuacja prawna", "wiadomosc": "Wiadomo\u015b\u0107", "imie": "Imi\u0119", "cel": "Cel", "kryteria": "Kryteria", "telefon": "Telefon", "email": "E-mail", "link": "Og\u0142oszenie lub adres", "termin_zadatku": "Termin zadatku"}, "nie_podano": "nie podano", "zgoda_tekst": "Zapozna\u0142em(-am) si\u0119 z informacj\u0105 o przetwarzaniu danych osobowych.", "wiecej_pytan": "Wi\u0119cej pyta\u0144 ({n})", "mniej_pytan": "Mniej pyta\u0144", "pietra_od_jedynki": false, "m2": "m\u00b2", "blad_telefon": "Numer telefonu wygl\u0105da na niepe\u0142ny. Prosimy go sprawdzi\u0107.", "blad_email": "Adres e-mail wygl\u0105da na niepoprawny. Prosimy go sprawdzi\u0107."}, "formularz": {"sprawy": {"sprzedaz": "Sprzeda\u017c", "najem": "Najem", "sprawa_trudna": "Sprawa trudna"}, "rodzaje": {"mieszkanie": "Mieszkanie", "dom": "Dom", "dzialka": "Dzia\u0142ka", "lokal_uzytkowy": "Lokal u\u017cytkowy"}, "sytuacje": {"uregulowana": "Uregulowana, jeden w\u0142a\u015bciciel", "wspolwlasnosc": "Kilku wsp\u00f3\u0142w\u0142a\u015bcicieli", "spadek": "Spadek, post\u0119powanie niezako\u0144czone", "lokator": "W lokalu mieszka lokator", "hipoteka": "Obci\u0105\u017cenie hipoteczne", "nie_wiem": "Nie wiem"}, "cele": {"szukam": "Szukam nieruchomo\u015bci", "raport": "Raport dla znalezionej nieruchomo\u015bci"}}, "raport": {"wiecej": "Pe\u0142ny spis: 11 sekcji i wykaz \u017ar\u00f3de\u0142", "zwin": "Zwi\u0144 spis"}, "uslugi_licznik": "Us\u0142uga {n} z {m}"}</script>
-<script src="/amnieruchomosci/static/strona/js/strona.js?v=37a55d592c" defer></script>
+<script src="/amnieruchomosci/static/strona/js/strona.js?v=d98ee1fb0a" defer></script>
 </body>
 </html>

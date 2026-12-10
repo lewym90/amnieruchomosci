@@ -64,7 +64,7 @@
     "cta": "Umówmy rozmowę"
   },
   "hero": {
-    "tytul": "Sprawdzamy każdą nieruchomość, zanim ktokolwiek podpisze.",
+    "tytul": "Sprawdzamy każdą nieruchomość, **zanim ktokolwiek podpisze.**",
     "lede": "Księga wieczysta, obciążenia, stan spadkowy, zadłużenie wobec wspólnoty, zgodność metrażu z dokumentacją. Sprawdzamy to wszystko i przekazujemy kupującemu na piśmie.",
     "przycisk_sprzedaje": "Sprzedaję nieruchomość",
     "przycisk_kupuje": "Kupuję nieruchomość",
@@ -114,7 +114,7 @@
   },
   "porownanie": {
     "kicker": "Po co to wszystko",
-    "tytul": "Największa decyzja finansowa w życiu. Podejmowana na podstawie kilkunastu zdjęć.",
+    "tytul": "Największa decyzja finansowa w życiu. **Podejmowana na podstawie kilkunastu zdjęć.**",
     "lede": "Ogłoszenie pokazuje to, co widać. Dokumenty mówią resztę: o wpisach w księdze wieczystej, uchwałach wspólnoty, różnicach w metrażu i niezamkniętych sprawach spadkowych.",
     "wskazowka": "Wystarczy przesunąć linię na ilustracji, żeby zobaczyć, czego zwykle nie ma w ogłoszeniu.",
     "ogloszenie": {
@@ -159,7 +159,7 @@
   },
   "uslugi": {
     "kicker": "Usługi",
-    "tytul": "Cztery usługi. Każda zaczyna się od dokumentów.",
+    "tytul": "Cztery usługi. **Każda zaczyna się od dokumentów.**",
     "dla_kogo": "Dla kogo",
     "wynagrodzenie": "Wynagrodzenie",
     "licznik": "Usługa {n} z {m}",
@@ -216,7 +216,7 @@
   },
   "raport": {
     "kicker": "Raport Weryfikacyjny",
-    "tytul": "Dokument, który można położyć na stole i pokazać rodzinie.",
+    "tytul": "Dokument, który można położyć na stole **i pokazać rodzinie.**",
     "lede": "Raport ma charakter analityczny: zawiera fakty ustalone na podstawie dokumentów i źródeł, ich zestawienie oraz analizę. Każde ustalenie ma wskazane źródło oraz datę i godzinę sprawdzenia. Kupujący otrzymuje raport przed podpisaniem umowy przedwstępnej, w wersji drukowanej, w teczce. Raport przekazujemy w ciągu 5 dni roboczych od zlecenia. Jeśli urząd lub spółdzielnia wydaje dokument dłużej, zaznaczamy to w raporcie i dosyłamy uzupełnienie.",
     "czym_nie_jest_aria": "Czym raport nie jest",
     "czym_nie_jest": [
@@ -291,7 +291,7 @@
   },
   "krakow": {
     "kicker": "Kraków i okolice",
-    "tytul": "Tu ogłoszenie nie powie Państwu wszystkiego.",
+    "tytul": "Tu ogłoszenie **nie powie Państwu wszystkiego.**",
     "lede": "Krakowski rynek ma swoje pułapki. Oprócz księgi wieczystej i dokumentów wspólnoty sprawdzamy sprawy, które w tym regionie potrafią zmienić wartość nieruchomości albo plany kupującego.",
     "karty": [
       {
@@ -322,7 +322,7 @@
   },
   "proces": {
     "kicker": "Jak pracujemy",
-    "tytul": "Pięć etapów, od pierwszej rozmowy do aktu notarialnego.",
+    "tytul": "Pięć etapów, **od pierwszej rozmowy do aktu notarialnego.**",
     "lede": "Na pierwszym spotkaniu niczego nie podpisujemy. Umowę zostawiamy Państwu do spokojnego przeczytania.",
     "kroki": [
       {
@@ -388,7 +388,7 @@
   },
   "sprawy": {
     "kicker": "Sprawy trudne",
-    "tytul": "Trudne sprawy. Czyste transakcje.",
+    "tytul": "Trudne sprawy. **Czyste transakcje.**",
     "lede": "Te sprawy da się doprowadzić do końca. Wymagają miesięcy pracy na dokumentach, rozmów z ludźmi w trudnej sytuacji i cierpliwości.",
     "akapity": [
       "Zaczynamy od ustalenia stanu faktycznego i prawnego. Przedstawiamy Państwu na piśmie, jakie czynności są do wykonania, w jakiej kolejności i ile mogą potrwać. Ten etap jest wyceniany osobno i można na nim poprzestać."
@@ -406,7 +406,7 @@
   },
   "o_nas": {
     "kicker": "O nas",
-    "tytul": "Przez lata nie wolno nam było niczego przyjąć na słowo.",
+    "tytul": "Przez lata nie wolno nam było **niczego przyjąć na słowo.**",
     "lede": "Pracowaliśmy zawodowo tam, gdzie każdy dokument trzeba było przeczytać do końca, a każdą informację potwierdzić w niezależnym źródle. Od naszej rzetelności zależały sprawy innych ludzi. Tę samą metodę pracy przenieśliśmy do obrotu nieruchomościami.",
     "zdjecie_alt": "Michał Lewandowski i Agata Ceglińska, właściciele AM Nieruchomości",
     "osoby": [
@@ -448,7 +448,7 @@
   },
   "obszar": {
     "kicker": "Obszar działania",
-    "tytul": "Kraków i cztery powiaty wokół niego.",
+    "tytul": "Kraków **i cztery powiaty wokół niego.**",
     "lede": "Pracujemy bez stacjonarnego biura: spotykamy się w nieruchomości, u Państwa albo w umówionym miejscu. Dzięki temu dojeżdżamy tam, gdzie jest sprawa.",
     "grupy": [
       {
@@ -537,7 +537,7 @@
   },
   "faq": {
     "kicker": "Formalności",
-    "tytul": "Zasady, przepisy i odpowiedzi na częste pytania.",
+    "tytul": "Zasady, przepisy **i odpowiedzi na częste pytania.**",
     "lede": "Działamy w granicach przepisów o gospodarce nieruchomościami, ochronie danych osobowych, prawach konsumenta oraz przeciwdziałaniu praniu pieniędzy i finansowaniu terroryzmu.",
     "widoczne": 5,
     "wiecej": "Więcej pytań ({n})",
@@ -622,7 +622,7 @@
   },
   "kontakt": {
     "kicker": "Kontakt",
-    "tytul": "Zacznijmy od rozmowy.",
+    "tytul": "Zacznijmy **od rozmowy.**",
     "lede": "Wystarczy krótko opisać sytuację. Oddzwonimy lub odpiszemy i umówimy spotkanie. Pierwsza rozmowa do niczego nie zobowiązuje.",
     "przycisk_telefon": "Telefon",
     "przycisk_email": "E-mail",
