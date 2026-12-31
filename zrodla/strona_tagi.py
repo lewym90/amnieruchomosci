@@ -77,6 +77,12 @@ def pozostale(lista, ile):
 
 
 @register.filter
+def wybrane(lista, numery):
+    """Pozycje listy o podanych numerach (od zera), w podanej kolejności."""
+    return [lista[n] for n in numery if n < len(lista)]
+
+
+@register.filter
 def tel(numer):
     """Numer telefonu do linku tel: (same cyfry i plus)."""
     return re.sub(r"[^\d+]", "", str(numer or ""))

@@ -320,6 +320,111 @@
       }
     ]
   },
+  "mapa": {
+    "aria": "Three-dimensional map of Kraków and the surrounding area",
+    "lede": "A three-dimensional model of Kraków and four counties. Each button shows one thing we check before you sign an agreement.",
+    "przyciski": {
+      "grupa": "What to show on the map",
+      "oferty": "Our listings",
+      "zabytki": "Heritage",
+      "powodz": "Flood risk",
+      "lotnisko": "Airport zone",
+      "miejsca": "Where we work"
+    },
+    "ster": {
+      "grupa": "Map controls",
+      "przybliz": "Zoom in",
+      "oddal": "Zoom out",
+      "start": "Starting view",
+      "pelny": "Full screen",
+      "zamknij_pelny": "Close full screen",
+      "zamknij": "Close description"
+    },
+    "podpowiedz_mysz": "Hold Ctrl and scroll to zoom",
+    "podpowiedz_palec": "Swipe sideways to rotate. More in full screen.",
+    "warstwy": [
+      {
+        "id": "zabytki",
+        "tytul": "Tenement houses and heritage",
+        "tekst": [
+          "In gold: buildings and areas entered in the register of historic monuments. Works on such a building may require a permit from the heritage conservator.",
+          "We also check the municipal list of historic buildings and the rules of the cultural parks: the Old Town, Kazimierz with Stradom, and Nowa Huta. The map does not show these."
+        ],
+        "legenda": [
+          {
+            "znak": "zloto",
+            "tekst": "building in the register"
+          },
+          {
+            "znak": "zloto-pole",
+            "tekst": "area or complex in the register"
+          }
+        ],
+        "zrodlo": "Source: National Institute of Cultural Heritage (NID), register of monuments, downloaded in December 2026."
+      },
+      {
+        "id": "powodz",
+        "tytul": "Flood risk",
+        "tekst": [
+          "In blue: land that may be flooded according to the national flood hazard maps. We check them for the Vistula and its tributaries, including the Wilga, Prądnik, Dłubnia and Serafa. This matters for safety and for the cost of insurance."
+        ],
+        "legenda": [
+          {
+            "znak": "woda1",
+            "tekst": "flood once in 100 years or more often"
+          },
+          {
+            "znak": "woda2",
+            "tekst": "flood once in 500 years"
+          },
+          {
+            "znak": "woda3",
+            "tekst": "land at risk if a levee fails"
+          }
+        ],
+        "zrodlo": "Source: Polish Waters (Wody Polskie), flood hazard maps, version of 7 September 2022."
+      },
+      {
+        "id": "lotnisko",
+        "tytul": "Balice airport",
+        "tekst": [
+          "In red: the restricted-use area around Kraków-Balice airport, divided into zones A, B and C. It comes with limits on development and requirements for protecting buildings against noise.",
+          "We check whether the property lies within the area and in which zone."
+        ],
+        "legenda": [
+          {
+            "znak": "lot1",
+            "tekst": "zone A"
+          },
+          {
+            "znak": "lot2",
+            "tekst": "zone B"
+          },
+          {
+            "znak": "lot3",
+            "tekst": "zone C"
+          }
+        ],
+        "zrodlo": "Source: resolution no. XXXII/470/09 of the Małopolska Regional Assembly of 25 May 2009."
+      }
+    ],
+    "uwaga": "The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.",
+    "bez_mapy": {
+      "tytul": "We also check",
+      "karty": [
+        3,
+        4,
+        5
+      ]
+    },
+    "dzielnica_link": "What we check in this area",
+    "miejsce_opis": "The gold line marks the boundary.",
+    "zobacz_oferte": "See the listing",
+    "przyklad": "Example, not a listing",
+    "blad": "The three-dimensional map does not work in this browser. The descriptions under the buttons are still available.",
+    "zrodla_przycisk": "Data sources",
+    "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution). Building shapes are simplified."
+  },
   "proces": {
     "kicker": "How we work",
     "tytul": "Five stages, **from the first conversation to the notarial deed.**",
@@ -621,8 +726,8 @@
   },
   "oferty": {
     "etykieta": "Properties",
-    "tytul_pusty": "Our first properties are being verified.",
-    "opis_pusty": "A property appears here only after we have signed an agreement with the owner and completed the verification. Looking for a property? Leave your criteria and we will get in touch when a suitable one comes up.",
+    "tytul_pusty": "Every listing appears here **only after we have checked the documents.**",
+    "opis_pusty": "First an agreement with the owner and the verification, then publication. Looking for a property? Leave your criteria and we will get in touch when a suitable one comes up.",
     "tytul_aktualne": "Current listings",
     "opis_aktualne": "Each of them has a signed agreement with the owner and has passed our verification. Nothing suitable? Leave your criteria and we will get in touch when the right property comes up.",
     "przycisk": "I’ll leave my criteria"
@@ -978,6 +1083,10 @@
     "pietra_od_jedynki": false,
     "m2": "m²",
     "blad_telefon": "The phone number looks incomplete. Please check it.",
-    "blad_email": "The e-mail address doesn’t look right. Please check it."
+    "blad_email": "The e-mail address doesn’t look right. Please check it.",
+    "mapa_dokladna": "The map shows the exact building.",
+    "na_mapie": "Show on the 3D map",
+    "przyklad_tytul": "Sample listings",
+    "przyklad_opis": "Three invented properties on the Błonia meadow. They only show how the map will work."
   }
 }

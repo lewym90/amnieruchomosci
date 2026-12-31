@@ -33,7 +33,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="/amnieruchomosci/static/strona/fonty/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/amnieruchomosci/static/strona/fonty/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/amnieruchomosci/static/strona/css/strona.css?v=5545cd007e">
+<link rel="stylesheet" href="/amnieruchomosci/static/strona/css/strona.css?v=6ee7714d0f">
 <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("am-seen"))document.documentElement.classList.add("seen");else sessionStorage.setItem("am-seen","1")}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "AM Nieruchomości", "url": "https://lewym90.github.io/amnieruchomosci/", "description": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy od strony prawnej i faktycznej, a wynik przekazujemy kupującemu na piśmie. Sprzedaż, najem, sprawy spadkowe i nieuregulowany stan prawny.", "image": "https://lewym90.github.io/amnieruchomosci/static/strona/img/og.jpg", "logo": "https://lewym90.github.io/amnieruchomosci/static/strona/img/logo.webp", "areaServed": [{"@type": "City", "name": "Kraków"}, {"@type": "AdministrativeArea", "name": "Powiat krakowski"}, {"@type": "AdministrativeArea", "name": "Powiat wielicki"}, {"@type": "AdministrativeArea", "name": "Powiat myślenicki"}, {"@type": "AdministrativeArea", "name": "Powiat bocheński"}], "knowsLanguage": ["pl", "en", "uk"]}</script>
 </head>
@@ -91,6 +91,95 @@
   <div class="wrap hero-dol" aria-hidden="true"><span>50°03′N&nbsp;&nbsp;19°56′E</span><i></i></div>
 </section>
 
+<section class="mapa" id="nieruchomosci" aria-labelledby="h-mapa">
+  <div class="mapa-rama" id="mapa" data-mapa>
+    <div class="mapa-pole" id="mapa-pole" tabindex="0" role="application" aria-label="Trójwymiarowa mapa Krakowa i okolic">
+      <picture class="mapa-plakat"><source media="(max-width: 900px)" srcset="/amnieruchomosci/static/strona/mapa/plakat-pion.webp" width="900" height="900"><img src="/amnieruchomosci/static/strona/mapa/plakat.webp" alt="" width="1916" height="920" loading="lazy" decoding="async"></picture>
+      <div class="mapa-ster" role="group" aria-label="Sterowanie mapą">
+        <button type="button" data-ster="przybliz" aria-label="Przybliż" title="Przybliż"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-ster="oddal" aria-label="Oddal" title="Oddal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-ster="start" aria-label="Widok początkowy" title="Widok początkowy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/></svg></button>
+        <button type="button" data-ster="pelny" aria-label="Pełny ekran" title="Pełny ekran" data-tak="Zamknij pełny ekran" data-nie="Pełny ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ot" d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/><path class="zm" d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></svg></button>
+      </div>
+      <p class="mapa-podp" id="mapa-podp" aria-hidden="true" data-mysz="Przytrzymaj Ctrl i kręć kółkiem, żeby przybliżyć" data-palec="Przesuń w bok, żeby obrócić. Więcej na pełnym ekranie."></p>
+    </div>
+    <div class="mapa-glowa wrap">
+      <span class="kicker">Kraków i okolice</span>
+      <h2 id="h-mapa">Tu ogłoszenie <b>nie powie Państwu wszystkiego.</b></h2>
+      <p class="lede">Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje na mapie jedną rzecz, którą sprawdzamy przed podpisaniem umowy.</p>
+    </div>
+    <div class="mapa-dol">
+      <div class="mapa-karta" id="mapa-karta" aria-live="polite">
+        <button type="button" class="mapa-x" data-ster="zamknij" aria-label="Zamknij opis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="mapa-opis" data-opis="zabytki">
+          <h3>Kamienice i zabytki</h3>
+          <ul class="legenda"><li><i class="zn-zloto"></i>budynek w rejestrze zabytków</li><li><i class="zn-zloto-pole"></i>obszar lub zespół w rejestrze</li></ul>
+          <p>Na złoto: budynki i obszary wpisane do rejestru zabytków. Prace przy takim budynku mogą wymagać pozwolenia konserwatora.</p>
+          <p>Sprawdzamy też gminną ewidencję zabytków oraz zasady parków kulturowych: Stare Miasto, Kazimierz ze Stradomiem i Nowa Huta. Tych mapa nie pokazuje.</p>
+          <small>Źródło: Narodowy Instytut Dziedzictwa, rejestr zabytków, pobrano w grudniu 2026 r. Mapa jest poglądowa. W Raporcie Weryfikacyjnym podajemy stan z dnia sprawdzenia i źródło.</small>
+        </div>
+        <div class="mapa-opis" data-opis="powodz">
+          <h3>Ryzyko powodziowe</h3>
+          <ul class="legenda"><li><i class="zn-woda1"></i>powódź raz na 100 lat lub częściej</li><li><i class="zn-woda2"></i>powódź raz na 500 lat</li><li><i class="zn-woda3"></i>teren zagrożony przy przerwaniu wału</li></ul>
+          <p>Na niebiesko: tereny, które według map państwowych może zalać powódź. Sprawdzamy je dla Wisły i jej dopływów, między innymi Wilgi, Prądnika, Dłubni i Serafy. Ma to znaczenie dla bezpieczeństwa i kosztu ubezpieczenia.</p>
+          <small>Źródło: Wody Polskie, mapy zagrożenia powodziowego, wersja z 7 września 2022 r. Mapa jest poglądowa. W Raporcie Weryfikacyjnym podajemy stan z dnia sprawdzenia i źródło.</small>
+        </div>
+        <div class="mapa-opis" data-opis="lotnisko">
+          <h3>Lotnisko w Balicach</h3>
+          <ul class="legenda"><li><i class="zn-lot1"></i>strefa A</li><li><i class="zn-lot2"></i>strefa B</li><li><i class="zn-lot3"></i>strefa C</li></ul>
+          <p>Na czerwono: obszar ograniczonego użytkowania wokół lotniska Kraków-Balice, podzielony na strefy A, B i C. Obowiązują w nim ograniczenia zabudowy i wymagania dotyczące ochrony budynków przed hałasem.</p>
+          <p>Sprawdzamy, czy nieruchomość leży w granicach obszaru i w której strefie.</p>
+          <small>Źródło: uchwała nr XXXII/470/09 Sejmiku Województwa Małopolskiego z 25 maja 2009 r. Mapa jest poglądowa. W Raporcie Weryfikacyjnym podajemy stan z dnia sprawdzenia i źródło.</small>
+        </div>
+        <div class="mapa-opis" data-opis="miejsce"><h3></h3><p>Złota linia to granica obszaru.</p><a class="more" href="#" hidden>Co sprawdzamy w tej okolicy</a></div>
+        <div class="mapa-opis mapa-of" data-opis="oferta" data-zobacz="Zobacz ofertę" data-przyklad="Przykład, nie oferta"></div>
+      </div>
+      <div class="mapa-pasek" role="group" aria-label="Co pokazać na mapie">
+        <button type="button" data-warstwa="oferty" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.6V19.500h12V9.6M10 19.500v-5.500h4v5.500"/></svg><span>Nasze oferty</span></button>
+        <button type="button" data-warstwa="zabytki" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500L12 4.500l8 5M5.500 9.500h13M7 9.500V17M10.300 9.500V17M13.700 9.500V17M17 9.500V17M5.500 17h13M4.500 19.500h15"/></svg><span>Zabytki</span></button>
+        <button type="button" data-warstwa="powodz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 13c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 17.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1"/></svg><span>Ryzyko powodziowe</span></button>
+        <button type="button" data-warstwa="lotnisko" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.9 0 1.400.9 1.400 2.300v3.700l7.100 4.300v1.900l-7.100-2.200v3.900l2.200 1.600v1.500L12 19.500l-3.600 1V19l2.200-1.600v-3.900l-7.100 2.200v-1.900l7.100-4.300V5.800c0-1.400.5-2.300 1.400-2.300z"/></svg><span>Strefa lotniska</span></button>
+        <button type="button" data-warstwa="miejsca" aria-expanded="false" aria-controls="obszar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-6.500-5.700-6.500-10.500a6.500 6.500 0 0 1 13 0c0 4.800-6.500 10.500-6.500 10.500z"/><circle cx="12" cy="10" r="2.300"/></svg><span>Gdzie działamy</span></button>
+      </div>
+    </div>
+    <div class="mapa-miejsca" id="obszar" aria-labelledby="h-obszar">
+      <button type="button" class="mapa-x" data-ster="zamknij-miejsca" aria-label="Zamknij opis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="mapa-miejsca-g"><h3 id="h-obszar">Kraków <b>i cztery powiaty wokół niego.</b></h3><p>Nie mamy stacjonarnego biura, dlatego to my dojeżdżamy: do nieruchomości, do Państwa albo w umówione miejsce. Poza tym obszarem przyjmujemy sprawy po indywidualnym uzgodnieniu, zwłaszcza Raporty Weryfikacyjne i sprawy trudne.</p></div>
+      <div class="mapa-grupy">
+        <div class="mapa-g miasto"><h4>Kraków</h4><ul><li><button type="button" data-miejsce="Stare Miasto">Stare Miasto</button></li><li><button type="button" data-miejsce="Grzegórzki">Grzegórzki</button></li><li><button type="button" data-miejsce="Prądnik Czerwony">Prądnik Czerwony</button></li><li><button type="button" data-miejsce="Prądnik Biały">Prądnik Biały</button></li><li><button type="button" data-miejsce="Krowodrza">Krowodrza</button></li><li><button type="button" data-miejsce="Bronowice">Bronowice</button></li><li><button type="button" data-miejsce="Zwierzyniec">Zwierzyniec</button></li><li><button type="button" data-miejsce="Dębniki">Dębniki</button></li><li><button type="button" data-miejsce="Łagiewniki-Borek Fałęcki">Łagiewniki-Borek Fałęcki</button></li><li><button type="button" data-miejsce="Swoszowice">Swoszowice</button></li><li><button type="button" data-miejsce="Podgórze Duchackie">Podgórze Duchackie</button></li><li><button type="button" data-miejsce="Bieżanów-Prokocim">Bieżanów-Prokocim</button></li><li><button type="button" data-miejsce="Podgórze">Podgórze</button></li><li><button type="button" data-miejsce="Czyżyny">Czyżyny</button></li><li><button type="button" data-miejsce="Mistrzejowice">Mistrzejowice</button></li><li><button type="button" data-miejsce="Bieńczyce">Bieńczyce</button></li><li><button type="button" data-miejsce="Wzgórza Krzesławickie">Wzgórza Krzesławickie</button></li><li><button type="button" data-miejsce="Nowa Huta">Nowa Huta</button></li></ul></div>
+        <div class="mapa-g"><h4>Powiat krakowski</h4><ul><li><button type="button" data-miejsce="Zabierzów">Zabierzów</button></li><li><button type="button" data-miejsce="Zielonki">Zielonki</button></li><li><button type="button" data-miejsce="Michałowice">Michałowice</button></li><li><button type="button" data-miejsce="Wielka Wieś">Wielka Wieś</button></li><li><button type="button" data-miejsce="Liszki">Liszki</button></li><li><button type="button" data-miejsce="Czernichów">Czernichów</button></li><li><button type="button" data-miejsce="Skawina">Skawina</button></li><li><button type="button" data-miejsce="Mogilany">Mogilany</button></li><li><button type="button" data-miejsce="Świątniki Górne">Świątniki Górne</button></li><li><button type="button" data-miejsce="Kocmyrzów-Luborzyca">Kocmyrzów-Luborzyca</button></li><li><button type="button" data-miejsce="Igołomia-Wawrzeńczyce">Igołomia-Wawrzeńczyce</button></li><li><button type="button" data-miejsce="Krzeszowice">Krzeszowice</button></li><li><button type="button" data-miejsce="Jerzmanowice-Przeginia">Jerzmanowice-Przeginia</button></li><li><button type="button" data-miejsce="Iwanowice">Iwanowice</button></li><li><button type="button" data-miejsce="Skała">Skała</button></li><li><button type="button" data-miejsce="Słomniki">Słomniki</button></li><li><button type="button" data-miejsce="Sułoszowa">Sułoszowa</button></li></ul></div>
+        <div class="mapa-g"><h4>Powiat wielicki</h4><ul><li><button type="button" data-miejsce="Wieliczka">Wieliczka</button></li><li><button type="button" data-miejsce="Niepołomice">Niepołomice</button></li><li><button type="button" data-miejsce="Biskupice">Biskupice</button></li><li><button type="button" data-miejsce="Gdów">Gdów</button></li><li><button type="button" data-miejsce="Kłaj">Kłaj</button></li></ul></div>
+        <div class="mapa-g"><h4>Powiat myślenicki</h4><ul><li><button type="button" data-miejsce="Myślenice">Myślenice</button></li><li><button type="button" data-miejsce="Dobczyce">Dobczyce</button></li><li><button type="button" data-miejsce="Siepraw">Siepraw</button></li><li><button type="button" data-miejsce="Sułkowice">Sułkowice</button></li><li><button type="button" data-miejsce="Pcim">Pcim</button></li><li><button type="button" data-miejsce="Lubień">Lubień</button></li><li><button type="button" data-miejsce="Raciechowice">Raciechowice</button></li><li><button type="button" data-miejsce="Tokarnia">Tokarnia</button></li><li><button type="button" data-miejsce="Wiśniowa">Wiśniowa</button></li></ul></div>
+        <div class="mapa-g"><h4>Powiat bocheński</h4><ul><li><button type="button" data-miejsce="Bochnia">Bochnia</button></li><li><button type="button" data-miejsce="Nowy Wiśnicz">Nowy Wiśnicz</button></li><li><button type="button" data-miejsce="Lipnica Murowana">Lipnica Murowana</button></li><li><button type="button" data-miejsce="Łapanów">Łapanów</button></li><li><button type="button" data-miejsce="Rzezawa">Rzezawa</button></li><li><button type="button" data-miejsce="Drwinia">Drwinia</button></li><li><button type="button" data-miejsce="Trzciana">Trzciana</button></li><li><button type="button" data-miejsce="Żegocina">Żegocina</button></li></ul></div>
+        </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <details class="mapa-zrodla"><summary>Źródła danych</summary><p>Budynki i drogi: <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© autorzy OpenStreetMap</a>, wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez <a href="https://eubucco.com" rel="noopener" target="_blank">EUBUCCO</a>, rzeźba terenu: <a href="https://mapterhorn.com/attribution" rel="noopener" target="_blank">Mapterhorn</a>. Kształty budynków są uproszczone.</p></details>
+    <div class="tez">
+      <h3>Sprawdzamy też</h3>
+      <ul>
+        <li><b>Dawne wyrobiska</b><p>W rejonie Wieliczki i Bochni sprawdzamy, czy nieruchomość nie leży w zasięgu wpływu dawnych wyrobisk kopalń soli.</p></li>
+        <li><b>Spółdzielnie</b><p>Dla spółdzielczego własnościowego prawa do lokalu często nie założono księgi wieczystej. Ustalamy stan prawny w spółdzielni i sprawdzamy, czy przed sprzedażą warto założyć księgę.</p></li>
+        <li><b>Co powstanie za oknem</b><p>Sprawdzamy, czy dla terenu obowiązuje plan miejscowy, a jeśli nie, jakie decyzje o warunkach zabudowy wydano w sąsiedztwie.</p></li>
+        </ul>
+    </div>
+    <div class="band" id="oferty">
+      <div class="band-in">
+        <div>
+          <span class="eyebrow">Nieruchomości</span>
+          <h3 class="jak-h2" id="h-oferty" data-aktualne="Aktualne oferty">Każda oferta trafia tu <b>dopiero po sprawdzeniu dokumentów.</b></h3>
+          <p class="oferty-liczby" id="oferty-liczby" hidden></p>
+          <p class="muted" id="oferty-opis" data-aktualne="Każda z nich ma podpisaną umowę z właścicielem i przeszła naszą weryfikację. Nic nie pasuje? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.">Najpierw umowa z właścicielem i weryfikacja, potem publikacja. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.</p>
+        </div>
+        <a class="btn" href="#kontakt" data-tab="buy">Podam kryteria poszukiwań</a>
+      </div>
+      <div class="oferty-siatka" id="oferty-lista" hidden></div>
+    </div>
+  </div>
+</section>
+
 <section class="rules" aria-label="Nasze zasady">
   <div class="wrap">
     <div class="rule-i"><strong>Wynagrodzenie od jednej strony.</strong><span>Reprezentujemy Państwa, a nie obie strony transakcji naraz.</span></div>
@@ -98,8 +187,6 @@
     <div class="rule-i"><strong>Raport przy każdej sprzedaży.</strong><span>Na piśmie, z datą, numerem i podpisem.</span></div>
     </div>
 </section>
-
-<div class="ticker" aria-hidden="true"><div class="tk-track"><span>Księga wieczysta</span><i></i><span>Hipoteka</span><i></i><span>Służebności</span><i></i><span>Stan spadkowy</span><i></i><span>Wspólnota</span><i></i><span>Media</span><i></i><span>Plan miejscowy</span><i></i><span>Ochrona konserwatorska</span><i></i><span>Ryzyko powodziowe</span><i></i><span>Pomiar kontrolny</span><i></i><span>Umocowanie sprzedającego</span><i></i><span>Księga wieczysta</span><i></i><span>Hipoteka</span><i></i><span>Służebności</span><i></i><span>Stan spadkowy</span><i></i><span>Wspólnota</span><i></i><span>Media</span><i></i><span>Plan miejscowy</span><i></i><span>Ochrona konserwatorska</span><i></i><span>Ryzyko powodziowe</span><i></i><span>Pomiar kontrolny</span><i></i><span>Umocowanie sprzedającego</span><i></i></div></div>
 
 <section class="sec" id="dokumenty" aria-labelledby="h-widac">
   <div class="wrap split-h">
@@ -224,24 +311,6 @@
   </div>
 </section>
 
-<section class="sec krakow jasna" id="krakow" aria-labelledby="h-krakow">
-  <div class="wrap">
-    <div class="krakow-head">
-      <span class="kicker">Kraków i okolice</span>
-      <h2 id="h-krakow">Tu ogłoszenie <b>nie powie Państwu wszystkiego.</b></h2>
-      <p class="lede odstep">Krakowski rynek ma swoje pułapki. Oprócz księgi wieczystej i dokumentów wspólnoty sprawdzamy sprawy, które w tym regionie potrafią zmienić wartość nieruchomości albo plany kupującego.</p>
-    </div>
-    <ul class="krakow-karty">
-      <li><span class="krakow-n">01</span><h3>Kamienice i zabytki</h3><p>Wpis do rejestru lub gminnej ewidencji zabytków, strefy ochrony konserwatorskiej oraz zasady parków kulturowych: Stare Miasto, Kazimierz ze Stradomiem i Nowa Huta. Od tego zależy, które prace wymagają zgody konserwatora i co wolno zmienić na elewacji.</p></li>
-      <li><span class="krakow-n">02</span><h3>Ryzyko powodziowe</h3><p>Sprawdzamy mapy zagrożenia powodziowego dla Wisły i jej dopływów: Wilgi, Prądnika, Dłubni i Serafy. Ma to znaczenie dla bezpieczeństwa i kosztu ubezpieczenia.</p></li>
-      <li><span class="krakow-n">03</span><h3>Lotnisko w Balicach</h3><p>Wokół lotniska Kraków-Balice wyznaczono obszar ograniczonego użytkowania. Sprawdzamy, czy nieruchomość leży w jego granicach oraz jakie ma to skutki: poziom hałasu, wymagania dla budynków i ograniczenia zabudowy.</p></li>
-      <li><span class="krakow-n">04</span><h3>Dawne wyrobiska</h3><p>W rejonie Wieliczki i Bochni sprawdzamy, czy nieruchomość nie leży w zasięgu wpływu dawnych wyrobisk kopalń soli.</p></li>
-      <li><span class="krakow-n">05</span><h3>Spółdzielnie</h3><p>Dla spółdzielczego własnościowego prawa do lokalu często nie założono księgi wieczystej. Ustalamy stan prawny w spółdzielni i sprawdzamy, czy przed sprzedażą warto założyć księgę.</p></li>
-      <li><span class="krakow-n">06</span><h3>Co powstanie za oknem</h3><p>Sprawdzamy, czy dla terenu obowiązuje plan miejscowy, a jeśli nie, jakie decyzje o warunkach zabudowy wydano w sąsiedztwie.</p></li>
-      </ul>
-  </div>
-</section>
-
 <section class="sec" id="proces" aria-labelledby="h-proces">
   <div class="wrap proc">
     <div class="proc-sticky">
@@ -331,44 +400,6 @@
   </div>
 </section>
 
-<section class="motto" id="motto" aria-label="Hasło">
-  <p>Sprawdzone do końca.</p>
-  <small>Sprawdzone przed podpisaniem umowy i prowadzone aż do aktu notarialnego.</small>
-</section>
-
-<section class="sec jasna" id="obszar" aria-labelledby="h-obszar">
-  <div class="wrap obszar">
-    <div>
-      <span class="kicker">Obszar działania</span>
-      <h2 id="h-obszar">Kraków <b>i cztery powiaty wokół niego.</b></h2>
-      <p class="lede odstep">Nie mamy stacjonarnego biura, dlatego to my dojeżdżamy: do nieruchomości, do Państwa albo w umówione miejsce.</p>
-      <p class="muted">Poza tym obszarem przyjmujemy sprawy po indywidualnym uzgodnieniu, zwłaszcza Raporty Weryfikacyjne i sprawy trudne.</p>
-    </div>
-    <div class="obszar-grupy">
-      <div class="obszar-g">
-        <h3>Kraków</h3>
-        <ul><li>Stare Miasto</li><li>Grzegórzki</li><li>Prądnik Czerwony</li><li>Prądnik Biały</li><li>Krowodrza</li><li>Bronowice</li><li>Zwierzyniec</li><li>Dębniki</li><li>Łagiewniki-Borek Fałęcki</li><li>Swoszowice</li><li>Podgórze Duchackie</li><li>Bieżanów-Prokocim</li><li>Podgórze</li><li>Czyżyny</li><li>Mistrzejowice</li><li>Bieńczyce</li><li>Wzgórza Krzesławickie</li><li>Nowa Huta</li></ul>
-      </div>
-      <div class="obszar-g">
-        <h3>Powiat krakowski</h3>
-        <ul><li>Zabierzów</li><li>Zielonki</li><li>Michałowice</li><li>Wielka Wieś</li><li>Liszki</li><li>Czernichów</li><li>Skawina</li><li>Mogilany</li><li>Świątniki Górne</li><li>Kocmyrzów-Luborzyca</li><li>Igołomia-Wawrzeńczyce</li><li>Krzeszowice</li><li>Jerzmanowice-Przeginia</li><li>Iwanowice</li><li>Skała</li><li>Słomniki</li><li>Sułoszowa</li></ul>
-      </div>
-      <div class="obszar-g">
-        <h3>Powiat wielicki</h3>
-        <ul><li>Wieliczka</li><li>Niepołomice</li><li>Biskupice</li><li>Gdów</li><li>Kłaj</li></ul>
-      </div>
-      <div class="obszar-g">
-        <h3>Powiat myślenicki</h3>
-        <ul><li>Myślenice</li><li>Dobczyce</li><li>Siepraw</li><li>Sułkowice</li><li>Pcim</li><li>Lubień</li><li>Raciechowice</li><li>Tokarnia</li><li>Wiśniowa</li></ul>
-      </div>
-      <div class="obszar-g">
-        <h3>Powiat bocheński</h3>
-        <ul><li>Bochnia</li><li>Nowy Wiśnicz</li><li>Lipnica Murowana</li><li>Łapanów</li><li>Rzezawa</li><li>Drwinia</li><li>Trzciana</li><li>Żegocina</li></ul>
-      </div>
-      </div>
-  </div>
-</section>
-
 <section class="sec bez-gory jasna" id="formalnosci" aria-labelledby="h-faq">
   <div class="wrap faq">
     <div>
@@ -396,19 +427,9 @@
   </div>
 </section>
 
-<section class="sec band" id="nieruchomosci" aria-labelledby="h-oferty">
-  <div class="wrap">
-    <div class="band-in">
-      <div>
-        <span class="eyebrow">Nieruchomości</span>
-        <h2 id="h-oferty" data-aktualne="Aktualne oferty">Pierwsze nieruchomości są w trakcie weryfikacji.</h2>
-        <p class="oferty-liczby" id="oferty-liczby" hidden></p>
-        <p class="muted" id="oferty-opis" data-aktualne="Każda z nich ma podpisaną umowę z właścicielem i przeszła naszą weryfikację. Nic nie pasuje? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.">Oferta pojawia się tutaj dopiero po podpisaniu umowy z właścicielem i zakończeniu weryfikacji. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.</p>
-      </div>
-      <a class="btn" href="#kontakt" data-tab="buy">Podam kryteria poszukiwań</a>
-    </div>
-    <div class="oferty-siatka" id="oferty-lista" hidden></div>
-  </div>
+<section class="motto" id="motto" aria-label="Hasło">
+  <p>Sprawdzone do końca.</p>
+  <small>Sprawdzone przed podpisaniem umowy i prowadzone aż do aktu notarialnego.</small>
 </section>
 
 <section class="sec report" id="kontakt" aria-labelledby="h-kontakt">
@@ -628,7 +649,7 @@
 
 
 
-<script id="dane-strony" type="application/json">{"jezyk": "pl", "program": {"oferty": "https://188-68-247-201.sslip.io/agencja/publiczne/oferty.json", "zapytania": ""}, "email": "", "teksty": {"suwak_wartosc": "Dokumenty ods\u0142oni\u0119te w {p}%", "oferta": "Oferta", "zdjecie": "zdj\u0119cie {n}", "ai_oferta": "Cz\u0119\u015b\u0107 zdj\u0119\u0107 zmodyfikowano z u\u017cyciem AI. Opis zmian znajduje si\u0119 w tre\u015bci og\u0142oszenia.", "etykiety": {"rodzaj": "Rodzaj", "okolica": "Okolica", "powierzchnia": "Powierzchnia", "pokoje": "Pokoje", "pietro": "Pi\u0119tro", "rok": "Rok budowy", "dzialka": "Dzia\u0142ka", "rynek": "Rynek", "numer": "Numer oferty", "oplaty": "Op\u0142aty dodatkowe"}, "parter": "parter", "pietro": "pi\u0119tro {n}", "z_pieter": "{n} z {m}", "miesiecznie": "z\u0142/mies.", "zl": "z\u0142", "zl_m2": "z\u0142/m\u00b2", "mapa": "Okolica na mapie", "mapa_nota": "Lokalizacja jest przybli\u017cona. Dok\u0142adny adres podajemy przy umawianiu ogl\u0105dania.", "opis_po_polsku": "", "zapytaj": "Pytam o t\u0119 ofert\u0119", "zapytanie_oferta": "Pytam o ofert\u0119 {numer}: {tytul}.", "udostepnij": "Udost\u0119pnij", "skopiowano": "Link skopiowany", "typy": {"mieszkanie": "Mieszkanie", "dom": "Dom", "dzialka": "Dzia\u0142ka", "lokal_uzytkowy": "Lokal u\u017cytkowy", "garaz": "Gara\u017c", "inne": "Nieruchomo\u015b\u0107"}, "tryby": {"sprzedaz": "sprzeda\u017c", "najem": "najem"}, "rynki": {"pierwotny": "Pierwotny", "wtorny": "Wt\u00f3rny"}, "pokoje": {"one": "pok\u00f3j", "few": "pokoje", "many": "pokoi", "other": "pokoju"}, "transakcje": {"one": "transakcja doprowadzona do ko\u0144ca", "few": "transakcje doprowadzone do ko\u0144ca", "many": "transakcji doprowadzonych do ko\u0144ca", "other": "transakcji doprowadzonych do ko\u0144ca"}, "transakcje_rok": "{liczba} {forma} w {rok} r.", "krok": "Krok {n} z 3", "blad_lokalizacja": "Prosimy poda\u0107 miejscowo\u015b\u0107 lub dzielnic\u0119.", "blad_zgoda": "Prosimy potwierdzi\u0107 zapoznanie si\u0119 z informacj\u0105 o przetwarzaniu danych osobowych.", "blad_brak": "Prosimy poda\u0107 imi\u0119 oraz telefon lub e-mail.", "blad_wysylki": "Nie uda\u0142o si\u0119 wys\u0142a\u0107 zapytania. Mo\u017cna spr\u00f3bowa\u0107 ponownie albo wys\u0142a\u0107 je z programu pocztowego.", "wysylanie": "Wysy\u0142anie\u2026", "wyslane_tytul": "Dzi\u0119kujemy. Zapytanie dotar\u0142o.", "wyslane_tekst": "Odpowiemy w ci\u0105gu jednego dnia roboczego.", "poczta_tytul": "Zapytanie jest gotowe do wys\u0142ania.", "poczta_tekst": "Wystarczy otworzy\u0107 je w programie pocztowym i wys\u0142a\u0107. Odpowiemy w ci\u0105gu jednego dnia roboczego.", "poczta_przycisk": "Otwieram program pocztowy", "podglad_tytul": "Podgl\u0105d zapytania", "podglad_tekst": "Formularz nie jest jeszcze pod\u0142\u0105czony do programu biura. Tak wygl\u0105da\u0142oby wys\u0142ane zapytanie:", "nowe": "Nowe zapytanie", "temat": "Zapytanie ze strony: {opis}", "pola": {"sprawa": "Rodzaj sprawy", "rodzaj": "Nieruchomo\u015b\u0107", "lokalizacja": "Lokalizacja", "metraz": "Powierzchnia", "sytuacja": "Sytuacja prawna", "wiadomosc": "Wiadomo\u015b\u0107", "imie": "Imi\u0119", "cel": "Cel", "kryteria": "Kryteria", "telefon": "Telefon", "email": "E-mail", "link": "Og\u0142oszenie lub adres", "termin_zadatku": "Termin zadatku"}, "nie_podano": "nie podano", "zgoda_tekst": "Zapozna\u0142em(-am) si\u0119 z informacj\u0105 o przetwarzaniu danych osobowych.", "wiecej_pytan": "Wi\u0119cej pyta\u0144 ({n})", "mniej_pytan": "Mniej pyta\u0144", "pietra_od_jedynki": false, "m2": "m\u00b2", "blad_telefon": "Numer telefonu wygl\u0105da na niepe\u0142ny. Prosimy go sprawdzi\u0107.", "blad_email": "Adres e-mail wygl\u0105da na niepoprawny. Prosimy go sprawdzi\u0107."}, "formularz": {"sprawy": {"sprzedaz": "Sprzeda\u017c", "najem": "Najem", "sprawa_trudna": "Sprawa trudna"}, "rodzaje": {"mieszkanie": "Mieszkanie", "dom": "Dom", "dzialka": "Dzia\u0142ka", "lokal_uzytkowy": "Lokal u\u017cytkowy"}, "sytuacje": {"uregulowana": "Uregulowana, jeden w\u0142a\u015bciciel", "wspolwlasnosc": "Kilku wsp\u00f3\u0142w\u0142a\u015bcicieli", "spadek": "Spadek, post\u0119powanie niezako\u0144czone", "lokator": "Zamieszkana przez lokatora", "hipoteka": "Obci\u0105\u017cenie hipoteczne", "nie_wiem": "Nie wiem"}, "cele": {"szukam": "Szukam nieruchomo\u015bci", "raport": "Raport dla znalezionej nieruchomo\u015bci"}}, "raport": {"wiecej": "Pe\u0142ny spis: 11 sekcji i wykaz \u017ar\u00f3de\u0142", "zwin": "Zwi\u0144 spis"}, "uslugi_licznik": "Us\u0142uga {n} z {m}"}</script>
-<script src="/amnieruchomosci/static/strona/js/strona.js?v=5545cd007e" defer></script>
+<script id="dane-strony" type="application/json">{"jezyk": "pl", "program": {"oferty": "https://188-68-247-201.sslip.io/agencja/publiczne/oferty.json", "zapytania": ""}, "email": "", "teksty": {"suwak_wartosc": "Dokumenty ods\u0142oni\u0119te w {p}%", "oferta": "Oferta", "zdjecie": "zdj\u0119cie {n}", "ai_oferta": "Cz\u0119\u015b\u0107 zdj\u0119\u0107 zmodyfikowano z u\u017cyciem AI. Opis zmian znajduje si\u0119 w tre\u015bci og\u0142oszenia.", "etykiety": {"rodzaj": "Rodzaj", "okolica": "Okolica", "powierzchnia": "Powierzchnia", "pokoje": "Pokoje", "pietro": "Pi\u0119tro", "rok": "Rok budowy", "dzialka": "Dzia\u0142ka", "rynek": "Rynek", "numer": "Numer oferty", "oplaty": "Op\u0142aty dodatkowe"}, "parter": "parter", "pietro": "pi\u0119tro {n}", "z_pieter": "{n} z {m}", "miesiecznie": "z\u0142/mies.", "zl": "z\u0142", "zl_m2": "z\u0142/m\u00b2", "mapa": "Okolica na mapie", "mapa_nota": "Lokalizacja jest przybli\u017cona. Dok\u0142adny adres podajemy przy umawianiu ogl\u0105dania.", "opis_po_polsku": "", "zapytaj": "Pytam o t\u0119 ofert\u0119", "zapytanie_oferta": "Pytam o ofert\u0119 {numer}: {tytul}.", "udostepnij": "Udost\u0119pnij", "skopiowano": "Link skopiowany", "typy": {"mieszkanie": "Mieszkanie", "dom": "Dom", "dzialka": "Dzia\u0142ka", "lokal_uzytkowy": "Lokal u\u017cytkowy", "garaz": "Gara\u017c", "inne": "Nieruchomo\u015b\u0107"}, "tryby": {"sprzedaz": "sprzeda\u017c", "najem": "najem"}, "rynki": {"pierwotny": "Pierwotny", "wtorny": "Wt\u00f3rny"}, "pokoje": {"one": "pok\u00f3j", "few": "pokoje", "many": "pokoi", "other": "pokoju"}, "transakcje": {"one": "transakcja doprowadzona do ko\u0144ca", "few": "transakcje doprowadzone do ko\u0144ca", "many": "transakcji doprowadzonych do ko\u0144ca", "other": "transakcji doprowadzonych do ko\u0144ca"}, "transakcje_rok": "{liczba} {forma} w {rok} r.", "krok": "Krok {n} z 3", "blad_lokalizacja": "Prosimy poda\u0107 miejscowo\u015b\u0107 lub dzielnic\u0119.", "blad_zgoda": "Prosimy potwierdzi\u0107 zapoznanie si\u0119 z informacj\u0105 o przetwarzaniu danych osobowych.", "blad_brak": "Prosimy poda\u0107 imi\u0119 oraz telefon lub e-mail.", "blad_wysylki": "Nie uda\u0142o si\u0119 wys\u0142a\u0107 zapytania. Mo\u017cna spr\u00f3bowa\u0107 ponownie albo wys\u0142a\u0107 je z programu pocztowego.", "wysylanie": "Wysy\u0142anie\u2026", "wyslane_tytul": "Dzi\u0119kujemy. Zapytanie dotar\u0142o.", "wyslane_tekst": "Odpowiemy w ci\u0105gu jednego dnia roboczego.", "poczta_tytul": "Zapytanie jest gotowe do wys\u0142ania.", "poczta_tekst": "Wystarczy otworzy\u0107 je w programie pocztowym i wys\u0142a\u0107. Odpowiemy w ci\u0105gu jednego dnia roboczego.", "poczta_przycisk": "Otwieram program pocztowy", "podglad_tytul": "Podgl\u0105d zapytania", "podglad_tekst": "Formularz nie jest jeszcze pod\u0142\u0105czony do programu biura. Tak wygl\u0105da\u0142oby wys\u0142ane zapytanie:", "nowe": "Nowe zapytanie", "temat": "Zapytanie ze strony: {opis}", "pola": {"sprawa": "Rodzaj sprawy", "rodzaj": "Nieruchomo\u015b\u0107", "lokalizacja": "Lokalizacja", "metraz": "Powierzchnia", "sytuacja": "Sytuacja prawna", "wiadomosc": "Wiadomo\u015b\u0107", "imie": "Imi\u0119", "cel": "Cel", "kryteria": "Kryteria", "telefon": "Telefon", "email": "E-mail", "link": "Og\u0142oszenie lub adres", "termin_zadatku": "Termin zadatku"}, "nie_podano": "nie podano", "zgoda_tekst": "Zapozna\u0142em(-am) si\u0119 z informacj\u0105 o przetwarzaniu danych osobowych.", "wiecej_pytan": "Wi\u0119cej pyta\u0144 ({n})", "mniej_pytan": "Mniej pyta\u0144", "pietra_od_jedynki": false, "m2": "m\u00b2", "blad_telefon": "Numer telefonu wygl\u0105da na niepe\u0142ny. Prosimy go sprawdzi\u0107.", "blad_email": "Adres e-mail wygl\u0105da na niepoprawny. Prosimy go sprawdzi\u0107.", "mapa_dokladna": "Na mapie zaznaczony jest dok\u0142adny budynek.", "na_mapie": "Poka\u017c na mapie 3D", "przyklad_tytul": "Przyk\u0142adowe oferty", "przyklad_opis": "Trzy zmy\u015blone nieruchomo\u015bci na krakowskich B\u0142oniach. S\u0142u\u017c\u0105 tylko do obejrzenia, jak b\u0119dzie dzia\u0142a\u0107 mapa."}, "formularz": {"sprawy": {"sprzedaz": "Sprzeda\u017c", "najem": "Najem", "sprawa_trudna": "Sprawa trudna"}, "rodzaje": {"mieszkanie": "Mieszkanie", "dom": "Dom", "dzialka": "Dzia\u0142ka", "lokal_uzytkowy": "Lokal u\u017cytkowy"}, "sytuacje": {"uregulowana": "Uregulowana, jeden w\u0142a\u015bciciel", "wspolwlasnosc": "Kilku wsp\u00f3\u0142w\u0142a\u015bcicieli", "spadek": "Spadek, post\u0119powanie niezako\u0144czone", "lokator": "Zamieszkana przez lokatora", "hipoteka": "Obci\u0105\u017cenie hipoteczne", "nie_wiem": "Nie wiem"}, "cele": {"szukam": "Szukam nieruchomo\u015bci", "raport": "Raport dla znalezionej nieruchomo\u015bci"}}, "raport": {"wiecej": "Pe\u0142ny spis: 11 sekcji i wykaz \u017ar\u00f3de\u0142", "zwin": "Zwi\u0144 spis"}, "uslugi_licznik": "Us\u0142uga {n} z {m}", "mapa": {"skrypt": "/amnieruchomosci/static/strona/mapa/mapa.js?v=6ee7714d0f", "pracownik": "/amnieruchomosci/static/strona/mapa/kafel.js?v=6ee7714d0f", "dane": "/amnieruchomosci/static/strona/mapa/dane/"}}</script>
+<script src="/amnieruchomosci/static/strona/js/strona.js?v=6ee7714d0f" defer></script>
 </body>
 </html>

@@ -1,0 +1,151 @@
+{
+ "wlaczona": true,
+ "przyklad": true,
+ "oferty": [
+  {
+   "numer": "PRZYKŁAD-1",
+   "typ": "mieszkanie",
+   "tryb": "sprzedaz",
+   "tytul": "Mieszkanie, 3 pokoje, 61 m²",
+   "tytuly": {
+    "en": "Flat, 3 rooms, 61 m²",
+    "uk": "Квартира, 3 кімнати, 61 м²"
+   },
+   "cena": 749000,
+   "cena_m2": 12279,
+   "powierzchnia": 61,
+   "miejscowosc": "Kraków",
+   "ulica": "ul. Srebrnego Kompasu 5",
+   "lat": 50.0587301,
+   "lon": 19.9107668,
+   "obrys": [
+    [
+     -22,
+     -8
+    ],
+    [
+     22,
+     -8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     20
+    ],
+    [
+     -22,
+     20
+    ]
+   ],
+   "wysokosc": 19,
+   "opis": "Przykład do pokazania działania mapy. Taka nieruchomość nie istnieje.",
+   "opisy": {
+    "en": "An example showing how the map works. This property does not exist.",
+    "uk": "Приклад для демонстрації мапи. Такого об’єкта не існує."
+   },
+   "pokoje": 3,
+   "pietro": 2,
+   "liczba_pieter": 5
+  },
+  {
+   "numer": "PRZYKŁAD-2",
+   "typ": "dom",
+   "tryb": "sprzedaz",
+   "tytul": "Dom z ogrodem, 148 m²",
+   "tytuly": {
+    "en": "House with a garden, 148 m²",
+    "uk": "Будинок із садом, 148 м²"
+   },
+   "cena": 1290000,
+   "cena_m2": 8716,
+   "powierzchnia": 148,
+   "miejscowosc": "Kraków",
+   "ulica": "ul. Srebrnego Kompasu 12",
+   "lat": 50.0589989,
+   "lon": 19.9068565,
+   "obrys": [
+    [
+     -7,
+     -6
+    ],
+    [
+     7,
+     -6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     -7,
+     10
+    ]
+   ],
+   "wysokosc": 8,
+   "opis": "Przykład do pokazania działania mapy. Taka nieruchomość nie istnieje.",
+   "opisy": {
+    "en": "An example showing how the map works. This property does not exist.",
+    "uk": "Приклад для демонстрації мапи. Такого об’єкта не існує."
+   },
+   "pokoje": 5,
+   "powierzchnia_dzialki": 620
+  },
+  {
+   "numer": "PRZYKŁAD-3",
+   "typ": "lokal_uzytkowy",
+   "tryb": "sprzedaz",
+   "tytul": "Lokal użytkowy, 84 m²",
+   "tytuly": {
+    "en": "Commercial unit, 84 m²",
+    "uk": "Комерційне приміщення, 84 м²"
+   },
+   "cena": 890000,
+   "cena_m2": 10595,
+   "powierzchnia": 84,
+   "miejscowosc": "Kraków",
+   "ulica": "ul. Srebrnego Kompasu 20",
+   "lat": 50.0579217,
+   "lon": 19.9141187,
+   "obrys": [
+    [
+     -13.0,
+     -7.0
+    ],
+    [
+     13.0,
+     -7.0
+    ],
+    [
+     13.0,
+     7.0
+    ],
+    [
+     -13.0,
+     7.0
+    ]
+   ],
+   "wysokosc": 6,
+   "opis": "Przykład do pokazania działania mapy. Taka nieruchomość nie istnieje.",
+   "opisy": {
+    "en": "An example showing how the map works. This property does not exist.",
+    "uk": "Приклад для демонстрації мапи. Такого об’єкта не існує."
+   },
+   "pokoje": 2
+  }
+ ]
+}

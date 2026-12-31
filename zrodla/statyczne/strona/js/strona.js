@@ -297,6 +297,105 @@ document.addEventListener("click", function(e){
   }
 })();
 
+/* ---------- mapa 3D (zrodla/mapa, opis w docs/MAPA-3D.md) ----------
+   Silnik wczytuje się dopiero, gdy sekcja jest blisko ekranu. Bez WebGL zostaje obraz,
+   a przyciski dalej pokazują opisy. */
+var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
+(function(){
+  var rama = document.getElementById("mapa"); if (!rama || !D.mapa) return;
+  var sek = rama.closest(".mapa"), pole = document.getElementById("mapa-pole"), karta = document.getElementById("mapa-karta"), podp = document.getElementById("mapa-podp"), miejsca = document.getElementById("obszar");
+  var M = null, stan = "", obrysy = null, tel = window.matchMedia("(max-width: 760px)"), palec = window.matchMedia("(pointer: coarse)").matches;
+  var WIDOK = { zabytki: { x: 150, y: -250, d: 2700, a: -12, p: 40 }, powodz: { x: 2600, y: -1200, d: 11500, a: -14, p: 44 }, lotnisko: { x: -12000, y: 300, d: 18000, a: 0, p: 50 } }, WIDOK_TEL = { zabytki: { x: 100, y: -150, d: 3300, a: -12, p: 48 }, powodz: { x: 3600, y: -900, d: 17500, a: 0, p: 56 }, lotnisko: { x: -8900, y: 900, d: 21000, a: 0, p: 58 } };
+  var START = function(){
+    /* są oferty: widok obejmuje je wszystkie; nie ma: Stare Miasto z Wawelem */
+    if (M && MAPA.oferty.length){ var P = MAPA.oferty.map(function(o){ return metry(o.lat, o.lon); }), X = P.map(function(q){ return q[0]; }), Y = P.map(function(q){ return q[1]; }), a = Math.min.apply(0, X), b = Math.max.apply(0, X), c = Math.min.apply(0, Y), d = Math.max.apply(0, Y);
+      return { x: (a + b) / 2, y: (c + d) / 2, d: Math.min(42000, Math.max(1500, Math.hypot(b - a, d - c) * (tel.matches ? 2.6 : 2))), a: -28, p: 36 }; }
+    return tel.matches ? { x: 60, y: -330, d: 2500, a: -28, p: 40 } : { x: 200, y: -180, d: 2350, a: -28, p: 31 }; };
+  function opis(id){ [].forEach.call(karta.querySelectorAll(".mapa-opis"), function(e){ e.classList.toggle("wid", e.dataset.opis === id); }); karta.classList.toggle("wid", !!id); rama.classList.toggle("pracuje", !!id); kadr(); }
+  /* opis stoi z lewej strony: kadr przesuwa się w prawo, a nazwy miejsc omijają napisy i przyciski */
+  function kadr(){
+    if (!M) return; var R = pole.getBoundingClientRect(), L = [], duzy = R.width > 1100;
+    [karta, rama.querySelector(".mapa-pasek"), rama.querySelector(".mapa-ster")].concat(rama.classList.contains("pracuje") || rama.classList.contains("pelna") ? [] : [document.getElementById("h-mapa"), rama.querySelector(".mapa-glowa .lede")]).forEach(function(e){ var q = e.getBoundingClientRect(); if (q.width) L.push([q.left - R.left - 14, q.top - R.top - 10, q.right - R.left + 14, q.bottom - R.top + 10]); });
+    M.ustawKadr(duzy ? Math.min(R.width * .13, 250) : 0, L);
+  }
+  function guzik(id){ return rama.querySelector('[data-warstwa="' + id + '"]'); }
+  function warstwa(id){
+    ["zabytki", "powodz", "lotnisko"].forEach(function(w){ var tak = w === id; guzik(w).setAttribute("aria-pressed", String(tak)); if (M) M.warstwa(w, tak); });
+    stan = id || "";
+    if (id){ opis(id); granica(null); if (M) M.lec((tel.matches ? WIDOK_TEL : WIDOK)[id]); }
+  }
+  function panel(o, cofnij){ miejsca.classList.toggle("wid", o); rama.classList.toggle("panel", o); guzik("miejsca").setAttribute("aria-expanded", String(o)); if (o) miejsca.querySelector(".mapa-x").focus({ preventScroll: true }); else if (cofnij) guzik("miejsca").focus({ preventScroll: true }); }
+  function granica(n){
+    [].forEach.call(miejsca.querySelectorAll("[data-miejsce]"), function(b){ if (b.dataset.miejsce === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    if (!M) return; if (!n){ M.granica(null); return; }
+    (obrysy || (obrysy = fetch(D.mapa.dane + "obrysy.json").then(function(r){ return r.json(); }))).then(function(O){ var g = O[n]; if (!g) return; M.granica(g[3]); M.lec({ x: g[0], y: g[1] - g[2] * .06, d: g[2] * (tel.matches ? 2.3 : 1.55), a: 0, p: 46 }); }).catch(function(){ obrysy = null; });
+  }
+  function miejsce(b){
+    var n = b.dataset.miejsce, e = karta.querySelector('[data-opis="miejsce"]'), a = e.querySelector("a"); warstwa(null); panel(false);
+    e.querySelector("h3").textContent = n; a.hidden = !b.dataset.adres; if (b.dataset.adres) a.href = b.dataset.adres; opis("miejsce"); granica(n);
+    if (tel.matches && !rama.classList.contains("pelna")) pole.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" });
+  }
+  function pelny(o){
+    rama.classList.toggle("pelna", o); body.classList.toggle("mapa-pelna", o); var b = rama.querySelector('[data-ster="pelny"]'), t = o ? b.dataset.tak : b.dataset.nie; b.setAttribute("aria-label", t); b.title = t;
+    if (M) M.ustawPelny(o); if (!o) panel(false); kadr();
+  }
+  rama.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.miejsce) return miejsce(b);
+    var w = b.dataset.warstwa, s = b.dataset.ster;
+    if (w === "miejsca") return panel(!miejsca.classList.contains("wid"));
+    if (w === "oferty"){ var tak = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(tak)); if (M){ M.pokazOferty = tak; M.brudne = true; M.obudz(); } return; }
+    if (w){ if (stan === w){ warstwa(null); opis(null); } else warstwa(w); return; }
+    if (s === "przybliz" || s === "oddal"){ if (M){ M.przerwij(); M.zoom(s === "przybliz" ? .6 : 1.65); M.ogranicz(); M.obudz(); } }
+    if (s === "start"){ warstwa(null); opis(null); granica(null); if (M){ M.wybierz(null); M.lec(START()); } }
+    if (s === "pelny") pelny(!rama.classList.contains("pelna"));
+    if (s === "zamknij"){ var g = stan && guzik(stan); warstwa(null); opis(null); granica(null); if (M) M.wybierz(null); if (g) g.focus({ preventScroll: true }); }
+    if (s === "zamknij-miejsca") panel(false, true);
+  });
+  document.addEventListener("keydown", function(e){ if (e.key !== "Escape") return; if (miejsca.classList.contains("wid")) panel(false, true); else if (rama.classList.contains("pelna")) pelny(false); });
+  document.addEventListener("click", function(e){ if (!miejsca.classList.contains("wid")) { var a = e.target.closest('a[href="#obszar"]'); if (a){ e.preventDefault(); rama.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); panel(true); } return; } if (!miejsca.contains(e.target) && !e.target.closest('[data-warstwa="miejsca"]') && !e.target.closest('a[href="#obszar"]')) panel(false); });
+  var pt = 0; function podpowiedz(t){ podp.textContent = t; podp.classList.add("wid"); clearTimeout(pt); pt = setTimeout(function(){ podp.classList.remove("wid"); }, 1700); }
+
+  /* współrzędne geograficzne → metry od Rynku Głównego (ta sama projekcja co dane mapy) */
+  function metry(lat, lon){
+    var a = 6378137, f = 1 / 298.257222101, e2 = f * (2 - f), R = Math.PI / 180, p = lat * R, l = (lon - 19.9373) * R, ep = e2 / (1 - e2), s = Math.sin(p), c = Math.cos(p), N = a / Math.sqrt(1 - e2 * s * s), T2 = Math.pow(s / c, 2), C = ep * c * c, A = l * c;
+    var m = function(q){ return a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * Math.pow(e2, 3) / 256) * q - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * Math.pow(e2, 3) / 1024) * Math.sin(2 * q) + (15 * e2 * e2 / 256 + 45 * Math.pow(e2, 3) / 1024) * Math.sin(4 * q) - 35 * Math.pow(e2, 3) / 3072 * Math.sin(6 * q)); };
+    return [N * (A + (1 - T2 + C) * Math.pow(A, 3) / 6), m(p) - m(50.0617 * R) + N * s / c * (A * A / 2 + (5 - T2 + 9 * C) * Math.pow(A, 4) / 24)];
+  }
+  MAPA.metry = metry;
+  function ofertyNaMape(){
+    if (!M || !MAPA.oferty.length) return; var g = guzik("oferty"); g.hidden = false;
+    M.ustawOferty(MAPA.oferty.map(function(o){ var q = metry(o.lat, o.lon); return { id: o.id, x: q[0], y: q[1], etykieta: o.etykieta, opis: o.opis, obrys: o.obrys, wysokosc: o.wysokosc }; }));
+  }
+  MAPA.ustaw = function(L){ MAPA.oferty = L; ofertyNaMape(); if (M && M.auto){ M.lec(START()); M.auto = !RM; } };
+  MAPA.pokaz = function(id){ if (!M) return; rama.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); warstwa(null); granica(null); M.wybierz(id); };
+  function wybrana(o){
+    if (!o) return; var q = MAPA.oferty.filter(function(x){ return x.id === o.id; })[0], e = karta.querySelector('[data-opis="oferta"]'); if (!q) return; e.textContent = "";
+    if (q.zdjecie){ var im = el("img", "zdj"); im.src = q.zdjecie; im.alt = ""; e.appendChild(im); }
+    if (q.przyklad) e.appendChild(el("span", "przyk", e.dataset.przyklad));
+    e.appendChild(el("span", "cena", q.cena)); e.appendChild(el("b", null, q.tytul)); e.appendChild(el("p", null, q.parametry));
+    if (q.otworz){ var b = el("button", "btn", e.dataset.zobacz); b.type = "button"; b.addEventListener("click", q.otworz); e.appendChild(b); }
+    ["zabytki", "powodz", "lotnisko"].forEach(function(w){ guzik(w).setAttribute("aria-pressed", "false"); M.warstwa(w, false); }); stan = ""; granica(null); opis("oferta");
+  }
+
+  function wczytaj(){
+    var gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch (x) {}
+    if (!gl || typeof DecompressionStream === "undefined"){ sek.classList.add("bez-3d"); return; }
+    var z = gl.getExtension("WEBGL_lose_context"); if (z) z.loseContext();
+    import(D.mapa.skrypt).then(function(m){
+      M = new m.Mapa(pole, { dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, naWybor: wybrana, naPodpowiedz: function(){ podpowiedz(podp.dataset.mysz); } });
+      window.__mapa = M; M.v = START(); M.c = START(); M.auto = !RM;
+      return M.gotowa;
+    }).then(function(){
+      M.lec(START()); M.auto = !RM; kadr(); window.addEventListener("resize", kadr); ofertyNaMape(); if (stan){ var s = stan; stan = ""; warstwa(s); }
+      fetch(D.mapa.dane + "miejsca.json").then(function(r){ return r.json(); }).then(function(L){ M.ustawMiejsca(L); });
+      var t0 = Date.now(); (function czekaj(){ var n = 0; M.kafle.forEach(function(k){ if (k.stan === 2) n++; }); if (n >= (tel.matches ? 5 : 8) || Date.now() - t0 > 9000){ sek.classList.add("gotowa"); if (palec) podpowiedz(podp.dataset.palec); } else setTimeout(czekaj, 120); })();
+    }).catch(function(x){ sek.classList.add("bez-3d"); if (window.console) console.warn("mapa:", x); });
+  }
+  if ("IntersectionObserver" in window){ var ob = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })){ ob.disconnect(); wczytaj(); } }, { rootMargin: "60% 0px" }); if (document.readyState === "complete") ob.observe(rama); else window.addEventListener("load", function(){ ob.observe(rama); }); }
+  else wczytaj();
+})();
+
 /* ---------- oferty z programu biura (Moja Agencja) ---------- */
 (function(){
   var lista = document.getElementById("oferty-lista"); if (!lista || !D.program || !D.program.oferty || !window.fetch) return;
@@ -343,7 +442,8 @@ document.addEventListener("click", function(e){
     t.appendChild(dl);
     var op = opis(o);
     if (op){ if (JEZYK !== "pl" && T.opis_po_polsku && op === o.opis) t.appendChild(el("p", "uwaga-jezyk", T.opis_po_polsku)); t.appendChild(el("p", "opis", op)); }
-    if (o.okolica){ var m = el("a", null, T.mapa); m.href = "https://www.openstreetmap.org/?mlat=" + o.okolica.lat + "&mlon=" + o.okolica.lon + "#map=15/" + o.okolica.lat + "/" + o.okolica.lon; m.target = "_blank"; m.rel = "noopener"; var pm = el("p", "muted"); pm.appendChild(m); pm.appendChild(document.createTextNode(". " + T.mapa_nota)); t.appendChild(pm); }
+    if (o.lat && o.lon && D.mapa){ var pn = el("p", "muted"), bn = el("button", "link", T.na_mapie); bn.type = "button"; bn.addEventListener("click", function(){ d.close(); MAPA.pokaz(String(o.numer)); }); pn.appendChild(bn); pn.appendChild(document.createTextNode(". " + T.mapa_dokladna)); t.appendChild(pn); }
+    else if (o.okolica){ var m = el("a", null, T.mapa); m.href = "https://www.openstreetmap.org/?mlat=" + o.okolica.lat + "&mlon=" + o.okolica.lon + "#map=15/" + o.okolica.lat + "/" + o.okolica.lon; m.target = "_blank"; m.rel = "noopener"; var pm = el("p", "muted"); pm.appendChild(m); pm.appendChild(document.createTextNode(". " + T.mapa_nota)); t.appendChild(pm); }
     var cta = el("div", "cta-row"), b = el("a", "btn", T.zapytaj); b.href = "#kontakt";
     b.addEventListener("click", function(){
       d.close(); selTab("buy"); ofertaZapytanie = o.numer;
@@ -372,7 +472,9 @@ document.addEventListener("click", function(e){
   }
   function zHasha(){ var m = /^#oferta-(.+)$/.exec(location.hash); if (!m) return; var o = oferty.filter(function(x){ return x.numer === decodeURIComponent(m[1]); })[0]; if (o) pokaz(o); }
   window.addEventListener("hashchange", zHasha);
-  fetch(D.program.oferty, { mode: "cors", credentials: "omit" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(dane){
+  /* ?przyklad w adresie: zmyślone oferty na pustych łąkach, tylko do obejrzenia działania mapy */
+  var zrodlo = D.mapa && /[?&]przyklad\b/.test(location.search) ? D.mapa.dane + "przyklady.json" : D.program.oferty;
+  fetch(zrodlo, { mode: "cors", credentials: "omit" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(dane){
     if (!dane || !dane.wlaczona) return;
     var liczby = (dane.statystyki && dane.statystyki.transakcje_w_roku || []).filter(function(x){ return x.liczba > 0; });
     if (liczby.length){
@@ -382,10 +484,12 @@ document.addEventListener("click", function(e){
     }
     if (!dane.oferty || !dane.oferty.length) return;
     oferty = dane.oferty;
-    var h = document.getElementById("h-oferty"); h.textContent = h.dataset.aktualne || h.textContent;
-    var op = document.getElementById("oferty-opis"); op.textContent = op.dataset.aktualne || op.textContent;
+    var h = document.getElementById("h-oferty"); h.textContent = dane.przyklad ? T.przyklad_tytul : h.dataset.aktualne || h.textContent;
+    var op = document.getElementById("oferty-opis"); op.textContent = dane.przyklad ? T.przyklad_opis : op.dataset.aktualne || op.textContent;
     oferty.forEach(function(o){ lista.appendChild(karta(o)); });
     lista.hidden = false;
+    /* na mapie: dokładny budynek (lat, lon z programu); obrys i wysokość, gdy budynku jeszcze nie ma na mapie */
+    MAPA.ustaw(oferty.filter(function(o){ return o.lat && o.lon; }).map(function(o){ return { id: String(o.numer), lat: o.lat, lon: o.lon, obrys: o.obrys, wysokosc: o.wysokosc, przyklad: dane.przyklad, etykieta: kwota(o), opis: tytul(o) + ", " + kwota(o), cena: kwota(o), tytul: tytul(o), parametry: [parametry(o), miejsce(o)].filter(Boolean).join(" · "), zdjecie: o.zdjecia && o.zdjecia[0] && o.zdjecia[0].url, otworz: function(){ pokaz(o); } }; }));
     zHasha();
   }).catch(function(){});
 })();

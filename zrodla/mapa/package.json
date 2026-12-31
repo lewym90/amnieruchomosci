@@ -1,0 +1,10 @@
+{
+  "name": "mapa-am",
+  "private": true,
+  "description": "Mapa 3D Krakowa i okolic: silnik strony AM Nieruchomości",
+  "scripts": {
+    "build": "esbuild mapa.js --bundle --minify --format=esm --target=es2020 --outfile=../statyczne/strona/mapa/mapa.js && esbuild kafel.js --bundle --minify --format=iife --target=es2020 --outfile=../statyczne/strona/mapa/kafel.js"
+  },
+  "dependencies": { "earcut": "3.3.0", "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

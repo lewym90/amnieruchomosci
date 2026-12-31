@@ -162,7 +162,12 @@ def main():
     for j in jezyki:
         t = wczytaj(j["kod"])
         pola = pola_firmy(w, t)
-        uklad = [dict(s, szablon=f"strona/sekcje/{s['sekcja']}.html") for s in w["uklad"]]
+        z_mapa = w["mapa"]["wlaczona"]
+        uklad = [
+            dict(s, szablon=f"strona/sekcje/{s['sekcja']}.html")
+            for s in w["uklad"]
+            if s.get("gdy_mapa") in (None, z_mapa)
+        ]
         dane_js = {
             "jezyk": j["kod"],
             "program": w["program"],
@@ -176,6 +181,13 @@ def main():
             },
             "raport": {"wiecej": t["raport"]["przycisk_wiecej"], "zwin": t["raport"]["przycisk_zwin"]},
             "uslugi_licznik": t["uslugi"]["licznik"],
+            "mapa": {
+                "skrypt": static("strona/mapa/mapa.js") + "?v=" + wersja,
+                "pracownik": static("strona/mapa/kafel.js") + "?v=" + wersja,
+                "dane": static("strona/mapa/dane/"),
+            }
+            if z_mapa
+            else None,
         }
         kontekst = {
             "jezyk": j["kod"],

@@ -9,6 +9,10 @@
     "oferty": "https://188-68-247-201.sslip.io/agencja/publiczne/oferty.json",
     "zapytania": ""
   },
+  "mapa": {
+    "_opis": "wlaczona: false = strona bez mapy 3D, wracają sekcje Kraków, Obszar działania i zwykła lista ofert (docs/MAPA-3D.md)",
+    "wlaczona": true
+  },
   "firma": {
     "marka": "AM Nieruchomości",
     "nazwa_pelna": "AM Nieruchomości s.c. Michał Lewandowski, Agata Ceglińska",
@@ -18,7 +22,10 @@
     "telefon": "",
     "email": "",
     "stawka": "",
-    "cena_raportu": {"mieszkanie": 599, "dom": 899},
+    "cena_raportu": {
+      "mieszkanie": 599,
+      "dom": 899
+    },
     "okres_przechowywania_zapytan": "",
     "wspolnicy": [
       {
@@ -59,11 +66,17 @@
       "widoczna": true
     },
     {
-      "sekcja": "zasady",
-      "widoczna": true
+      "sekcja": "mapa",
+      "widoczna": true,
+      "gdy_mapa": true
     },
     {
-      "sekcja": "pasek",
+      "sekcja": "oferty",
+      "widoczna": true,
+      "gdy_mapa": false
+    },
+    {
+      "sekcja": "zasady",
       "widoczna": true
     },
     {
@@ -80,7 +93,8 @@
     },
     {
       "sekcja": "krakow",
-      "widoczna": true
+      "widoczna": true,
+      "gdy_mapa": false
     },
     {
       "sekcja": "proces",
@@ -95,19 +109,16 @@
       "widoczna": true
     },
     {
-      "sekcja": "motto",
-      "widoczna": true
-    },
-    {
       "sekcja": "obszar",
-      "widoczna": true
+      "widoczna": true,
+      "gdy_mapa": false
     },
     {
       "sekcja": "faq",
       "widoczna": true
     },
     {
-      "sekcja": "oferty",
+      "sekcja": "motto",
       "widoczna": true
     },
     {

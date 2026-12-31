@@ -320,6 +320,111 @@
       }
     ]
   },
+  "mapa": {
+    "aria": "Trójwymiarowa mapa Krakowa i okolic",
+    "lede": "Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje na mapie jedną rzecz, którą sprawdzamy przed podpisaniem umowy.",
+    "przyciski": {
+      "grupa": "Co pokazać na mapie",
+      "oferty": "Nasze oferty",
+      "zabytki": "Zabytki",
+      "powodz": "Ryzyko powodziowe",
+      "lotnisko": "Strefa lotniska",
+      "miejsca": "Gdzie działamy"
+    },
+    "ster": {
+      "grupa": "Sterowanie mapą",
+      "przybliz": "Przybliż",
+      "oddal": "Oddal",
+      "start": "Widok początkowy",
+      "pelny": "Pełny ekran",
+      "zamknij_pelny": "Zamknij pełny ekran",
+      "zamknij": "Zamknij opis"
+    },
+    "podpowiedz_mysz": "Przytrzymaj Ctrl i kręć kółkiem, żeby przybliżyć",
+    "podpowiedz_palec": "Przesuń w bok, żeby obrócić. Więcej na pełnym ekranie.",
+    "warstwy": [
+      {
+        "id": "zabytki",
+        "tytul": "Kamienice i zabytki",
+        "tekst": [
+          "Na złoto: budynki i obszary wpisane do rejestru zabytków. Prace przy takim budynku mogą wymagać pozwolenia konserwatora.",
+          "Sprawdzamy też gminną ewidencję zabytków oraz zasady parków kulturowych: Stare Miasto, Kazimierz ze Stradomiem i Nowa Huta. Tych mapa nie pokazuje."
+        ],
+        "legenda": [
+          {
+            "znak": "zloto",
+            "tekst": "budynek w rejestrze zabytków"
+          },
+          {
+            "znak": "zloto-pole",
+            "tekst": "obszar lub zespół w rejestrze"
+          }
+        ],
+        "zrodlo": "Źródło: Narodowy Instytut Dziedzictwa, rejestr zabytków, pobrano w grudniu 2026 r."
+      },
+      {
+        "id": "powodz",
+        "tytul": "Ryzyko powodziowe",
+        "tekst": [
+          "Na niebiesko: tereny, które według map państwowych może zalać powódź. Sprawdzamy je dla Wisły i jej dopływów, między innymi Wilgi, Prądnika, Dłubni i Serafy. Ma to znaczenie dla bezpieczeństwa i kosztu ubezpieczenia."
+        ],
+        "legenda": [
+          {
+            "znak": "woda1",
+            "tekst": "powódź raz na 100 lat lub częściej"
+          },
+          {
+            "znak": "woda2",
+            "tekst": "powódź raz na 500 lat"
+          },
+          {
+            "znak": "woda3",
+            "tekst": "teren zagrożony przy przerwaniu wału"
+          }
+        ],
+        "zrodlo": "Źródło: Wody Polskie, mapy zagrożenia powodziowego, wersja z 7 września 2022 r."
+      },
+      {
+        "id": "lotnisko",
+        "tytul": "Lotnisko w Balicach",
+        "tekst": [
+          "Na czerwono: obszar ograniczonego użytkowania wokół lotniska Kraków-Balice, podzielony na strefy A, B i C. Obowiązują w nim ograniczenia zabudowy i wymagania dotyczące ochrony budynków przed hałasem.",
+          "Sprawdzamy, czy nieruchomość leży w granicach obszaru i w której strefie."
+        ],
+        "legenda": [
+          {
+            "znak": "lot1",
+            "tekst": "strefa A"
+          },
+          {
+            "znak": "lot2",
+            "tekst": "strefa B"
+          },
+          {
+            "znak": "lot3",
+            "tekst": "strefa C"
+          }
+        ],
+        "zrodlo": "Źródło: uchwała nr XXXII/470/09 Sejmiku Województwa Małopolskiego z 25 maja 2009 r."
+      }
+    ],
+    "uwaga": "Mapa jest poglądowa. W Raporcie Weryfikacyjnym podajemy stan z dnia sprawdzenia i źródło.",
+    "bez_mapy": {
+      "tytul": "Sprawdzamy też",
+      "karty": [
+        3,
+        4,
+        5
+      ]
+    },
+    "dzielnica_link": "Co sprawdzamy w tej okolicy",
+    "miejsce_opis": "Złota linia to granica obszaru.",
+    "zobacz_oferte": "Zobacz ofertę",
+    "przyklad": "Przykład, nie oferta",
+    "blad": "Mapa trójwymiarowa nie działa w tej przeglądarce. Opisy pod przyciskami są dostępne.",
+    "zrodla_przycisk": "Źródła danych",
+    "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone."
+  },
   "proces": {
     "kicker": "Jak pracujemy",
     "tytul": "Pięć etapów, **od pierwszej rozmowy do aktu notarialnego.**",
@@ -615,8 +720,8 @@
   },
   "oferty": {
     "etykieta": "Nieruchomości",
-    "tytul_pusty": "Pierwsze nieruchomości są w trakcie weryfikacji.",
-    "opis_pusty": "Oferta pojawia się tutaj dopiero po podpisaniu umowy z właścicielem i zakończeniu weryfikacji. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
+    "tytul_pusty": "Każda oferta trafia tu **dopiero po sprawdzeniu dokumentów.**",
+    "opis_pusty": "Najpierw umowa z właścicielem i weryfikacja, potem publikacja. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
     "tytul_aktualne": "Aktualne oferty",
     "opis_aktualne": "Każda z nich ma podpisaną umowę z właścicielem i przeszła naszą weryfikację. Nic nie pasuje? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
     "przycisk": "Podam kryteria poszukiwań"
@@ -976,6 +1081,10 @@
     "pietra_od_jedynki": false,
     "m2": "m²",
     "blad_telefon": "Numer telefonu wygląda na niepełny. Prosimy go sprawdzić.",
-    "blad_email": "Adres e-mail wygląda na niepoprawny. Prosimy go sprawdzić."
+    "blad_email": "Adres e-mail wygląda na niepoprawny. Prosimy go sprawdzić.",
+    "mapa_dokladna": "Na mapie zaznaczony jest dokładny budynek.",
+    "na_mapie": "Pokaż na mapie 3D",
+    "przyklad_tytul": "Przykładowe oferty",
+    "przyklad_opis": "Trzy zmyślone nieruchomości na krakowskich Błoniach. Służą tylko do obejrzenia, jak będzie działać mapa."
   }
 }
