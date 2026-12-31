@@ -1,10 +1,10 @@
 {
   "jezyk": "en",
   "meta": {
-    "tytul": "Real estate agency in Kraków and the surrounding area | AM Nieruchomości",
-    "opis": "Real estate agency in Kraków and the surrounding area. We check every property legally and physically, and the buyer receives the findings in writing. Sales, lettings, inherited property and unresolved legal status.",
-    "og_tytul": "AM Nieruchomości – checked all the way",
-    "og_opis": "Real estate agency in Kraków and the surrounding area. We check every property before anyone signs.",
+    "tytul": "Real estate agency in Kraków and area | AM Nieruchomości",
+    "opis": "Real estate agency in Kraków and the surrounding area. We check the land register and the documents of every property. Sales, lettings and inheritance cases.",
+    "og_tytul": "AM Nieruchomości – documents first",
+    "og_opis": "Real estate agency in Kraków and the surrounding area. We check every property before anyone signs an agreement.",
     "lokalizacja_og": "en_GB"
   },
   "wspolne": {
@@ -64,7 +64,7 @@
     "cta": "Let’s talk"
   },
   "hero": {
-    "tytul": "We check every property **before anyone signs.**",
+    "tytul": "We check every property **before anyone signs an agreement.**",
     "lede": "Land and mortgage register, encumbrances, inheritance status, arrears to the owners’ association, floor area against the documents. We check all of it and give the buyer the findings in writing.",
     "przycisk_sprzedaje": "I’m selling a property",
     "przycisk_kupuje": "I’m buying a property",
@@ -89,7 +89,7 @@
       },
       {
         "tytul": "No listing without a signed agreement.",
-        "tekst": "Every property you see with us is real and available."
+        "tekst": "Every property on this website has a signed agreement with its owner. We take it down on the day it is sold or let."
       },
       {
         "tytul": "A report with every sale.",
@@ -168,12 +168,14 @@
         "tytul": "Sales",
         "podtytul": "Full brokerage with the Verification Report included",
         "akapity": [
-          "We handle the sale from the first document to the notarial deed. First we check the property. Then we prepare a price analysis based on actual transaction prices, photos and video, publish the listing and run the viewings.",
+          "We handle the sale from the first document to the notarial deed. First we check the property. Then we prepare a summary of transaction prices for similar properties, photos and video, publish the listing and run the viewings.",
           "Every week you receive a written report: what happened, what it means and what we plan for the following week."
         ],
-        "link": null,
         "dla_kogo": "Owners of flats, houses and land",
-        "wynagrodzenie": "A percentage, paid by the seller only, under an exclusive agreement"
+        "wynagrodzenie": "A percentage, paid by the seller only, under an exclusive agreement",
+        "slug": "sprzedaz",
+        "zapytanie": "sprzedaz",
+        "przycisk": "I’m selling a property"
       },
       {
         "tytul": "Difficult cases",
@@ -181,25 +183,23 @@
         "akapity": [
           "Properties with an unresolved legal status take months of work on documents and conversations with people in conflict. We start by establishing the legal and factual position and set it out for you in writing before any decision is made."
         ],
-        "link": {
-          "cel": "sprawy-trudne",
-          "tekst": "How we handle difficult cases"
-        },
         "dla_kogo": "Heirs, co-owners in dispute, owners of encumbered property",
-        "wynagrodzenie": "A flat fee for the preparatory stage plus a percentage on completion"
+        "wynagrodzenie": "A percentage on completion, with no separate fee for preparing the case",
+        "slug": "sprawy-trudne",
+        "zapytanie": "sprawa_trudna",
+        "przycisk": "I’ll describe my case"
       },
       {
         "tytul": "Verification Report",
         "podtytul": "For a property you are buying through someone else",
         "akapity": [
-          "You have found a flat and are due to pay the deposit in a few days. We check the property’s legal and physical condition and give you a written report, dated, numbered and signed."
+          "You have found a property yourself or through another agency and want it checked before you sign an agreement. We check its legal and physical condition and give you our findings in a written report, dated, numbered and signed."
         ],
-        "link": {
-          "cel": "raport",
-          "tekst": "What the report contains"
-        },
         "dla_kogo": "Buyers who found a property themselves or through another agency",
-        "wynagrodzenie": "A fixed price of [[cena_raportu]], whether or not the purchase goes ahead. Report within 5 working days."
+        "wynagrodzenie": "A fixed price of [[cena_raportu]], whether or not the purchase goes ahead. Report within 5 working days.",
+        "slug": "raport-weryfikacyjny",
+        "zapytanie": "raport",
+        "przycisk": "I’d like to order a report"
       },
       {
         "tytul": "Lettings",
@@ -208,16 +208,41 @@
           "We find a tenant and check them before they move into your flat. We prepare the tenancy agreement and a handover report with photos of the flat and the meter readings.",
           "If you live outside Kraków or abroad, we can look after the flat on an ongoing basis: settlements, contact with the tenant and dealing with breakdowns."
         ],
-        "link": null,
         "dla_kogo": "Landlords, including those living elsewhere",
-        "wynagrodzenie": "A one-off fee when the agreement is signed, ongoing management by subscription"
+        "wynagrodzenie": "A one-off fee when the tenancy agreement is signed, paid by one party only: who pays and how much is stated in every listing. Ongoing management by subscription.",
+        "slug": "najem",
+        "zapytanie": "najem",
+        "przycisk": "I want to let a flat",
+        "zakres_tytul": "What **our letting service** covers",
+        "zakres": [
+          {
+            "tytul": "Listing and viewings",
+            "tekst": "We prepare the description and photos, publish the listing and show the flat to those interested."
+          },
+          {
+            "tytul": "Tenant verification",
+            "tekst": "We check the tenant before the agreement is signed, with their knowledge and within the limits of the law."
+          },
+          {
+            "tytul": "Agreement",
+            "tekst": "We prepare the tenancy agreement. Both parties receive it to read calmly before signing."
+          },
+          {
+            "tytul": "Handover record",
+            "tekst": "When the keys are handed over, we draw up a handover record with photos of the flat and the meter readings."
+          },
+          {
+            "tytul": "Ongoing management",
+            "tekst": "On request, we handle the accounts, contact with the tenant and breakdowns. This part is covered by a subscription."
+          }
+        ]
       }
     ]
   },
   "raport": {
     "kicker": "Verification Report",
     "tytul": "A document you can put on the table **and show your family.**",
-    "lede": "The report is analytical: it sets out facts established from documents and sources, compares them and analyses them. Every finding states its source and the date and time it was checked. The buyer receives the report in print, in a folder, before signing the preliminary agreement. We deliver the report within 5 working days of your order. If an office or a housing cooperative takes longer to issue a document, we note this in the report and send a supplement.",
+    "lede": "The report sets out facts established from documents and sources, compares them and analyses them. Every finding states its source and the date and time it was checked.",
     "czym_nie_jest_aria": "What the report is not",
     "czym_nie_jest": [
       "It is not a legal opinion or advice of any kind.",
@@ -273,8 +298,8 @@
         "opis": "Identity, authority, powers of attorney, consistency with the register, representation of companies"
       },
       {
-        "tytul": "Identified risks",
-        "opis": "A numbered list: the established facts and an assessment of how significant they are"
+        "tytul": "Discrepancies and gaps",
+        "opis": "A numbered list of discrepancies between the listing and the sources"
       },
       {
         "tytul": "Summary",
@@ -283,16 +308,19 @@
     ],
     "sekcja_zrodla": {
       "tytul": "Sources and disclaimer",
-      "opis": "Date and time of each check, scope of responsibility, professional indemnity policy number, appendices"
+      "opis": "Date and time of each check, scope of responsibility, appendices"
     },
     "przycisk_wiecej": "Full contents: 11 sections and sources",
     "przycisk_zwin": "Collapse contents",
-    "klauzula": "This report was prepared on the basis of documents and information obtained from the sources listed, as at [date]. The findings relate only to the position on that day. The report is analytical and is not a legal opinion, advice or a valuation. Our business is covered by the compulsory third-party liability insurance of a real estate broker, policy no. [number]."
+    "klauzula": "This report was prepared on the basis of documents and information obtained from the sources listed, as at [date]. The findings relate only to the position on that day. The report is analytical and is not a legal opinion, advice or a valuation.",
+    "termin": "The report is ready within 5 working days of your order. The data comes from public offices and registers, so it is best to order the report before you agree a date for paying the deposit. If an office or a housing cooperative takes longer to issue a document, we note this in the report and send a supplement.",
+    "przyklad": "See a sample report",
+    "przyklad_nota": "PDF in Polish, 12 pages. The address, the register entry and the people are invented."
   },
   "krakow": {
     "kicker": "Kraków and the surrounding area",
     "tytul": "Here, **a listing won’t tell you everything.**",
-    "lede": "The Kraków market has its own pitfalls. Besides the land register and the owners’ association’s documents, we check things that in this region can change a property’s value or a buyer’s plans.",
+    "lede": "The Kraków market has its own pitfalls. Besides the land register and the owners’ association’s documents, we check things that in this region can change a property’s price or a buyer’s plans.",
     "karty": [
       {
         "tytul": "Tenement houses and heritage",
@@ -321,6 +349,7 @@
     ]
   },
   "mapa": {
+    "kicker": "3D map",
     "aria": "Three-dimensional map of Kraków and the surrounding area",
     "lede": "A three-dimensional model of Kraków and four counties. Each button shows one thing we check before you sign an agreement.",
     "przyciski": {
@@ -439,8 +468,8 @@
         "tekst": "We check the legal and physical condition. If something is wrong, we tell you straight away, not three months later."
       },
       {
-        "tytul": "Price analysis",
-        "tekst": "We compare actual transaction prices from notarial deeds for similar properties nearby, not asking prices from listings. This is not a valuation."
+        "tytul": "Price summary",
+        "tekst": "We put together the transaction prices of similar properties nearby. This is not a valuation."
       },
       {
         "tytul": "Preparation and listing",
@@ -496,7 +525,7 @@
     "tytul": "Difficult cases. **Clean transactions.**",
     "lede": "Many of these cases can be seen through to the end. They take months of work on documents, conversations with people in a difficult situation, and patience.",
     "akapity": [
-      "We start by establishing the legal and factual position. We set out for you in writing what needs to be done, in what order and how long it may take. This stage is priced separately, and you can stop there if you wish."
+      "We start by establishing the legal and factual position from documents and registers, and then handle the sale. All of this is covered by a single brokerage fee, with no separate charge for this stage."
     ],
     "uwaga": "Where a case needs court proceedings or legal assistance, we tell you that you need an advocate, a legal adviser or a notary.",
     "przycisk": "I’ll describe my case",
@@ -530,7 +559,7 @@
     "czego_nie_robimy": [
       {
         "tytul": "We don’t promise a price or a date.",
-        "tekst": "We give you an analysis based on transaction prices and tell you what follows from it, even when it isn’t good news."
+        "tekst": "We give you a summary of transaction prices and show you what the documents and registers contain, even when it isn’t good news."
       },
       {
         "tytul": "We don’t take fees from both sides.",
@@ -548,8 +577,8 @@
   },
   "motto": {
     "aria": "Motto",
-    "tekst": "Checked all the way.",
-    "podpis": "Checked before you sign and handled all the way to the notarial deed."
+    "tekst": "Documents first, then signatures.",
+    "podpis": "We check the documents before you sign and handle the matter all the way to the notarial deed."
   },
   "obszar": {
     "kicker": "Where we work",
@@ -651,7 +680,7 @@
       {
         "pytanie": "How much does it cost?",
         "odpowiedz": [
-          "There is one published rate: [[stawka]]. On a sale, the fee is paid by the seller only, once the sale agreement has been signed as a notarial deed. We accept payment by bank transfer only. For difficult cases, the preparatory stage is priced separately. The Verification Report for buyers has a fixed price of [[cena_raportu]], and is delivered within 5 working days."
+          "There is one published rate: [[stawka]]. The fee is always paid by one party only: the one who signed a brokerage agreement with us, and this is known from the outset. When we handle a sale for the owner, only the seller pays, once the sale agreement has been signed as a notarial deed. Each listing states who pays the fee. We accept payment by bank transfer only. For difficult cases there is no separate charge for the preparatory stage. The Verification Report for buyers has a fixed price of [[cena_raportu]], and is delivered within 5 working days."
         ]
       },
       {
@@ -663,13 +692,13 @@
       {
         "pytanie": "Are you insured?",
         "odpowiedz": [
-          "Yes. A real estate broker in Poland must hold third-party liability insurance for damage caused in connection with brokerage activities. Each of us has our own policy. We give the policy numbers on this website, in the agreement and in every report: [[polisy]]."
+          "Yes. A real estate broker in Poland must hold third-party liability insurance for damage caused in connection with brokerage activities. Each of us has our own policy. We give the policy numbers on this website and in the agreement: [[polisy]]."
         ]
       },
       {
         "pytanie": "Why do you need an identity document?",
         "odpowiedz": [
-          "A real estate broker is an obliged institution under the Polish Act on Counteracting Money Laundering and Terrorist Financing. Before starting work with a client, we must apply customer due diligence measures, including identifying the client and verifying their identity and, in certain cases, establishing the beneficial owner. If these measures cannot be applied, the law does not allow us to work together.",
+          "When a property is sold, a real estate broker is an obliged institution under the Polish Act on Counteracting Money Laundering and Terrorist Financing. For lettings this applies to agreements with a monthly rent of at least the equivalent of EUR 10,000. In those cases, before we start working together, we must identify the client and verify their identity and, in certain cases, establish the beneficial owner. If this is not possible, the law does not allow us to work together. For other lettings we only ask for the data needed for the agreement itself.",
           "[More about our AML procedure](okno:aml)"
         ]
       },
@@ -683,13 +712,13 @@
         "pytanie": "Can I withdraw from the agreement?",
         "odpowiedz": [
           "Yes, if you are a consumer. We have no fixed office, so our agreements are concluded off-premises or at a distance. In that case you may withdraw within 14 days without giving a reason, under the Polish Consumer Rights Act. You will receive information about this right and a model withdrawal form together with the agreement.",
-          "If you would like us to start work before that period ends, we will ask you for an explicit request in writing."
+          "If you would like us to start work before that period ends, we will ask you for an explicit request in writing. If you then withdraw, you pay only for the part of the service performed up to that day, and once the service has been performed in full (for example, we have delivered the Verification Report), the right of withdrawal expires. We will tell you about this before we start."
         ]
       },
       {
-        "pytanie": "How is a price analysis different from a valuation?",
+        "pytanie": "How is a price summary different from a valuation?",
         "odpowiedz": [
-          "A price analysis compares the transaction prices of similar properties nearby, based on prices in notarial deeds rather than in listings. It is not a valuation. Formal valuations are carried out by licensed property valuers."
+          "A price summary shows what similar properties nearby sold for. It is not a valuation. Formal valuations are carried out by licensed property valuers."
         ]
       },
       {
@@ -823,7 +852,7 @@
       "uwaga": "Please don’t enter the land register number, your PESEL number or document scans here. We will ask for documents at the meeting.",
       "imie": "First name",
       "wiadomosc": "A few words about your case (optional)",
-      "zgoda": "I have read the [information on the processing of personal data](okno:rodo).",
+      "zgoda": "By sending the enquiry, you provide us with the data entered so that we can reply. Details in the [information on the processing of personal data](okno:rodo).",
       "dalej": "Next",
       "wstecz": "Back",
       "wyslij": "Send enquiry",
@@ -849,14 +878,15 @@
     }
   },
   "stopka": {
-    "opis": "Real estate agency in Kraków and the surrounding area. We check every property legally and physically, and the buyer receives the findings in writing.",
-    "haslo": "Checked all the way.",
+    "opis": "Real estate agency in Kraków and the surrounding area. We check the land and mortgage register and the documents of every property, and we put our findings in writing.",
+    "haslo": "Documents first, then signatures.",
     "kontakt": "Contact",
     "prawne": {
       "rodo": "Privacy policy",
       "aml": "Anti-money laundering",
       "cookies": "Cookies",
-      "nota": "Legal notice"
+      "nota": "Legal notice",
+      "regulamin": "Terms of service"
     },
     "firma": "[[nazwa_pelna]], [[adres]], NIP (tax ID) [[nip]], REGON [[regon]].",
     "oc": "Compulsory third-party liability insurance of a real estate broker: [[polisy]].",
@@ -876,13 +906,20 @@
           "akapit": "Your data is controlled by the partners of the civil-law partnership [[nazwa_pelna]], [[adres]], NIP (tax ID) [[nip]]. Contact on personal data matters: [[email]], [[telefon]]."
         },
         {
+          "akapit": "The partners jointly determine the purposes and means of processing (joint controllers, Article 26 GDPR). They have agreed that each of them provides information and handles your requests. You may contact either of them at the address above."
+        },
+        {
           "naglowek": "Purposes and legal bases"
         },
         {
           "lista": [
             "Responding to your enquiry and contact before an agreement is concluded, at your request: Article 6(1)(b) GDPR.",
             "Concluding and performing a brokerage agreement or an agreement to prepare a Verification Report: Article 6(1)(b) GDPR.",
+            "Unambiguous identification of the party to the brokerage agreement – PESEL number (or, if none, date of birth) and the type, series and number of the identity document entered in the agreement: Article 6(1)(b) GDPR (conclusion of the agreement) and Article 6(1)(f) GDPR, based on our legitimate interest in making sure the agreement is concluded by the owner or an authorised person, preventing fraud and being able to claim our fee. We do not keep copies of the document; the data is encrypted in our system.",
             "Compliance with legal obligations, in particular under the Act on Counteracting Money Laundering and Terrorist Financing and tax and accounting law: Article 6(1)(c) GDPR.",
+            "Arranging and conducting property viewings (first name, telephone number, date and post-viewing remarks; the owner receives the remarks without your name): Article 6(1)(f) GDPR, based on our legitimate interest in organising viewings. We keep this data while the listing is active and for one month after it ends. A signed viewing record (first name and surname, contact details, signature, date) is kept until the end of our brokerage agreement with the owner, for [[okres_ochronny]] after it and one further month; if during that time a person named in the record or a person close to them concludes the agreement, until the fee is settled and, in a dispute, until the claims become time-barred: Article 6(1)(f) GDPR (documenting the viewing, establishing and pursuing claims).",
+            "After our brokerage agreement with the owner ends, we give the owner a list of the people who signed a viewing record or made a purchase or rental offer or negotiated its terms through us – with first name, surname and date. If the property is sold or let within [[okres_ochronny]] of the end of that agreement, we check whether the agreement was concluded by a person on the list or a person close to them (for a sale – in the land and mortgage register) to establish whether our fee is due: Article 6(1)(f) GDPR (establishing and pursuing claims).",
+            "Information about listings, review requests and other marketing messages: only with your consent for the given contact channel (Article 6(1)(a) GDPR, Article 398 of the Polish Electronic Communications Law). You may withdraw consent at any time without affecting the lawfulness of earlier contact.",
             "Establishing, pursuing or defending claims: Article 6(1)(f) GDPR, based on our legitimate interest."
           ]
         },
@@ -890,7 +927,7 @@
           "naglowek": "Retention period"
         },
         {
-          "akapit": "Data from enquiries that did not lead to an agreement is kept for no longer than [[okres_przechowywania_zapytan]]. Data related to an agreement is kept for the duration of the agreement and then until the limitation periods for claims and the periods required by tax law have expired. Documentation collected as part of customer due diligence is kept for 5 years from the day on which the business relationship ended or the occasional transaction was carried out, as required by the Act on Counteracting Money Laundering and Terrorist Financing."
+          "akapit": "Data from enquiries that did not lead to an agreement is kept for no longer than [[okres_przechowywania_zapytan]]. Data related to an agreement is kept for the duration of the agreement and then until the limitation periods for claims and the periods required by tax law have expired. Documentation collected as part of customer due diligence is kept for 5 years from the day the business relationship ended or the occasional transaction was carried out (Article 49 of the Polish Act on Counteracting Money Laundering and Terrorist Financing) and is then deleted."
         },
         {
           "naglowek": "Recipients"
@@ -902,7 +939,7 @@
           "naglowek": "Your rights"
         },
         {
-          "akapit": "You have the right to access your data, to rectify, erase or restrict its processing, to data portability and to object to processing based on Article 6(1)(f) GDPR. You also have the right to lodge a complaint with the President of the Personal Data Protection Office (ul. Stanisława Moniuszki 1A, 00-014 Warsaw)."
+          "akapit": "You have the right to access your data, to rectify, erase or restrict its processing, to data portability and to object to processing based on Article 6(1)(f) GDPR. You also have the right to lodge a complaint with the President of the Personal Data Protection Office (ul. Moniuszki 1A, 00-014 Warsaw)."
         },
         {
           "naglowek": "Voluntary provision"
@@ -980,13 +1017,67 @@
           "akapit": "The Verification Report is an analytical document containing facts, their comparison and analysis. It is not a legal opinion or a valuation and contains no recommendation."
         },
         {
-          "akapit": "A price analysis is a comparison of transaction prices and is not a valuation of property within the meaning of Polish real estate law."
+          "akapit": "A price summary shows the transaction prices of similar properties and is not a valuation of property within the meaning of Polish real estate law."
         },
         {
           "akapit": "Illustrations on this website are for illustrative purposes only. Photos generated with AI are marked in their captions."
         },
         {
           "akapit": "This is a translation of the Polish website. In the event of any discrepancy, the Polish version prevails."
+        }
+      ]
+    },
+    "regulamin": {
+      "tytul": "Terms of electronic services",
+      "tresc": [
+        {
+          "akapit": "These terms govern the use of the agency's website (Article 8 of the Polish Act of 18 July 2002 on Providing Services by Electronic Means)."
+        },
+        {
+          "naglowek": "Service provider"
+        },
+        {
+          "akapit": "The partners of the civil-law partnership [[nazwa_pelna]], [[adres]], NIP (tax ID) [[nip]], e-mail: [[email]], tel. [[telefon]]."
+        },
+        {
+          "naglowek": "Services"
+        },
+        {
+          "lista": [
+            "Browsing the website, listings and guides – free of charge.",
+            "Contact form – sending an enquiry to the agency, free of charge.",
+            "Verification Report order form – sending an order. The Report itself is a paid service: its scope, sources, price and deadline are confirmed before work starts, together with information on the right of withdrawal."
+          ]
+        },
+        {
+          "naglowek": "Technical requirements"
+        },
+        {
+          "akapit": "A device with internet access and an up-to-date browser (Chrome, Firefox, Safari or Edge) with JavaScript enabled. The forms require an e-mail address or a telephone number."
+        },
+        {
+          "naglowek": "Rules of use"
+        },
+        {
+          "akapit": "Providing unlawful content is prohibited. The agreement to browse the website is concluded when it is opened and ends when it is left; the agreement to use a form is concluded when it is sent and ends when we reply. You may stop using the services at any time."
+        },
+        {
+          "naglowek": "Verification Report"
+        },
+        {
+          "akapit": "The Report covers only the sources listed in it, as at the date stated in it. It is an analytical document and is not a legal opinion, advice or a valuation. The agency is liable for its performance under the Polish Civil Code."
+        },
+        {
+          "naglowek": "Complaints"
+        },
+        {
+          "akapit": "Complaints may be sent by e-mail or in writing to the service provider's address. We reply within 14 days. Consumers may seek help from a municipal (district) consumer ombudsman or the regional Trade Inspection."
+        },
+        {
+          "naglowek": "Personal data and changes"
+        },
+        {
+          "akapit": "Data processing is described in the [privacy policy](okno:rodo). These terms may change for important reasons (changes in law or in the services); we announce changes on the website at least 14 days in advance, and services ordered earlier remain subject to the terms in force on the day of the order. In case of discrepancies, the Polish version prevails."
         }
       ]
     }
@@ -1048,7 +1139,6 @@
     "transakcje_rok": "{liczba} {forma} in {rok}",
     "krok": "Step {n} of 3",
     "blad_lokalizacja": "Please enter the town or district.",
-    "blad_zgoda": "Please confirm that you have read the information on the processing of personal data.",
     "blad_brak": "Please enter your first name and a phone number or e-mail address.",
     "blad_wysylki": "The enquiry could not be sent. Please try again or send it from your e-mail program.",
     "wysylanie": "Sending…",
@@ -1077,7 +1167,6 @@
       "termin_zadatku": "Deposit due"
     },
     "nie_podano": "not given",
-    "zgoda_tekst": "I have read the information on the processing of personal data.",
     "wiecej_pytan": "More questions ({n})",
     "mniej_pytan": "Fewer questions",
     "pietra_od_jedynki": false,
@@ -1088,5 +1177,46 @@
     "na_mapie": "Show on the 3D map",
     "przyklad_tytul": "Sample listings",
     "przyklad_opis": "Three invented properties on the Błonia meadow. They only show how the map will work."
+  },
+  "podstrony": {
+    "poradnik": "Guide",
+    "poradniki": "Guides",
+    "poradniki_opis": "Guides to selling and buying property in Kraków: taxes, inheritance, cooperative ownership, checking a flat before paying a deposit.",
+    "stan_prawny": "Law as of {data}",
+    "zastrzezenie": "This is general information, not legal or tax advice. For your own case, please ask a lawyer or an accountant.",
+    "zrodla": "Sources",
+    "porozmawiajmy": "Let’s talk about your case",
+    "wszystkie_oferty": "Back to properties",
+    "kontakt": "Contact",
+    "menu": "Home",
+    "brak": "Guides are coming soon.",
+    "uslugi": "Services",
+    "usluga_wiecej": "Service details",
+    "pytania": "Frequently asked questions",
+    "inne_uslugi": "Other services",
+    "oferty": "Properties for sale and to let",
+    "oferty_opis": "Current AM Nieruchomości listings in Kraków and the surrounding area: flats, houses and plots for sale and to let, each verified and under an agreement with the owner.",
+    "wszystkie": "All",
+    "szczegoly": "Listing details",
+    "liczba_ofert": "Listings: {n}",
+    "obszar_tytul": "{miejsce}: property sales, purchases and lettings",
+    "obszar_sprawdzamy": "What we check with particular care here",
+    "obszar_oferty": "Current listings in this area",
+    "obszar_brak_ofert": "We have no listings in this area at the moment. Leave your criteria and we will get in touch when a suitable property comes up.",
+    "obszar_wszystkie": "All places",
+    "obszar_skrot": "In short",
+    "obszar_skrot_uslugi": "What we do",
+    "obszar_skrot_sprawdzamy": "What we look at here",
+    "obszar_skrot_ceny": "Flat prices",
+    "obszar_skrot_ceny_wartosc": "median {mediana} PLN per m² ({ile} transactions)",
+    "obszar_ceny_tytul": "What flats sold for here",
+    "obszar_ceny_krakow": "Transactions from {od}–{do} within {promien} m of the district centre: {ile}.",
+    "obszar_ceny_gmina": "Transactions from {od}–{do} in {miejsce}: {ile}.",
+    "obszar_ceny_mediana": "Median price per m²",
+    "obszar_ceny_polowa": "Half of the transactions fell within",
+    "obszar_ceny_metraz": "Average floor area",
+    "obszar_ceny_zrodlo": "Calculated from open-market sales of whole flats, without any data on the parties. This is a summary of completed transactions, not a valuation report: the price of a specific flat depends on its condition, floor and much more.",
+    "okruszki": "Breadcrumb",
+    "usluga_tytul": "{usluga} in Kraków and area | AM Nieruchomości"
   }
 }

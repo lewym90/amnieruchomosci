@@ -1,0 +1,5 @@
+{% extends "strona/baza.html" %}{% load strona %}
+{% block tresc %}<header class="pod-h"><div class="wrap">{% include "strona/podstrony/_okruszki.html" %}<div class="pod-g"><div><h1>{{ t.obszar.tytul|tekst:pola }}</h1></div><div class="pod-t"><p>{{ t.obszar.lede|tekst:pola }}</p><p class="muted">{{ t.obszar.nota|tekst:pola }}</p></div></div></div></header>
+<section class="sec"><div class="wrap"><ul class="dz-siatka">{% for x in dzielnice %}<li><a href="{{ x.adres }}"><img src="{{ x.obraz_maly }}" alt="" width="800" height="600" loading="lazy" decoding="async"><b>{{ x.nazwa }}</b><span>{{ x.numer_opis }}</span></a></li>{% endfor %}</ul></div></section>
+<section class="sec jasna"><div class="wrap obszar-grupy">{% for g in t.obszar.grupy|pozostale:1 %}<div class="obszar-g"><h3>{{ g.nazwa }}</h3><ul>{% for m in g.miejsca %}<li>{{ m }}</li>{% endfor %}</ul></div>{% endfor %}</div></section>
+{% include "strona/podstrony/_koniec.html" %}{% endblock %}

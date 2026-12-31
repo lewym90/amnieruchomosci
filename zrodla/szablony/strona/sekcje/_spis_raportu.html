@@ -1,0 +1,11 @@
+{% load static strona %}<div class="sheet" aria-label="{{ t.raport.arkusz_aria }}">
+      <div class="top"><img src="{% static 'strona/img/znak.webp' %}" alt="{{ w.firma.marka }}" width="63" height="40"><div>{% for l in t.raport.arkusz_naglowek %}{{ l }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div></div>
+      <h3>{{ t.raport.arkusz_tytul }}</h3>
+      <p class="sub">{{ t.raport.arkusz_podtytul|tekst:pola }}</p>
+      <ol class="toc" id="toc">
+        {% for s in t.raport.sekcje %}<li{% if forloop.counter > 5 %} class="x"{% endif %}><div><b>{{ s.tytul }}</b><span>{{ s.opis|tekst:pola }}</span></div></li>
+        {% endfor %}<li class="last x"><div><b>{{ t.raport.sekcja_zrodla.tytul }}</b><span>{{ t.raport.sekcja_zrodla.opis|tekst:pola }}</span></div></li>
+      </ol>
+      <button type="button" class="toc-more" id="tocMore" aria-expanded="false" aria-controls="toc">{{ t.raport.przycisk_wiecej }}</button>
+      <div class="clause"><p>{{ t.raport.klauzula|tekst:pola }}</p></div>
+    </div>

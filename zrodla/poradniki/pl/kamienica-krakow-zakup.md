@@ -21,7 +21,7 @@ zrodla:
 ---
 
 Mieszkanie w kamienicy na Starym Mieście, Kazimierzu, Kleparzu czy w Podgórzu ma swój urok, ale też obowiązki
-i ryzyka, których nie ma w bloku. Oto, co sprawdzić, zanim wpłacą Państwo zadatek.
+i ryzyka, których nie ma w bloku. Oto co sprawdzić, zanim wpłacą Państwo zadatek.
 
 ## 1. Ochrona zabytków
 
@@ -100,7 +100,7 @@ krótkoterminowego.
 
 Kamienice łączą wszystko, co sprawdzamy w Raporcie Weryfikacyjnym: księgę wieczystą, ochronę konserwatorską,
 lokatorów, współwłasność i stan techniczny. Przy udziałach i sprawach z lokatorami prowadzimy **sprawy trudne**:
-najpierw ustalamy stan faktyczny i prawny, potem przedstawiamy na piśmie, co jest do zrobienia.
+najpierw ustalamy stan faktyczny i prawny na podstawie dokumentów, a potem prowadzimy sprzedaż.
 
 *Poradnik opisuje stan prawny na 24 listopada 2026 roku. Nie jest poradą prawną. W sprawach dotyczących zabytków
 ostateczne informacje przekazuje właściwy konserwator zabytków.*

@@ -4,7 +4,7 @@ opis: "Przyjęcie spadku, sąd czy notariusz, urząd skarbowy, księga wieczysta
 slug: mieszkanie-po-spadku-krakow
 jezyk: pl
 data: 2026-11-24
-stan_prawny: "24 listopada 2026"
+stan_prawny: "31 grudnia 2026"
 powiazane: sprawy-trudne
 zrodla:
   - "Kodeks cywilny, art. 198, 1015, 1025–1027, 1031 § 2, 1036, 1051–1055"
@@ -86,7 +86,7 @@ Formalnie sprzedaż jest możliwa także przed wpisem spadkobierców, jeśli dok
 wpisanej w księdze. Kupujący i banki wolą jednak księgę zgodną ze stanem prawnym.
 
 Jeśli mieszkanie to spółdzielcze własnościowe prawo do lokalu bez księgi, kluczowe jest zaświadczenie ze spółdzielni
-(więcej w poradniku o mieszkaniach spółdzielczych).
+(więcej w [poradniku o mieszkaniach spółdzielczych](../spoldzielcze-wlasnosciowe-prawo-sprzedaz/)).
 
 ## 5. Sprzedaż przed działem spadku czy po nim?
 
@@ -114,7 +114,7 @@ w którym mieszkanie **nabył zmarły**, a nie od dnia śmierci czy działu spad
 Przykład: ojciec kupił mieszkanie w 2015 roku, zmarł w 2025 roku. Syn sprzedaje je w 2026 roku. Od końca roku nabycia
 przez ojca minęło ponad 5 lat, więc sprzedaż nie jest źródłem przychodu w podatku dochodowym i nie trzeba składać PIT-39.
 
-Jeśli zmarły kupił mieszkanie niedawno, zasady rozliczenia opisujemy w poradniku o sprzedaży przed upływem 5 lat.
+Jeśli zmarły kupił mieszkanie niedawno, zasady rozliczenia opisujemy w [poradniku o sprzedaży przed upływem 5 lat](../sprzedaz-przed-5-latami-podatek/).
 
 ## 7. Co jeszcze sprawdzi kupujący
 
@@ -129,8 +129,8 @@ a wtedy najłatwiej stracić kupującego.
 ## Jak możemy pomóc
 
 Mieszkania po spadku to część naszej pracy przy **sprawach trudnych**. Zaczynamy od ustalenia stanu prawnego
-i przedstawiamy na piśmie, co jest do zrobienia, w jakiej kolejności i ile to może potrwać. Tam, gdzie potrzebne
+na podstawie dokumentów i rejestrów, a potem prowadzimy sprzedaż. Tam, gdzie potrzebne
 jest postępowanie sądowe albo pomoc prawna, mówimy wprost, że potrzebny jest adwokat, radca prawny lub notariusz.
 
-*Poradnik opisuje stan prawny na 24 listopada 2026 roku. Nie jest poradą prawną ani podatkową. W konkretnej sprawie
+*Poradnik opisuje stan prawny na 31 grudnia 2026 roku. Nie jest poradą prawną ani podatkową. W konkretnej sprawie
 warto potwierdzić szczegóły u notariusza, prawnika lub doradcy podatkowego.*

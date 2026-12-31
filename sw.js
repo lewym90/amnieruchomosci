@@ -1,6 +1,6 @@
 // Kopia strony na wypadek braku internetu. Najpierw sieć, kopia tylko awaryjnie.
 // Dane z programu biura (oferty, zapytania) nie są zapisywane.
-const C = "am-6ee7714d0f";
+const C = "am-73330b7fcf";
 const ROOT = "/amnieruchomosci/";
 self.addEventListener("install", e => {
   self.skipWaiting();

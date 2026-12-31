@@ -4,7 +4,7 @@ opis: "Jak liczyć 5 lat, ile wynosi podatek, co można odliczyć, kiedy złoży
 slug: sprzedaz-przed-5-latami-podatek
 jezyk: pl
 data: 2026-11-24
-stan_prawny: "24 listopada 2026"
+stan_prawny: "31 grudnia 2026"
 powiazane: uslugi
 zrodla:
   - "Ustawa z 26 lipca 1991 r. o podatku dochodowym od osób fizycznych, art. 10 ust. 1 pkt 8 i ust. 5, art. 19, art. 21 ust. 1 pkt 131 i ust. 25–30a, art. 22 ust. 6c–6e, art. 30e"
@@ -14,7 +14,7 @@ zrodla:
   - "Spłata kredytu na sprzedawane mieszkanie (art. 21 ust. 30a, od 2022 r.): https://ksiegowosc.infor.pl/wiadomosci/5451467,Ulga-mieszkaniowa-w-PIT-splata-kredytu.html"
   - "Przekształcenie spółdzielczego własnościowego prawa a termin 5 lat: https://www.podatki.biz/i238390/vat-przeniesienia-wlasnosci-mieszkania-spoldzielczego/vat-przeniesienia-wlasnosci-mieszkania-spoldzielczego.htm"
   - "Przekształcenie prawa lokatorskiego a termin 5 lat: https://poradnikprzedsiebiorcy.pl/-sprzedaz-spoldzielczego-lokatorskiego-prawa-do-lokalu-na-gruncie-pit"
-  - "Projekt UD116 bez zmian w uldze mieszkaniowej (wersja z 23 lipca 2026 r.): https://pl.andersen.com/newsletter/mf-wycofuje-sie-z-wiekszosci-zmian-uszczelniajacych-w-pit-i-cit-ale-proponuje-rowniez-nowe-rozwiazania/"
+  - "Ustawa z 5 listopada 2026 r. o zmianie ustaw o podatkach dochodowych (Dz.U. 2026 poz. 1585): https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf"
 ---
 
 Sprzedaż mieszkania przed upływem pięciu lat nie zawsze kończy się podatkiem. Trzeba jednak dobrze policzyć
@@ -33,7 +33,7 @@ własności, więc nie przesuwa terminu.
 Kilka sytuacji szczególnych:
 
 - **Spadek.** Od 2019 roku liczy się koniec roku, w którym mieszkanie nabył zmarły, a nie data spadku. Opisujemy
-  to w poradniku o sprzedaży mieszkania po spadku.
+  to w [poradniku o sprzedaży mieszkania po spadku](../mieszkanie-po-spadku-krakow/).
 - **Darowizna.** Liczy się koniec roku, w którym otrzymali Państwo darowiznę.
 - **Spółdzielcze własnościowe prawo przekształcone w odrębną własność.** W interpretacjach organów podatkowych
   przekształcenie nie jest nowym nabyciem, więc liczy się rok nabycia prawa spółdzielczego.
@@ -83,8 +83,8 @@ Zwolnienie liczy się proporcjonalnie:
 Jeśli w zeznaniu zadeklarują Państwo wydatki, których potem nie poniosą, trzeba złożyć korektę i zapłacić podatek
 z odsetkami za zwłokę.
 
-W 2025 i 2026 roku Ministerstwo Finansów proponowało zawężenie ulgi, ale w wersji projektu z lipca 2026 roku
-zrezygnowało z tych zmian. Według stanu na 24 listopada 2026 roku zasady opisane wyżej obowiązują bez zmian.
+W 2025 i 2026 roku Ministerstwo Finansów proponowało zawężenie ulgi, ale z tego zrezygnowało. Ustawa z 5 listopada
+2026 roku, która zmienia podatki dochodowe od 1 stycznia 2027 roku, nie ogranicza ulgi mieszkaniowej.
 
 ## Na co uważać
 
@@ -97,8 +97,7 @@ zrezygnowało z tych zmian. Według stanu na 24 listopada 2026 roku zasady opisa
 ## Jak możemy pomóc
 
 Przy sprzedaży sprawdzamy podstawę nabycia i datę aktu, więc wcześnie widać, czy transakcja wypada w okresie
-pięcioletnim. Wtedy można ustalić termin aktu tak, żeby nie płacić podatku bez potrzeby. Samo rozliczenie
-podatku warto powierzyć doradcy podatkowemu lub biuru rachunkowemu.
+pięcioletnim. Samo rozliczenie podatku warto powierzyć doradcy podatkowemu lub biuru rachunkowemu.
 
-*Poradnik opisuje stan prawny na 24 listopada 2026 roku. Nie jest poradą podatkową. W konkretnej sprawie warto
+*Poradnik opisuje stan prawny na 31 grudnia 2026 roku. Nie jest poradą podatkową. W konkretnej sprawie warto
 potwierdzić rozliczenie u doradcy podatkowego.*

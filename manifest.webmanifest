@@ -1,7 +1,7 @@
 {
   "name": "AM Nieruchomości",
   "short_name": "AM Nieruchomości",
-  "description": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy, zanim ktokolwiek podpisze.",
+  "description": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy, zanim ktokolwiek podpisze umowę.",
   "lang": "pl",
   "start_url": "/amnieruchomosci/",
   "scope": "/amnieruchomosci/",

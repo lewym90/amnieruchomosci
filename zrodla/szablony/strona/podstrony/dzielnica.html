@@ -1,0 +1,22 @@
+{% extends "strona/baza.html" %}{% load static strona %}
+{% block tresc %}<article>
+  <header class="pod-h dz-h">
+    <picture class="dz-mapa"><source media="(max-width: 760px)" srcset="{{ d.obraz_maly }}" width="800" height="600"><img src="{{ d.obraz }}" alt="{{ d.obraz_alt }}" width="1600" height="900" fetchpriority="high"></picture>
+    <div class="wrap">{% include "strona/podstrony/_okruszki.html" %}
+      <p class="dz-nr">{{ d.numer_opis }}</p><h1>{{ d.nazwa }}</h1>
+      <p class="pod-p">{{ d.naglowek }}</p>
+      <div class="cta-row"><a class="btn" href="{{ dom }}#zapytanie-sprzedaz">{{ t.hero.przycisk_sprzedaje }}</a><a class="btn ghost" href="{{ dom }}#miejsce-{{ d.slug }}">{{ t.podstrony.dz_mapa }}</a></div>
+    </div>
+  </header>
+  <section class="sec jasna"><div class="wrap dz-g">
+    <div class="art">{% for a in d.akapity %}<p{% if forloop.first %} class="lede"{% endif %}>{{ a|tekst:pola }}</p>{% endfor %}</div>
+    <div class="dz-dane"><h2>{{ t.podstrony.dz_dane }}</h2><dl>{% for x in d.wiersze %}<div><dt>{{ x.nazwa }}</dt><dd>{{ x.wartosc|tekst:pola }}</dd></div>{% endfor %}</dl><small>{{ t.podstrony.dz_zrodla|tekst:pola }}</small></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sek-h"><h2>{{ d.sprawdzamy_tytul|tekst:pola }}</h2></div>
+    <ul class="dz-karty">{% for k in d.karty %}<li><h3>{{ k.tytul|tekst:pola }}</h3><p>{{ k.tekst|tekst:pola }}</p></li>{% endfor %}</ul>
+  </div></section>
+  <section class="sec jasna"><div class="wrap"><div class="sek-h"><h2>{{ t.podstrony.poradniki }}</h2></div>{% include "strona/sekcje/_lista_poradnikow.html" with lista=d.poradniki_l %}</div></section>
+  <section class="inne dz-inne"><div class="wrap"><h2>{{ t.podstrony.dz_inne }}</h2><ul>{% for x in dzielnice %}{% if x.slug != d.slug %}<li><a href="{{ x.adres }}">{{ x.nazwa }}</a></li>{% endif %}{% endfor %}</ul></div></section>
+  {% include "strona/podstrony/_koniec.html" %}
+</article>{% endblock %}

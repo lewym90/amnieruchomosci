@@ -14,7 +14,8 @@
       </div>
     </div>
 
-    <div class="formcard">
+    <div class="formcard" id="formularz">
+      {% for k in "sprzedaz najem sprawa_trudna szukam raport"|slowa %}<i class="kotw" id="zapytanie-{{ k }}"></i>{% endfor %}
       <div class="tabs" role="tablist" aria-label="{{ f.zakladki_aria }}">
         <button type="button" role="tab" id="t-sell" aria-selected="true" aria-controls="p-sell">{{ f.zakladka_sprzedaz }}</button>
         <button type="button" role="tab" id="t-buy" aria-selected="false" aria-controls="p-buy" tabindex="-1">{{ f.zakladka_kupno }}</button>
@@ -63,7 +64,7 @@
             <p class="hint">{{ f.kontakt_nota }}</p>
             <label class="field"><span>{{ f.wiadomosc }}</span><textarea name="wiadomosc" maxlength="1200"></textarea></label>
             <label class="hp" aria-hidden="true">Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label>
-            <label class="consent"><input type="checkbox" name="zgoda" required><span>{{ f.zgoda|tekst:pola }}</span></label>
+            <p class="hint rodo-nota">{{ f.zgoda|tekst:pola }}</p>
             <p class="err" id="e3" role="alert"></p>
             <div class="fnav"><button class="btn ghost" type="button" data-prev>{{ f.wstecz }}</button><button class="btn" type="submit">{{ f.wyslij }}</button></div>
           </fieldset>
@@ -93,7 +94,7 @@
           </div>
           <p class="hint">{{ f.kontakt_nota }}</p>
           <label class="hp" aria-hidden="true">Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label>
-          <label class="consent"><input type="checkbox" name="zgoda" required><span>{{ f.zgoda|tekst:pola }}</span></label>
+          <p class="hint rodo-nota">{{ f.zgoda|tekst:pola }}</p>
           <p class="err" id="e-buy" role="alert"></p>
           <button class="btn" type="submit">{{ f.wyslij }}</button>
         </form>

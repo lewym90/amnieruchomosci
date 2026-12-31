@@ -1,0 +1,12 @@
+{% extends "strona/baza.html" %}{% load strona %}
+{% block tresc %}<article class="artykul">
+  <header class="pod-h"><div class="wrap">{% include "strona/podstrony/_okruszki.html" %}<h1>{{ p.tytul|tekst:pola }}</h1><p class="pod-p">{{ p.opis|tekst:pola }}</p><p class="stan">{{ p.stan }}</p></div></header>
+  <div class="art-tlo jasna"><div class="wrap art-g">
+    <aside class="art-spis"><h2>{{ t.podstrony.spis }}</h2><ol>{% for n in p.spis %}<li><a href="#{{ n.id }}">{{ n.tekst }}</a></li>{% endfor %}</ol></aside>
+    <div class="art">{{ p.html|safe }}
+      <details class="zrod"><summary>{{ t.podstrony.zrodla }} ({{ p.zrodla|length }})</summary><ul>{% for z in p.zrodla %}<li>{% if z.url %}<a href="{{ z.url }}" target="_blank" rel="noopener">{{ z.opis }}</a>{% else %}{{ z.opis }}{% endif %}</li>{% endfor %}</ul></details>
+    </div>
+  </div></div>
+  <section class="sec jasna porad-dalej"><div class="wrap"><h2>{{ t.podstrony.poradniki_inne }}</h2>{% include "strona/sekcje/_lista_poradnikow.html" with lista=inne %}</div></section>
+  {% include "strona/podstrony/_koniec.html" %}
+</article>{% endblock %}

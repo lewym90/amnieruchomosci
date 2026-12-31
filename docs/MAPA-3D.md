@@ -1,0 +1,66 @@
+# Mapa 3D Krakowa i czterech powiatów
+
+Sekcja `mapa` na stronie głównej: oferty na konkretnych budynkach, trzy warstwy (zabytki, powódź,
+strefa lotniska) i wybór miejsca z panelu „Gdzie działamy”. Własny silnik, bez Google Maps, bez kluczy
+i bez opłat. Wszystkie pliki leżą na serwerze strony.
+
+## Jak wyłączyć mapę (powrót do zwykłych ofert)
+
+W `zrodla/tresc/wspolne.json` ustawić `"mapa": {"wlaczona": false}` i uruchomić `python zbuduj.py`.
+Wracają wtedy sekcje: zwykła lista ofert, „Kraków i okolice” z sześcioma kartami i „Obszar działania”.
+Nic się nie kasuje: `true` włącza mapę z powrotem. Cała strona sprzed mapy jest pod znacznikiem git
+`wersja-bez-mapy-2026-12-31`.
+
+Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo `false` (tylko bez mapy).
+
+## Gdzie co zmienić
+
+| Co | Gdzie |
+|---|---|
+| Teksty, legendy, źródła | `zrodla/tresc/*.json` → `mapa` |
+| Układ sekcji | `zrodla/szablony/strona/sekcje/mapa.html` |
+| Wygląd przycisków, kart i nazw | `strona.css`, część „mapa 3D” |
+| Widoki startowe i widoki warstw | `strona.js`, `WIDOK`, `WIDOK_TEL`, `START` |
+| Kolory budynków, dróg, wody, warstw | `zrodla/mapa/mapa.js`, shadery na górze pliku |
+| Obraz widoczny przed wczytaniem | `zrodla/statyczne/strona/mapa/plakat*.webp` |
+
+Po zmianie w `zrodla/mapa/*.js`: `cd zrodla/mapa && npm install && npm run build`, potem `python zbuduj.py`.
+
+## Oferty na mapie
+
+Oferta z programu biura trafia na mapę, gdy ma współrzędne (kontrakt w `PRZEKAZANIE-MOJA-AGENCJA.md`):
+
+- `lat`, `lon`: punkt w środku budynku (WGS 84, 6 miejsc po przecinku). Mapa podświetla budynek, w którym leży punkt.
+- `obrys` (opcjonalnie): lista `[x, y]` w metrach od punktu, x na wschód, y na północ. Dla budynku, którego
+  jeszcze nie ma na mapie. Razem z `wysokosc` (metry, domyślnie 9).
+
+Mapa pokazuje dokładny budynek (decyzja z 31.12.2026). Umowa pośrednictwa powinna zawierać zgodę właściciela
+na podanie dokładnego położenia. Oferta bez `lat` i `lon` jest tylko na liście.
+
+Podgląd na zmyślonych ofertach: adres strony z dopiskiem `?przyklad` (np. `/?przyklad#mapa`). Dane:
+`mapa/dane/przyklady.json`, wszystkie na pustych Błoniach. Zwykły adres nigdy ich nie pokazuje.
+
+## Źródła danych
+
+| Dane | Źródło | Stan |
+|---|---|---|
+| Budynki, drogi, woda, zieleń, granice | OpenStreetMap (ODbL, wymagany podpis © autorzy OpenStreetMap) | grudzień 2026 |
+| Wysokości budynków | GUGiK BDOT10k przez EUBUCCO (ODbL) | EUBUCCO 0.2 |
+| Rzeźba terenu | Mapterhorn (numeryczny model terenu GUGiK) | 2026 |
+| Powódź: 1%, 0,2%, zniszczenie wału | Wody Polskie, mapy zagrożenia powodziowego (WFS) | wersja 7.09.2022 |
+| Rejestr zabytków | Narodowy Instytut Dziedzictwa | pobrano w grudniu 2026 |
+| Obszar ograniczonego użytkowania | uchwała nr XXXII/470/09 Sejmiku Województwa Małopolskiego z 25.05.2009, załącznik ze współrzędnymi | obowiązuje |
+
+Świadomie nie ma: gminnej ewidencji zabytków, granic parków kulturowych, planów miejscowych i dawnych wyrobisk.
+Urzędowe dane nie były dostępne w postaci, którą da się pokazać bez błędów. Opisy mówią o tym wprost.
+
+Raz w roku warto odświeżyć dane i daty w podpisach źródeł. Mapa jest poglądowa: w raporcie zawsze sprawdza się
+źródło z dnia sprawdzenia.
+
+## Technika w skrócie
+
+three.js (budowany do jednego pliku `mapa.js`), kafle 2 × 2 km (`dane/i_j.bin`) i maski warstw (`dane/w_i_j.bin`),
+skompresowane gzipem, wczytywane w miarę potrzeby w osobnym wątku (`kafel.js`). Układ współrzędnych: metry
+od Rynku Głównego (odwzorowanie poprzeczne Merkatora, 50,0617° N, 19,9373° E). Gdy przeglądarka nie ma WebGL 2,
+zostaje obraz, a przyciski dalej pokazują opisy. `prefers-reduced-motion` wyłącza obrót i przeloty.
+Strony dzielnic (`obszar/…`) używają obrazów z tej samej mapy i liczb policzonych z tych samych danych.

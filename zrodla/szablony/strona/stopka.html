@@ -8,18 +8,19 @@
       </div>
       <div>
         <ul>
-          {% for l in t.nawigacja.linki %}<li><a href="#{{ l.cel }}">{{ l.stopka }}</a></li>
-          {% endfor %}<li><a href="#kontakt">{{ t.stopka.kontakt }}</a></li>
+          {% for l in t.nawigacja.linki %}<li><a href="{% cel l dom %}">{{ l.stopka }}</a></li>
+          {% endfor %}{% if poradniki %}<li><a href="{{ adresy.poradniki }}">{{ t.podstrony.poradniki }}</a></li>{% endif %}{% if dzielnice %}<li><a href="{{ adresy.obszar }}">{{ t.obszar.kicker }}</a></li>{% endif %}<li><a href="{{ dom }}#kontakt">{{ t.stopka.kontakt }}</a></li>
         </ul>
       </div>
       <div>
         <ul>
           <li><button class="link" type="button" data-open="dlg-rodo">{{ t.stopka.prawne.rodo }}</button></li>
+          <li><button class="link" type="button" data-open="dlg-regulamin">{{ t.stopka.prawne.regulamin }}</button></li>
           <li><button class="link" type="button" data-open="dlg-aml">{{ t.stopka.prawne.aml }}</button></li>
           <li><button class="link" type="button" data-open="dlg-cookies">{{ t.stopka.prawne.cookies }}</button></li>
           <li><button class="link" type="button" data-open="dlg-nota">{{ t.stopka.prawne.nota }}</button></li>
         </ul>
-        <p class="foot-jezyki">{% for j in jezyki %}<a href="{{ j.href }}" hreflang="{{ j.kod }}" lang="{{ j.kod }}"{% if j.kod == jezyk %} aria-current="true"{% endif %}>{{ j.nazwa }}</a>{% endfor %}</p>
+        <p class="foot-jezyki">{% for j in strona.jezyki %}<a href="{{ j.href }}" hreflang="{{ j.kod }}" lang="{{ j.kod }}"{% if j.kod == jezyk %} aria-current="true"{% endif %}>{{ j.nazwa }}</a>{% endfor %}</p>
       </div>
     </div>
     <div class="legal">

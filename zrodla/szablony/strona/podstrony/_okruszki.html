@@ -1,0 +1,1 @@
+{% load strona %}<nav class="okr" aria-label="{{ t.podstrony.okruszki }}"><a href="{{ dom }}">{{ t.podstrony.menu }}</a>{% for o in okruszki %}<span aria-hidden="true">/</span>{% if o.adres %}<a href="{{ o.adres }}">{{ o.nazwa }}</a>{% else %}<span aria-current="page">{{ o.nazwa }}</span>{% endif %}{% endfor %}</nav>

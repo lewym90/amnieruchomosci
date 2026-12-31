@@ -2,7 +2,7 @@
 
 Dokument dla czatu, w którym powstaje Moja Agencja (`lewym90/moja-agencja`).
 Opisuje, jak przenieść stronę `lewym90/amnieruchomosci` do programu i zbudować
-panel „Strona www”. Stan na 24.11.2026.
+panel „Strona www”. Stan na 24.11.2026, zmiany z 31.12.2026 w sekcji 0a.
 
 ---
 
@@ -19,6 +19,23 @@ panel „Strona www”. Stan na 24.11.2026.
 
 ---
 
+## 0a. Co się zmieniło 31.12.2026 (gałąź `premium-2027`)
+
+- **Mapa 3D** z ofertami i warstwami zaraz po wstępie (`docs/MAPA-3D.md`). Wyłącznik: `wspolne.json` → `mapa.wlaczona`.
+  Pozycje `uklad` mogą mieć `gdy_mapa`: `true` (tylko z mapą) albo `false` (tylko bez mapy).
+- **Podstrony**: `uslugi/<slug>/` (pl, en, uk), `poradniki/`, `poradniki/<slug>/`, `obszar/`, `obszar/<slug>/` (pl).
+  Szablony w `szablony/strona/podstrony/`, wspólny szkielet `baza.html`. Adresy te same co w programie.
+- **Dzielnice**: `zrodla/dzielnice/pl.json` (opisy i liczby z map) → `obszar.opisy` i karty miejsca w programie.
+- **Treść** zrównana z wersją sprawdzoną w programie: „zestawienie cen”, jedno wynagrodzenie przy sprawach trudnych,
+  hasło „Najpierw dokumenty, potem podpis.”, RODO, regulamin, informacja zamiast zgody pod formularzem.
+- **Formularz**: linki `#zapytanie-sprzedaz|najem|sprawa_trudna|szukam|raport` otwierają od razu właściwy formularz.
+  Pola `zgoda` i `zgoda_tekst` nie są już wysyłane.
+- **Przykładowy raport**: `static/strona/dokumenty/przykladowy-raport-weryfikacyjny.pdf` z `narzedzia/raport.py`.
+- **Filtry** w `strona_tagi.py`: doszły `cel`, `wybrane`, `slowa`, `adres_dzielnicy`; linki `#…` na podstronach dostają
+  adres strony głównej z pola `_dom`.
+
+---
+
 ## 1. Decyzje autora (24.11.2026)
 
 1. **Biuro działa w Krakowie i okolicach**, nie w Lublinie. Obszar: Kraków oraz powiaty
@@ -32,7 +49,8 @@ panel „Strona www”. Stan na 24.11.2026.
 5. **Zdjęcia zespołu są na razie z AI.** Są oznaczone podpisem („Zdjęcie poglądowe
    wygenerowane z użyciem AI”), zgodnie z zasadą 5 CLAUDE.md. Przed startem zostaną
    zastąpione prawdziwymi.
-6. **Strona przechodzi do Mojej Agencji** (`apps/strona`), z panelem do edycji każdego
+6. **Tekst „O nas” mówi tylko o metodzie pracy.** Nie dopisywać niczego o wcześniejszych miejscach pracy.
+7. **Strona przechodzi do Mojej Agencji** (`apps/strona`), z panelem do edycji każdego
    elementu. Do czasu przeniesienia działa wersja z GitHub Pages budowana przez
    `zbuduj.py` (bez indeksowania).
 
@@ -174,7 +192,7 @@ Oferty nie mają osobnego ekranu w panelu strony. Zarządza się nimi tam, gdzie
 |---|---|
 | `GET /`, `/en/`, `/uk/` | `strona/glowna.html` z kontekstem jak w `zbuduj.py` |
 | `GET /oferty/<numer>-<slug>/` (+ `/en/…`, `/uk/…`) | **nowa** podstrona oferty: treść renderowana na serwerze, JSON-LD, OG z pierwszym zdjęciem. Przy tej okazji wydzielić z `glowna.html` szablon `baza.html` z blokami. Okno oferty na stronie głównej zostaje i dostaje link do podstrony. |
-| `GET /publiczne/oferty.json` | istnieje; dodać pola: `rynek_kod` (`pierwotny`/`wtorny`), `slug`, `url` (słownik pl/en/uk), opcjonalnie `tytuly` i `opisy` (słowniki pl/en/uk). JS już je obsługuje; bez nich pokazuje polski opis z adnotacją. |
+| `GET /publiczne/oferty.json` | istnieje; dodać pola: `lat`, `lon` (dokładny budynek), opcjonalnie `obrys` i `wysokosc` (mapa 3D, opis w `MAPA-3D.md`), `rynek_kod` (`pierwotny`/`wtorny`), `slug`, `url` (słownik pl/en/uk), opcjonalnie `tytuly` i `opisy` (słowniki pl/en/uk). JS już je obsługuje; bez nich pokazuje polski opis z adnotacją. |
 | `POST /publiczne/zapytanie/` | **nowy**, kontrakt w sekcji 7 |
 | `GET /manifest.webmanifest` | JSON jak w `zbuduj.py` |
 | `GET /sw.js` | szablon `strona/sw.js` (musi być w katalogu głównym, inaczej nie obejmie strony) |

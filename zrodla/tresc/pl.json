@@ -2,9 +2,9 @@
   "jezyk": "pl",
   "meta": {
     "tytul": "Biuro nieruchomości Kraków i okolice | AM Nieruchomości",
-    "opis": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy od strony prawnej i faktycznej, a wynik przekazujemy kupującemu na piśmie. Sprzedaż, najem, sprawy spadkowe i nieuregulowany stan prawny.",
-    "og_tytul": "AM Nieruchomości – sprawdzone do końca",
-    "og_opis": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy, zanim ktokolwiek podpisze.",
+    "opis": "Biuro nieruchomości w Krakowie i okolicach. Sprawdzamy księgę wieczystą i dokumenty każdej nieruchomości. Sprzedaż, najem, spadki i trudny stan prawny.",
+    "og_tytul": "AM Nieruchomości – najpierw dokumenty",
+    "og_opis": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy, zanim ktokolwiek podpisze umowę.",
     "lokalizacja_og": "pl_PL"
   },
   "wspolne": {
@@ -64,7 +64,7 @@
     "cta": "Umówmy się na rozmowę"
   },
   "hero": {
-    "tytul": "Sprawdzamy każdą nieruchomość, **zanim ktokolwiek podpisze.**",
+    "tytul": "Sprawdzamy każdą nieruchomość, **zanim ktokolwiek podpisze umowę.**",
     "lede": "Księga wieczysta, obciążenia, stan spadkowy, zadłużenie wobec wspólnoty, zgodność metrażu z dokumentacją. Sprawdzamy to wszystko, a wynik przekazujemy kupującemu na piśmie.",
     "przycisk_sprzedaje": "Sprzedaję nieruchomość",
     "przycisk_kupuje": "Kupuję nieruchomość",
@@ -89,7 +89,7 @@
       },
       {
         "tytul": "Żadnej oferty bez umowy z właścicielem.",
-        "tekst": "Każda oferta, którą Państwo u nas widzą, jest prawdziwa i dostępna."
+        "tekst": "Każda oferta na tej stronie ma podpisaną umowę z właścicielem. Zdejmujemy ją w dniu sprzedaży lub wynajmu."
       },
       {
         "tytul": "Raport przy każdej sprzedaży.",
@@ -168,12 +168,14 @@
         "tytul": "Sprzedaż",
         "podtytul": "Pełne pośrednictwo z Raportem Weryfikacyjnym w cenie",
         "akapity": [
-          "Prowadzimy sprzedaż od pierwszego dokumentu do aktu notarialnego. Najpierw sprawdzamy nieruchomość. Potem przygotowujemy analizę cenową opartą na cenach transakcyjnych, dokumentację zdjęciową i wideo, publikujemy ofertę i prowadzimy prezentacje.",
+          "Prowadzimy sprzedaż od pierwszego dokumentu do aktu notarialnego. Najpierw sprawdzamy nieruchomość. Potem przygotowujemy zestawienie cen transakcyjnych podobnych nieruchomości, dokumentację zdjęciową i wideo, publikujemy ofertę i prowadzimy prezentacje.",
           "Co tydzień otrzymują Państwo pisemny raport: co się wydarzyło, co z tego wynika i co planujemy na kolejny tydzień."
         ],
-        "link": null,
         "dla_kogo": "Właściciele mieszkań, domów i działek",
-        "wynagrodzenie": "Procentowe, wyłącznie od sprzedającego, umowa na wyłączność"
+        "wynagrodzenie": "Procentowe, wyłącznie od sprzedającego, umowa na wyłączność",
+        "slug": "sprzedaz",
+        "zapytanie": "sprzedaz",
+        "przycisk": "Sprzedaję nieruchomość"
       },
       {
         "tytul": "Sprawy trudne",
@@ -181,25 +183,23 @@
         "akapity": [
           "Nieruchomości o nieuregulowanym stanie prawnym wymagają miesięcy pracy z dokumentami i rozmów z ludźmi w konflikcie. Zaczynamy od ustalenia stanu faktycznego i prawnego, a następnie przedstawiamy go Państwu na piśmie, zanim zapadną jakiekolwiek decyzje."
         ],
-        "link": {
-          "cel": "sprawy-trudne",
-          "tekst": "Jak prowadzimy sprawy trudne"
-        },
         "dla_kogo": "Spadkobiercy, współwłaściciele w sporze, właściciele nieruchomości obciążonych",
-        "wynagrodzenie": "Ryczałt za etap przygotowawczy oraz stawka procentowa przy transakcji"
+        "wynagrodzenie": "Stawka procentowa przy transakcji, bez osobnej opłaty za przygotowanie sprawy",
+        "slug": "sprawy-trudne",
+        "zapytanie": "sprawa_trudna",
+        "przycisk": "Opiszę swoją sprawę"
       },
       {
         "tytul": "Raport Weryfikacyjny",
         "podtytul": "Dla nieruchomości kupowanej poza naszym biurem",
         "akapity": [
-          "Znaleźli Państwo mieszkanie, a za kilka dni trzeba wpłacić zadatek. Sprawdzamy stan prawny i faktyczny nieruchomości, a ustalenia przekazujemy w pisemnym raporcie z datą, numerem i podpisem."
+          "Znaleźli Państwo nieruchomość sami albo przez inne biuro i chcą ją sprawdzić przed podpisaniem umowy. Sprawdzamy stan prawny i faktyczny, a ustalenia przekazujemy w pisemnym raporcie z datą, numerem i podpisem."
         ],
-        "link": {
-          "cel": "raport",
-          "tekst": "Co zawiera raport"
-        },
         "dla_kogo": "Kupujący, którzy znaleźli nieruchomość sami lub przez inne biuro",
-        "wynagrodzenie": "Stała cena: [[cena_raportu]], niezależnie od tego, czy dojdzie do transakcji. Raport w 5 dni roboczych."
+        "wynagrodzenie": "Stała cena: [[cena_raportu]], niezależnie od tego, czy dojdzie do transakcji. Raport w 5 dni roboczych.",
+        "slug": "raport-weryfikacyjny",
+        "zapytanie": "raport",
+        "przycisk": "Chcę zamówić raport"
       },
       {
         "tytul": "Najem",
@@ -208,16 +208,41 @@
           "Znajdujemy najemcę i sprawdzamy go, zanim wprowadzi się do Państwa mieszkania. Przygotowujemy umowę oraz protokół zdawczo-odbiorczy z dokumentacją fotograficzną stanu lokalu i liczników.",
           "Właścicielom mieszkającym poza Krakowem, także za granicą, zapewniamy stałą obsługę: rozliczenia, kontakt z najemcą i reakcję na awarie."
         ],
-        "link": null,
         "dla_kogo": "Właściciele mieszkań na wynajem, także spoza regionu",
-        "wynagrodzenie": "Jednorazowe przy zawarciu umowy, stała obsługa w abonamencie"
+        "wynagrodzenie": "Jednorazowe przy zawarciu umowy najmu, płacone przez jedną stronę: kto płaci i ile, podajemy w każdym ogłoszeniu. Stała obsługa w abonamencie.",
+        "slug": "najem",
+        "zapytanie": "najem",
+        "przycisk": "Chcę wynająć mieszkanie",
+        "zakres_tytul": "Co obejmuje **obsługa najmu**",
+        "zakres": [
+          {
+            "tytul": "Ogłoszenie i prezentacje",
+            "tekst": "Przygotowujemy opis i zdjęcia, publikujemy ogłoszenie i pokazujemy mieszkanie zainteresowanym."
+          },
+          {
+            "tytul": "Weryfikacja najemcy",
+            "tekst": "Sprawdzamy najemcę przed podpisaniem umowy, za jego wiedzą i w zakresie, na jaki pozwalają przepisy."
+          },
+          {
+            "tytul": "Umowa",
+            "tekst": "Przygotowujemy umowę najmu. Obie strony dostają ją do spokojnego przeczytania przed podpisaniem."
+          },
+          {
+            "tytul": "Protokół",
+            "tekst": "Przy wydaniu kluczy spisujemy protokół zdawczo-odbiorczy ze zdjęciami mieszkania i stanem liczników."
+          },
+          {
+            "tytul": "Stała obsługa",
+            "tekst": "Na życzenie prowadzimy rozliczenia, kontakt z najemcą i reagujemy na awarie. Ta część jest w abonamencie."
+          }
+        ]
       }
     ]
   },
   "raport": {
     "kicker": "Raport Weryfikacyjny",
     "tytul": "Dokument, który można położyć na stole **i pokazać rodzinie.**",
-    "lede": "Raport ma charakter analityczny: zawiera fakty ustalone na podstawie dokumentów i źródeł, ich zestawienie oraz analizę. Każde ustalenie ma wskazane źródło oraz datę i godzinę sprawdzenia. Kupujący otrzymuje raport przed podpisaniem umowy przedwstępnej, w wersji drukowanej, w teczce. Raport przekazujemy w ciągu 5 dni roboczych od zlecenia. Jeśli urząd lub spółdzielnia wydaje dokument dłużej, zaznaczamy to w raporcie i dosyłamy uzupełnienie.",
+    "lede": "Raport zawiera fakty ustalone na podstawie dokumentów i źródeł, ich zestawienie oraz analizę. Każde ustalenie ma wskazane źródło oraz datę i godzinę sprawdzenia.",
     "czym_nie_jest_aria": "Czym raport nie jest",
     "czym_nie_jest": [
       "Nie jest opinią prawną ani poradą w żadnej dziedzinie.",
@@ -273,8 +298,8 @@
         "opis": "Tożsamość, umocowanie, pełnomocnictwa, zgodność danych z KW, reprezentacja spółek"
       },
       {
-        "tytul": "Zidentyfikowane ryzyka",
-        "opis": "Lista ponumerowana: opis ustalonych faktów i ocena ich istotności"
+        "tytul": "Rozbieżności i braki",
+        "opis": "Lista ponumerowana: zestawienie rozbieżności między ogłoszeniem a źródłami"
       },
       {
         "tytul": "Podsumowanie",
@@ -283,16 +308,19 @@
     ],
     "sekcja_zrodla": {
       "tytul": "Wykaz źródeł i klauzula",
-      "opis": "Data i godzina każdego sprawdzenia, zakres odpowiedzialności, numer polisy OC, załączniki"
+      "opis": "Data i godzina każdego sprawdzenia, zakres odpowiedzialności, załączniki"
     },
     "przycisk_wiecej": "Pełny spis: 11 sekcji i wykaz źródeł",
     "przycisk_zwin": "Zwiń spis",
-    "klauzula": "Raport sporządzono na podstawie dokumentów i informacji uzyskanych ze źródeł wskazanych w wykazie, według stanu na dzień [data]. Ustalenia dotyczą wyłącznie stanu z tego dnia. Raport ma charakter analityczny i nie stanowi opinii prawnej, porady ani operatu szacunkowego. Działalność jest objęta obowiązkowym ubezpieczeniem odpowiedzialności cywilnej pośrednika w obrocie nieruchomościami, polisa nr [numer]."
+    "klauzula": "Raport sporządzono na podstawie dokumentów i informacji uzyskanych ze źródeł wskazanych w wykazie, według stanu na dzień [data]. Ustalenia dotyczą wyłącznie stanu z tego dnia. Raport ma charakter analityczny i nie stanowi opinii prawnej, porady ani operatu szacunkowego.",
+    "termin": "Raport jest gotowy w 5 dni roboczych od zlecenia. Dane pochodzą z urzędów i rejestrów, dlatego warto zamówić go przed ustaleniem terminu wpłaty zadatku. Jeśli urząd lub spółdzielnia wydaje dokument dłużej, zaznaczamy to w raporcie i dosyłamy uzupełnienie.",
+    "przyklad": "Zobacz przykładowy raport",
+    "przyklad_nota": "PDF, 12 stron. Adres, księga wieczysta i osoby są zmyślone."
   },
   "krakow": {
     "kicker": "Kraków i okolice",
     "tytul": "Tu ogłoszenie **nie powie Państwu wszystkiego.**",
-    "lede": "Krakowski rynek ma swoje pułapki. Oprócz księgi wieczystej i dokumentów wspólnoty sprawdzamy sprawy, które w tym regionie potrafią zmienić wartość nieruchomości albo plany kupującego.",
+    "lede": "Krakowski rynek ma swoje pułapki. Oprócz księgi wieczystej i dokumentów wspólnoty sprawdzamy sprawy, które w tym regionie potrafią zmienić cenę nieruchomości albo plany kupującego.",
     "karty": [
       {
         "tytul": "Kamienice i zabytki",
@@ -321,6 +349,7 @@
     ]
   },
   "mapa": {
+    "kicker": "Mapa 3D",
     "aria": "Trójwymiarowa mapa Krakowa i okolic",
     "lede": "Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje na mapie jedną rzecz, którą sprawdzamy przed podpisaniem umowy.",
     "przyciski": {
@@ -439,8 +468,8 @@
         "tekst": "Sprawdzamy stan prawny i faktyczny. Jeśli coś jest nie tak, mówimy to od razu, a nie po trzech miesiącach."
       },
       {
-        "tytul": "Analiza cenowa",
-        "tekst": "Zestawiamy ceny transakcyjne z aktów notarialnych dla podobnych nieruchomości w okolicy, a nie ceny z ogłoszeń. To nie jest wycena ani operat szacunkowy."
+        "tytul": "Zestawienie cen",
+        "tekst": "Zestawiamy ceny transakcyjne podobnych nieruchomości w okolicy. To nie jest wycena ani operat szacunkowy."
       },
       {
         "tytul": "Przygotowanie i publikacja",
@@ -496,7 +525,7 @@
     "tytul": "Trudne sprawy. **Czyste transakcje.**",
     "lede": "Wiele takich spraw da się doprowadzić do końca. Wymagają miesięcy pracy z dokumentami, rozmów z ludźmi w trudnej sytuacji i cierpliwości.",
     "akapity": [
-      "Zaczynamy od ustalenia stanu faktycznego i prawnego. Przedstawiamy Państwu na piśmie, jakie czynności są do wykonania, w jakiej kolejności i ile mogą potrwać. Ten etap jest wyceniany osobno i można na nim poprzestać."
+      "Zaczynamy od ustalenia stanu faktycznego i prawnego na podstawie dokumentów i rejestrów, a potem prowadzimy sprzedaż. Wszystko w ramach jednego wynagrodzenia za pośrednictwo, bez osobnej opłaty za ten etap."
     ],
     "uwaga": "Tam, gdzie sprawa wymaga postępowania sądowego lub pomocy prawnej, wskazujemy, że potrzebny jest adwokat, radca prawny lub notariusz.",
     "przycisk": "Opiszę swoją sprawę",
@@ -530,7 +559,7 @@
     "czego_nie_robimy": [
       {
         "tytul": "Nie obiecujemy ceny ani terminu.",
-        "tekst": "Przedstawiamy analizę opartą na cenach transakcyjnych i mówimy, co z niej wynika, także wtedy, gdy nie jest to dobra wiadomość."
+        "tekst": "Przedstawiamy zestawienie cen transakcyjnych i pokazujemy, co jest w dokumentach i rejestrach, także wtedy, gdy nie jest to dobra wiadomość."
       },
       {
         "tytul": "Nie bierzemy wynagrodzenia od obu stron.",
@@ -548,8 +577,8 @@
   },
   "motto": {
     "aria": "Hasło",
-    "tekst": "Sprawdzone do końca.",
-    "podpis": "Sprawdzone przed podpisaniem umowy i prowadzone aż do aktu notarialnego."
+    "tekst": "Najpierw dokumenty, potem podpis.",
+    "podpis": "Dokumenty sprawdzamy przed podpisaniem umowy, a sprawę prowadzimy aż do aktu notarialnego."
   },
   "obszar": {
     "kicker": "Obszar działania",
@@ -651,7 +680,7 @@
       {
         "pytanie": "Ile kosztuje współpraca?",
         "odpowiedz": [
-          "Stawka jest jedna i jawna: [[stawka]]. Przy sprzedaży wynagrodzenie płaci wyłącznie sprzedający, po zawarciu umowy sprzedaży w formie aktu notarialnego. Wynagrodzenie przyjmujemy wyłącznie przelewem na rachunek bankowy. Przy sprawach trudnych etap przygotowawczy jest wyceniany osobno. Raport Weryfikacyjny dla kupującego ma stałą cenę: [[cena_raportu]], a przekazujemy go w ciągu 5 dni roboczych."
+          "Stawka jest jedna i jawna: [[stawka]]. Wynagrodzenie płaci zawsze tylko ta strona, która podpisała z nami umowę pośrednictwa. Wiadomo to z góry. Gdy prowadzimy sprzedaż dla właściciela, płaci wyłącznie sprzedający, po zawarciu umowy sprzedaży w formie aktu notarialnego. Kto płaci przy konkretnej ofercie, podajemy w ogłoszeniu. Wynagrodzenie przyjmujemy wyłącznie przelewem na rachunek bankowy. Przy sprawach trudnych nie pobieramy osobnej opłaty za etap przygotowawczy. Raport Weryfikacyjny dla kupującego ma stałą cenę: [[cena_raportu]], a przekazujemy go w ciągu 5 dni roboczych."
         ]
       },
       {
@@ -663,13 +692,13 @@
       {
         "pytanie": "Czy są Państwo ubezpieczeni?",
         "odpowiedz": [
-          "Tak. Pośrednik w obrocie nieruchomościami ma obowiązek posiadania ubezpieczenia odpowiedzialności cywilnej za szkody wyrządzone w związku z wykonywaniem czynności pośrednictwa. Każde z nas ma własną polisę. Ich numery podajemy na stronie, w umowie i w każdym raporcie: [[polisy]]."
+          "Tak. Pośrednik w obrocie nieruchomościami ma obowiązek posiadania ubezpieczenia odpowiedzialności cywilnej za szkody wyrządzone w związku z wykonywaniem czynności pośrednictwa. Każde z nas ma własną polisę. Ich numery podajemy na stronie i w umowie: [[polisy]]."
         ]
       },
       {
         "pytanie": "Dlaczego potrzebny jest dokument tożsamości?",
         "odpowiedz": [
-          "Pośrednik w obrocie nieruchomościami jest instytucją obowiązaną w rozumieniu ustawy o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu. Przed nawiązaniem współpracy musimy zastosować środki bezpieczeństwa finansowego, w tym zidentyfikować klienta i zweryfikować jego tożsamość, a w określonych przypadkach ustalić beneficjenta rzeczywistego. Jeśli zastosowanie tych środków nie jest możliwe, przepisy nie pozwalają nam nawiązać współpracy.",
+          "Przy sprzedaży nieruchomości pośrednik jest instytucją obowiązaną w rozumieniu ustawy o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu. Przy najmie dotyczy to umów, w których miesięczny czynsz wynosi co najmniej równowartość 10 000 euro. W tych sprawach przed nawiązaniem współpracy musimy zidentyfikować klienta i zweryfikować jego tożsamość, a w określonych przypadkach ustalić beneficjenta rzeczywistego. Jeśli nie da się tego zrobić, przepisy nie pozwalają nam nawiązać współpracy. Przy pozostałych umowach najmu prosimy tylko o dane potrzebne do samej umowy.",
           "[Więcej o procedurze AML](okno:aml)"
         ]
       },
@@ -683,13 +712,13 @@
         "pytanie": "Czy można odstąpić od umowy?",
         "odpowiedz": [
           "Tak, jeśli są Państwo konsumentami. Nie mamy stacjonarnego biura, więc umowy zawieramy poza lokalem przedsiębiorstwa lub na odległość. Przysługuje wtedy Państwu prawo odstąpienia od umowy w terminie 14 dni bez podawania przyczyny, na zasadach ustawy o prawach konsumenta. Informację o tym prawie oraz wzór formularza odstąpienia otrzymują Państwo razem z umową.",
-          "Jeśli chcą Państwo, żebyśmy rozpoczęli pracę przed upływem tego terminu, poprosimy o wyraźne żądanie na piśmie."
+          "Jeśli chcą Państwo, żebyśmy zaczęli pracę przed upływem tego terminu, poprosimy o wyraźne żądanie na piśmie. Przy odstąpieniu płacą Państwo wtedy tylko za część usługi wykonaną do tego dnia, a gdy usługa zostanie wykonana w całości (na przykład przekażemy Raport Weryfikacyjny), prawo odstąpienia wygasa. Poinformujemy o tym przed rozpoczęciem pracy."
         ]
       },
       {
-        "pytanie": "Czym analiza cenowa różni się od wyceny?",
+        "pytanie": "Czym zestawienie cen różni się od wyceny?",
         "odpowiedz": [
-          "Analiza cenowa to zestawienie cen transakcyjnych podobnych nieruchomości w okolicy, oparte na cenach z aktów notarialnych, a nie z ogłoszeń. Nie jest wyceną. Określanie wartości nieruchomości w formie operatu szacunkowego należy do rzeczoznawcy majątkowego."
+          "Zestawienie cen pokazuje, za ile sprzedawano podobne nieruchomości w okolicy. Nie jest wyceną. Określanie wartości nieruchomości w formie operatu szacunkowego należy do rzeczoznawcy majątkowego."
         ]
       },
       {
@@ -817,7 +846,7 @@
       "uwaga": "Prosimy nie podawać tu numeru księgi wieczystej, numeru PESEL ani skanów dokumentów. O dokumenty poprosimy podczas spotkania.",
       "imie": "Imię",
       "wiadomosc": "Kilka słów o sprawie (opcjonalnie)",
-      "zgoda": "Zapoznałem(-am) się z [informacją o przetwarzaniu danych osobowych](okno:rodo).",
+      "zgoda": "Wysyłając zapytanie, przekazują nam Państwo podane dane, żebyśmy mogli odpowiedzieć. Szczegóły w [informacji o przetwarzaniu danych osobowych](okno:rodo).",
       "dalej": "Dalej",
       "wstecz": "Wstecz",
       "wyslij": "Wysyłam zapytanie",
@@ -843,14 +872,15 @@
     }
   },
   "stopka": {
-    "opis": "Biuro nieruchomości w Krakowie i okolicach. Każdą nieruchomość sprawdzamy od strony prawnej i faktycznej, a wynik przekazujemy kupującemu na piśmie.",
-    "haslo": "Sprawdzone do końca.",
+    "opis": "Biuro nieruchomości w Krakowie i okolicach. Sprawdzamy księgę wieczystą i dokumenty każdej nieruchomości, a ustalenia przekazujemy na piśmie.",
+    "haslo": "Najpierw dokumenty, potem podpis.",
     "kontakt": "Kontakt",
     "prawne": {
       "rodo": "Polityka prywatności",
       "aml": "Przeciwdziałanie praniu pieniędzy",
       "cookies": "Pliki cookies",
-      "nota": "Nota prawna"
+      "nota": "Nota prawna",
+      "regulamin": "Regulamin"
     },
     "firma": "[[nazwa_pelna]], [[adres]], NIP [[nip]], REGON [[regon]].",
     "oc": "Obowiązkowe ubezpieczenie OC pośrednika w obrocie nieruchomościami: [[polisy]].",
@@ -870,13 +900,20 @@
           "akapit": "Administratorami danych są wspólnicy spółki cywilnej [[nazwa_pelna]], [[adres]], NIP [[nip]]. Kontakt w sprawach danych osobowych: [[email]], [[telefon]]."
         },
         {
+          "akapit": "Wspólnicy wspólnie ustalają cele i sposoby przetwarzania danych (współadministratorzy, art. 26 RODO). Uzgodnili, że każdy z nich wykonuje obowiązki informacyjne i realizuje Państwa prawa. Z pytaniem lub żądaniem można zwrócić się do każdego z nich, na adres podany wyżej."
+        },
+        {
           "naglowek": "Cele i podstawy przetwarzania"
         },
         {
           "lista": [
             "Odpowiedź na zapytanie i kontakt przed zawarciem umowy, na Państwa żądanie: art. 6 ust. 1 lit. b RODO.",
             "Zawarcie i wykonanie umowy pośrednictwa lub umowy o sporządzenie Raportu Weryfikacyjnego: art. 6 ust. 1 lit. b RODO.",
+            "Jednoznaczna identyfikacja strony umowy pośrednictwa – PESEL (a gdy go nie nadano: data urodzenia) oraz rodzaj, seria i numer dokumentu tożsamości wpisane do umowy: art. 6 ust. 1 lit. b RODO (zawarcie umowy) oraz art. 6 ust. 1 lit. f RODO, w związku z naszym prawnie uzasadnionym interesem – upewnieniem się, że umowę zawiera właściciel nieruchomości lub osoba uprawniona, ochroną przed oszustwami i możliwością dochodzenia wynagrodzenia. Kopii dokumentu nie przechowujemy; w systemie dane są zaszyfrowane.",
             "Wypełnienie obowiązków prawnych, w szczególności wynikających z ustawy o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu, przepisów podatkowych i rachunkowych: art. 6 ust. 1 lit. c RODO.",
+            "Umówienie i przeprowadzenie prezentacji nieruchomości (imię, numer telefonu, termin i uwagi po prezentacji; właściciel dostaje uwagi bez imienia): art. 6 ust. 1 lit. f RODO, w związku z naszym prawnie uzasadnionym interesem – organizacją prezentacji. Dane przechowujemy, dopóki oferta jest aktualna, a po jej zakończeniu – miesiąc. Podpisany protokół prezentacji (imię i nazwisko, kontakt, podpis, data) przechowujemy do końca umowy pośrednictwa z właścicielem, przez [[okres_ochronny]] po niej i jeszcze miesiąc, a jeśli w tym czasie umowę zawrze osoba z protokołu albo osoba jej bliska – do rozliczenia wynagrodzenia, w razie sporu do przedawnienia roszczeń: art. 6 ust. 1 lit. f RODO (udokumentowanie prezentacji, ustalenie i dochodzenie roszczeń).",
+            "Po zakończeniu umowy pośrednictwa z właścicielem przekazujemy mu wykaz osób, które podpisały protokół prezentacji albo złożyły przez nas propozycję kupna lub najmu czy negocjowały jej warunki – z imieniem, nazwiskiem i datą. Jeśli w ciągu [[okres_ochronny]] od końca tej umowy dojdzie do sprzedaży albo najmu, sprawdzamy, czy umowę zawarła osoba z wykazu albo osoba jej bliska (przy sprzedaży – w księdze wieczystej), żeby ustalić, czy należy się nam wynagrodzenie: art. 6 ust. 1 lit. f RODO (ustalenie i dochodzenie roszczeń).",
+            "Informacje o ofertach, prośba o opinię i inne wiadomości handlowe: wyłącznie za Państwa zgodą na dany kanał kontaktu (art. 6 ust. 1 lit. a RODO, art. 398 ustawy Prawo komunikacji elektronicznej). Zgodę można wycofać w każdej chwili, bez wpływu na zgodność z prawem wcześniejszego kontaktu.",
             "Ustalenie, dochodzenie lub obrona roszczeń: art. 6 ust. 1 lit. f RODO, w związku z naszym prawnie uzasadnionym interesem."
           ]
         },
@@ -884,7 +921,7 @@
           "naglowek": "Okres przechowywania"
         },
         {
-          "akapit": "Dane z zapytań, które nie doprowadziły do zawarcia umowy, przechowujemy nie dłużej niż [[okres_przechowywania_zapytan]]. Dane związane z umową przechowujemy przez okres jej wykonywania, a następnie do upływu terminów przedawnienia roszczeń oraz okresów wymaganych przepisami podatkowymi. Dokumentację gromadzoną w ramach środków bezpieczeństwa finansowego przechowujemy przez 5 lat, licząc od dnia, w którym zakończono stosunki gospodarcze lub przeprowadzono transakcję okazjonalną, zgodnie z ustawą o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu."
+          "akapit": "Dane z zapytań, które nie doprowadziły do zawarcia umowy, przechowujemy nie dłużej niż [[okres_przechowywania_zapytan]]. Dane związane z umową przechowujemy przez okres jej wykonywania, a następnie do upływu terminów przedawnienia roszczeń oraz okresów wymaganych przepisami podatkowymi. Dokumentację gromadzoną w ramach środków bezpieczeństwa finansowego przechowujemy przez 5 lat od dnia zakończenia stosunków gospodarczych lub od dnia przeprowadzenia transakcji okazjonalnej (art. 49 ustawy o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu), a następnie ją usuwamy."
         },
         {
           "naglowek": "Odbiorcy danych"
@@ -896,7 +933,7 @@
           "naglowek": "Państwa prawa"
         },
         {
-          "akapit": "Przysługuje Państwu prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia sprzeciwu wobec przetwarzania opartego na art. 6 ust. 1 lit. f RODO. Przysługuje Państwu również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa)."
+          "akapit": "Przysługuje Państwu prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia sprzeciwu wobec przetwarzania opartego na art. 6 ust. 1 lit. f RODO. Przysługuje Państwu również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Moniuszki 1A, 00-014 Warszawa)."
         },
         {
           "naglowek": "Dobrowolność"
@@ -974,13 +1011,67 @@
           "akapit": "Raport Weryfikacyjny jest dokumentem analitycznym zawierającym fakty, ich zestawienie i analizę. Nie jest opinią prawną ani operatem szacunkowym i nie zawiera rekomendacji."
         },
         {
-          "akapit": "Analiza cenowa jest zestawieniem cen transakcyjnych i nie stanowi wyceny nieruchomości w rozumieniu przepisów o gospodarce nieruchomościami."
+          "akapit": "Zestawienie cen pokazuje ceny transakcyjne podobnych nieruchomości i nie stanowi wyceny nieruchomości w rozumieniu przepisów o gospodarce nieruchomościami."
         },
         {
           "akapit": "Ilustracje na stronie mają charakter poglądowy. Zdjęcia wygenerowane z użyciem AI są oznaczone w podpisie."
         },
         {
           "akapit": "Strona jest dostępna również po angielsku i ukraińsku. W razie rozbieżności rozstrzyga wersja polska."
+        }
+      ]
+    },
+    "regulamin": {
+      "tytul": "Regulamin świadczenia usług drogą elektroniczną",
+      "tresc": [
+        {
+          "akapit": "Regulamin określa zasady korzystania ze strony internetowej biura (art. 8 ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną)."
+        },
+        {
+          "naglowek": "Usługodawca"
+        },
+        {
+          "akapit": "Wspólnicy spółki cywilnej [[nazwa_pelna]], [[adres]], NIP [[nip]], e-mail: [[email]], tel. [[telefon]]."
+        },
+        {
+          "naglowek": "Usługi"
+        },
+        {
+          "lista": [
+            "Przeglądanie strony, ofert i poradników – bezpłatnie.",
+            "Formularz kontaktowy – wysłanie zapytania do biura, bezpłatnie.",
+            "Formularz zamówienia Raportu Weryfikacyjnego – wysłanie zamówienia. Sam Raport jest usługą płatną: zakres, źródła, cenę i termin biuro potwierdza przed rozpoczęciem pracy, razem z pouczeniem o prawie odstąpienia."
+          ]
+        },
+        {
+          "naglowek": "Wymagania techniczne"
+        },
+        {
+          "akapit": "Urządzenie z dostępem do internetu i aktualna przeglądarka (Chrome, Firefox, Safari lub Edge) z włączoną obsługą JavaScript. Do formularzy potrzebny jest adres e-mail albo numer telefonu."
+        },
+        {
+          "naglowek": "Zasady korzystania"
+        },
+        {
+          "akapit": "Zakazane jest dostarczanie treści o charakterze bezprawnym. Umowa o przeglądanie strony zawierana jest z chwilą jej otwarcia i kończy się z chwilą opuszczenia strony; umowa o formularz – z chwilą jego wysłania i kończy się udzieleniem odpowiedzi. Z usług można zrezygnować w każdej chwili."
+        },
+        {
+          "naglowek": "Raport Weryfikacyjny"
+        },
+        {
+          "akapit": "Raport obejmuje wyłącznie źródła wskazane w jego wykazie, według stanu na dzień w nim podany. Jest dokumentem analitycznym: nie jest opinią prawną, poradą ani operatem szacunkowym. Biuro odpowiada za jego wykonanie na zasadach Kodeksu cywilnego."
+        },
+        {
+          "naglowek": "Reklamacje"
+        },
+        {
+          "akapit": "Reklamację można złożyć e-mailem albo na piśmie na adres usługodawcy. Odpowiadamy w ciągu 14 dni. Konsument może skorzystać z pomocy miejskiego (powiatowego) rzecznika konsumentów albo wojewódzkiego inspektoratu Inspekcji Handlowej."
+        },
+        {
+          "naglowek": "Dane osobowe i zmiany regulaminu"
+        },
+        {
+          "akapit": "Zasady przetwarzania danych opisuje [polityka prywatności](okno:rodo). Regulamin może się zmienić z ważnych przyczyn (zmiana przepisów lub zakresu usług); zmianę ogłaszamy na stronie co najmniej 14 dni wcześniej, a do usług zamówionych wcześniej stosuje się regulamin z dnia zamówienia."
         }
       ]
     }
@@ -1046,7 +1137,6 @@
     "transakcje_rok": "{liczba} {forma} w {rok} r.",
     "krok": "Krok {n} z 3",
     "blad_lokalizacja": "Prosimy podać miejscowość lub dzielnicę.",
-    "blad_zgoda": "Prosimy potwierdzić zapoznanie się z informacją o przetwarzaniu danych osobowych.",
     "blad_brak": "Prosimy podać imię oraz telefon lub e-mail.",
     "blad_wysylki": "Nie udało się wysłać zapytania. Można spróbować ponownie albo wysłać je z programu pocztowego.",
     "wysylanie": "Wysyłanie…",
@@ -1075,7 +1165,6 @@
       "termin_zadatku": "Termin zadatku"
     },
     "nie_podano": "nie podano",
-    "zgoda_tekst": "Zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.",
     "wiecej_pytan": "Więcej pytań ({n})",
     "mniej_pytan": "Mniej pytań",
     "pietra_od_jedynki": false,
@@ -1086,5 +1175,70 @@
     "na_mapie": "Pokaż na mapie 3D",
     "przyklad_tytul": "Przykładowe oferty",
     "przyklad_opis": "Trzy zmyślone nieruchomości na krakowskich Błoniach. Służą tylko do obejrzenia, jak będzie działać mapa."
+  },
+  "podstrony": {
+    "poradnik": "Poradnik",
+    "poradniki": "Poradniki",
+    "poradniki_opis": "Poradniki o sprzedaży i kupnie nieruchomości w Krakowie: podatki, spadki, spółdzielcze prawa, sprawdzanie mieszkania przed zadatkiem.",
+    "stan_prawny": "Stan prawny na {data}",
+    "zastrzezenie": "To informacja ogólna, nie porada prawna ani podatkowa. W swojej sprawie warto zapytać prawnika lub księgowego.",
+    "zrodla": "Źródła",
+    "porozmawiajmy": "Porozmawiajmy o Państwa sprawie",
+    "wszystkie_oferty": "Wróć do ofert",
+    "kontakt": "Kontakt",
+    "menu": "Strona główna",
+    "brak": "Poradniki pojawią się wkrótce.",
+    "uslugi": "Usługi",
+    "usluga_wiecej": "Szczegóły usługi",
+    "pytania": "Częste pytania",
+    "inne_uslugi": "Pozostałe usługi",
+    "oferty": "Nieruchomości na sprzedaż i wynajem",
+    "oferty_opis": "Aktualne oferty AM Nieruchomości w Krakowie i okolicach: mieszkania, domy i działki na sprzedaż i wynajem, każda po weryfikacji i z umową z właścicielem.",
+    "wszystkie": "Wszystkie",
+    "szczegoly": "Szczegóły oferty",
+    "liczba_ofert": "Ofert: {n}",
+    "obszar_tytul": "{miejsce}: sprzedaż, kupno i najem nieruchomości",
+    "obszar_sprawdzamy": "Co tu sprawdzamy szczególnie",
+    "obszar_oferty": "Aktualne oferty z tej okolicy",
+    "obszar_brak_ofert": "W tej okolicy nie mamy teraz ofert. Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się pasująca.",
+    "obszar_wszystkie": "Wszystkie miejsca",
+    "obszar_skrot": "W skrócie",
+    "obszar_skrot_uslugi": "Co robimy",
+    "obszar_skrot_sprawdzamy": "Na co tu patrzymy",
+    "obszar_skrot_ceny": "Ceny mieszkań",
+    "obszar_skrot_ceny_wartosc": "mediana {mediana} zł za m² (z {ile} transakcji)",
+    "obszar_ceny_tytul": "Za ile sprzedawały się tu mieszkania",
+    "obszar_ceny_krakow": "Transakcje z okresu {od}–{do} w promieniu {promien} m od środka dzielnicy: {ile}.",
+    "obszar_ceny_gmina": "Transakcje z okresu {od}–{do} w miejscowości {miejsce}: {ile}.",
+    "obszar_ceny_mediana": "Mediana ceny za m²",
+    "obszar_ceny_polowa": "Połowa transakcji mieściła się w przedziale",
+    "obszar_ceny_metraz": "Średnia powierzchnia",
+    "obszar_ceny_zrodlo": "Liczone z rynkowych sprzedaży całych mieszkań, bez danych stron transakcji. To zestawienie cen z zawartych transakcji, a nie operat szacunkowy: cena konkretnego mieszkania zależy od stanu, piętra i wielu innych rzeczy.",
+    "okruszki": "Ścieżka",
+    "poradniki_tytul": "Poradniki **ze źródłami i datą.**",
+    "poradniki_lede": "Pięć tematów ważnych przy sprzedaży i zakupie mieszkania w Krakowie. W każdym podajemy stan prawny na konkretny dzień i wykaz źródeł.",
+    "poradniki_inne": "Pozostałe poradniki",
+    "spis": "W tym poradniku",
+    "dz_mapa": "Zobacz na mapie 3D",
+    "dz_dane": "Co pokazują mapy",
+    "dz_zrodla": "Udział w powierzchni dzielnicy policzony z map urzędowych: Wody Polskie (wersja z 7 września 2022 r.), rejestr zabytków NID (grudzień 2026 r.), uchwała nr XXXII/470/09 w sprawie lotniska. To obraz całej dzielnicy. Konkretny adres sprawdzamy osobno.",
+    "dz_inne": "Pozostałe dzielnice Krakowa",
+    "dz_numer": "Dzielnica {n}",
+    "dz_tytul": "{miejsce}: sprzedaż, zakup i najem | AM Nieruchomości",
+    "dz_naglowek": "Sprzedaż, zakup i najem nieruchomości {gdzie}",
+    "dz_sprawdzamy": "Co sprawdzamy **{gdzie}**",
+    "dz_alt": "Trójwymiarowa mapa z zaznaczoną granicą dzielnicy {miejsce}",
+    "dz_pow": "Powierzchnia",
+    "dz_zab": "Obszary w rejestrze zabytków",
+    "dz_p100": "Zagrożenie powodzią raz na 100 lat",
+    "dz_p500": "Zagrożenie powodzią raz na 500 lat",
+    "dz_wal": "Zagrożenie przy przerwaniu wału",
+    "dz_lot": "Obszar ograniczonego użytkowania lotniska",
+    "dz_brak": "poza zasięgiem na mapach",
+    "dz_ponizej": "poniżej 1%",
+    "dz_ok": "ok. {n}%",
+    "dz_strefy": "{ile}, strefy: {strefy}",
+    "dz_strefa": "{ile}, strefa {strefy}",
+    "usluga_tytul": "{usluga}: Kraków i okolice | AM Nieruchomości"
   }
 }

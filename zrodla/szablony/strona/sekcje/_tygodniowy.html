@@ -1,0 +1,11 @@
+{% load strona %}<div class="weekly" id="raport-tygodniowy" aria-label="{{ t.proces.tygodniowy.aria }}">
+        <div class="bar"><span><b>{{ t.proces.tygodniowy.naglowek }}</b>, {{ t.proces.tygodniowy.naglowek_dopisek }}</span><span class="example">{{ t.proces.tygodniowy.etykieta }}</span></div>
+        <div class="body">
+          <div class="kpis">
+            {% for k in t.proces.tygodniowy.liczby %}<div><b data-count="{{ k.liczba }}" style="--to:{{ k.liczba }}"><span class="num">{{ k.liczba }}</span></b><span>{{ k.opis }}</span></div>
+            {% endfor %}</div>
+          <dl>
+            {% for r in t.proces.tygodniowy.wiersze %}<dt>{{ r.nazwa }}</dt><dd>{{ r.wartosc|tekst:pola }}</dd>
+            {% endfor %}</dl>
+        </div>
+      </div>

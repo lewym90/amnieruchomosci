@@ -74,18 +74,33 @@ if (rys && !RM && window.matchMedia("(hover: hover) and (pointer: fine)").matche
   window.addEventListener("pointermove", function(e){ if (e.pointerType !== "mouse" || window.scrollY > innerHeight) return; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; if (!petla) petla = requestAnimationFrame(krok); }, { passive: true });
 }
 
-/* ---------- porównanie ---------- */
+/* ---------- porównanie: ogłoszenie i dokumenty ----------
+   --cut = położenie linii (100% = samo ogłoszenie, 0% = same dokumenty). Karty z tekstem nigdy nie są
+   przecinane: gdy linia się do nich zbliża, gasną w całości. */
 var cmp = document.getElementById("cmp"), cbox = document.getElementById("compare");
 if (cmp && cbox){
-  var ustawCut = function(v){ cbox.style.setProperty("--cut", v + "%"); cmp.setAttribute("aria-valuetext", fmt(T.suwak_wartosc, { p: Math.round(100 - v) })); };
-  var base = window.innerWidth < 700 ? 18 : 50; cmp.value = base; ustawCut(base);
-  cmp.addEventListener("input", function(){ ustawCut(cmp.value); });
-  if (!RM && "IntersectionObserver" in window){
-    var nudged = false;
-    new IntersectionObserver(function(en, ob){ en.forEach(function(x){ if (x.isIntersecting && !nudged){ nudged = true; ob.disconnect();
-      var st = null; var a = function(ts){ if (!st) st = ts; var k = Math.min((ts - st) / 1600, 1); var v = base + Math.sin(k * Math.PI) * (base < 30 ? 40 : -22); cmp.value = v; cbox.style.setProperty("--cut", v + "%"); if (k < 1) requestAnimationFrame(a); else ustawCut(base); }; requestAnimationFrame(a);
-    } }); }, { threshold: .6 }).observe(cbox);
-  }
+  var kAd = cbox.querySelector(".k-ad"), kDo = cbox.querySelector(".k-docs"), kart = cbox.querySelector(".cmp-karty"), cAnim = 0, cV = 50;
+  var ustawCut = function(v){
+    cV = v; cmp.value = v; cbox.style.setProperty("--cut", v + "%"); cmp.setAttribute("aria-valuetext", fmt(T.suwak_wartosc, { p: Math.round(100 - v) }));
+    var obok = getComputedStyle(kart).position === "absolute", a, d;
+    if (obok){ var W = cbox.clientWidth, x = W * v / 100, og = function(q){ return Math.max(0, Math.min(1, q)); }; a = og((x - (kAd.offsetLeft + kAd.offsetWidth) + 6) / 26); d = og((kDo.offsetLeft - x + 6) / 26); }
+    else { a = v >= 50 ? 1 : 0; d = 1 - a; }
+    [[kAd, a], [kDo, d]].forEach(function(q){ q[0].style.opacity = q[1]; q[0].style.visibility = q[1] ? "visible" : "hidden"; });
+    [].forEach.call(cbox.querySelectorAll("[data-cut]"), function(b){ b.setAttribute("aria-pressed", String(b.dataset.cut === "100" ? v > 50 : v < 50)); });
+  };
+  var jedzCut = function(cel, ms){
+    cancelAnimationFrame(cAnim); if (RM){ ustawCut(cel); return; } var od = cV, st = 0;
+    var kl = function(ts){ if (!st) st = ts; var k = Math.min((ts - st) / ms, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; ustawCut(od + (cel - od) * e); if (k < 1) cAnim = requestAnimationFrame(kl); }; cAnim = requestAnimationFrame(kl);
+  };
+  var waski = function(){ return getComputedStyle(kart).position !== "absolute"; };
+  ustawCut(waski() ? 92 : 50);
+  cmp.addEventListener("input", function(){ cancelAnimationFrame(cAnim); ustawCut(+cmp.value); });
+  cbox.addEventListener("click", function(e){ var b = e.target.closest("[data-cut]"); if (b) jedzCut(waski() ? (b.dataset.cut === "100" ? 92 : 8) : +b.dataset.cut, 900); });
+  window.addEventListener("resize", function(){ ustawCut(cV); });
+  if (!RM && "IntersectionObserver" in window) new IntersectionObserver(function(en, ob){ if (!en.some(function(x){ return x.isIntersecting; })) return; ob.disconnect();
+    if (waski()) setTimeout(function(){ if (cV === 92) jedzCut(8, 1700); }, 900);
+    else { jedzCut(38, 900); setTimeout(function(){ jedzCut(57, 1100); }, 950); setTimeout(function(){ jedzCut(50, 800); }, 2100); }
+  }, { threshold: .55 }).observe(cbox);
 }
 
 /* ---------- przewijanie: postęp, nawigacja, kroki, spis treści, hasło, liczniki ---------- */
@@ -126,12 +141,21 @@ tabs.forEach(function(t, i){
 });
 if (tabs.length) selTab("sell");
 var ofertaZapytanie = "";
+/* #zapytanie-… (przyciski na stronie głównej i na podstronach): od razu właściwy formularz.
+   Na wąskim ekranie strona zjeżdża prosto do formularza, na szerokim do całej sekcji. */
+function zapytanie(co, plynnie){
+  var kup = co === "szukam" || co === "raport"; if (!tabs.length) return;
+  selTab(kup ? "buy" : "sell");
+  var r = document.querySelector((kup ? '#f-buy input[name="cel"]' : '#f-sell input[name="sprawa"]') + '[value="' + co + '"]'); if (r){ r.checked = true; if (kup) polaRaportu(); }
+  var cel = window.innerWidth > 900 ? document.getElementById("kontakt") : document.getElementById("formularz");
+  var y = 0; for (var q = cel; q; q = q.offsetParent) y += q.offsetTop; y -= nav.offsetHeight + (cel.id === "kontakt" ? 0 : 12);
+  window.scrollTo({ top: y, behavior: plynnie && !RM ? "smooth" : "instant" });
+}
 document.addEventListener("click", function(e){
-  var a = e.target.closest("[data-tab]"); if (!a || !tabs.length) return;
-  selTab(a.dataset.tab);
-  if (a.dataset.hard){ var r = document.querySelector('#f-sell input[name="sprawa"][value="sprawa_trudna"]'); if (r) r.checked = true; }
-  if (a.dataset.raport){ var q = document.querySelector('#f-buy input[name="cel"][value="raport"]'); if (q){ q.checked = true; polaRaportu(); } }
+  var a = e.target.closest('a[href^="#zapytanie-"]'); if (!a) return;
+  e.preventDefault(); zapytanie(a.getAttribute("href").slice(11), true);
 });
+(function(){ var m = /^#zapytanie-(\w+)$/.exec(location.hash); if (!m) return; var f = function(){ zapytanie(m[1], false); }; setTimeout(f, 0); window.addEventListener("load", function(){ setTimeout(f, 60); }); })();
 
 /* ---------- formularze ---------- */
 var CZAS_START = Date.now();
@@ -155,14 +179,13 @@ if (fs) fs.addEventListener("click", function(e){
 function sprawdz(form, err){
   var E = form.elements, tel = E.telefon.value.trim(), mail = E.email.value.trim();
   [E.imie, E.telefon, E.email].forEach(function(x){ x.setAttribute("aria-invalid", "false"); });
-  var okImie = req(E.imie), okZgoda = req(E.zgoda);
+  var okImie = req(E.imie);
   if (!okImie || (!tel && !mail)){
     if (!tel && !mail){ E.telefon.setAttribute("aria-invalid", "true"); E.email.setAttribute("aria-invalid", "true"); }
     err.textContent = T.blad_brak; (okImie ? E.telefon : E.imie).focus(); return false;
   }
   if (tel && tel.replace(/[^\d]/g, "").length < 9){ E.telefon.setAttribute("aria-invalid", "true"); err.textContent = T.blad_telefon; E.telefon.focus(); return false; }
   if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ E.email.setAttribute("aria-invalid", "true"); err.textContent = T.blad_email; E.email.focus(); return false; }
-  if (!okZgoda){ err.textContent = T.blad_zgoda; E.zgoda.focus(); return false; }
   err.textContent = ""; return true;
 }
 function daneZapytania(form){
@@ -173,8 +196,6 @@ function daneZapytania(form){
     imie: E.imie.value.trim(),
     telefon: E.telefon.value.trim(),
     email: E.email.value.trim(),
-    zgoda: E.zgoda.checked,
-    zgoda_tekst: T.zgoda_tekst,
     strona_www: E.strona_www.value,
     czas_wypelniania_ms: Date.now() - CZAS_START,
     zrodlo: location.href.split("#")[0]
@@ -206,7 +227,6 @@ function daneZapytania(form){
   linie.push(["", ""], [T.pola.imie, dane.imie]);
   if (dane.telefon) linie.push([T.pola.telefon, dane.telefon]);
   if (dane.email) linie.push([T.pola.email, dane.email]);
-  linie.push(["", ""], ["", T.zgoda_tekst]);
   var tekst = linie.map(function(l){ return l[0] ? l[0] + ": " + l[1] : l[1]; }).join("\n");
   return { dane: dane, tekst: tekst };
 }
@@ -261,7 +281,7 @@ document.addEventListener("click", function(e){
 
 /* ---------- wejścia sekcji, karty usług, spis raportu, pasek akcji ---------- */
 (function(){
-  var sel = ".rules .rule-i, .sec .kicker, .sec h2, .sec .lede, .sec .split-h > div > p, .compare, .caption, .svc-row, .report-grid > div > p, .nots li, .sheet, .proc-sticky > *, .weekly, .hard p, .hard .btn, .cases li, .about .people > div, .never div, .motto small, details, .cdata div, .formcard, .foot > div, .rimg, .krakow-karty li, .obszar-g";
+  var sel = ".rules .rule-i, .sec .kicker, .sec h2, .sec .lede, .sec .split-h > div > p, .compare, .caption, .usl, .steps li > h3, .steps li > p, .porad-l li, .dz-karty li, .dz-siatka li, .inne li, .dz-dane, .art > *, .tez, .report-grid > div > p, .nots li, .sheet, .weekly, .hard p, .hard .btn, .cases li, .about .people > div, .never div, .motto small, .faq details, .cdata div, .formcard, .foot > div, .rimg, .krakow-karty li, .obszar-g";
   var els = [].slice.call(document.querySelectorAll(sel)).filter(function(e){ return !e.closest(".hero") && !e.closest("dialog"); });
   els.forEach(function(e){ if (!e.classList.contains("rimg")) e.classList.add("rv"); });
   if (RM || !("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("in"); }); }
@@ -274,14 +294,6 @@ document.addEventListener("click", function(e){
     els.forEach(function(e){ io.observe(e); });
     var sweep = function(){ var vh = innerHeight; els.forEach(function(e){ if (!e.classList.contains("in") && e.getBoundingClientRect().top < vh * 0.95){ e.classList.add("in"); io.unobserve(e); } }); };
     var tS = false; addEventListener("scroll", function(){ if (!tS){ tS = true; setTimeout(function(){ tS = false; sweep(); }, 120); } }, { passive: true });
-  }
-  var svc = document.querySelector(".svc"), dots = [].slice.call(document.querySelectorAll(".svc-dots button")), cnt = document.querySelector(".svc-count");
-  if (svc && dots.length){
-    var rows = [].slice.call(svc.querySelectorAll(".svc-row"));
-    var upd = function(){ var sl = svc.scrollLeft, w = rows[0].offsetWidth + 12, k = Math.round(sl / w); k = Math.max(0, Math.min(rows.length - 1, k));
-      dots.forEach(function(d, i){ d.setAttribute("aria-current", String(i === k)); }); cnt.textContent = fmt(D.uslugi_licznik, { n: k + 1, m: rows.length }); };
-    svc.addEventListener("scroll", function(){ requestAnimationFrame(upd); }, { passive: true });
-    dots.forEach(function(d, i){ d.addEventListener("click", function(){ rows[i].scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "nearest", inline: "start" }); }); });
   }
   var tm = document.getElementById("tocMore"), sh = document.querySelector(".sheet");
   if (tm && sh){ tm.addEventListener("click", function(){ var o = sh.classList.toggle("exp"); tm.setAttribute("aria-expanded", String(o)); tm.textContent = o ? D.raport.zwin : D.raport.wiecej; }); }
@@ -304,7 +316,7 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
 (function(){
   var rama = document.getElementById("mapa"); if (!rama || !D.mapa) return;
   var sek = rama.closest(".mapa"), pole = document.getElementById("mapa-pole"), karta = document.getElementById("mapa-karta"), podp = document.getElementById("mapa-podp"), miejsca = document.getElementById("obszar");
-  var M = null, stan = "", obrysy = null, tel = window.matchMedia("(max-width: 760px)"), palec = window.matchMedia("(pointer: coarse)").matches;
+  var M = null, poStarcie = null, stan = "", obrysy = null, tel = window.matchMedia("(max-width: 760px)"), palec = window.matchMedia("(pointer: coarse)").matches;
   var WIDOK = { zabytki: { x: 150, y: -250, d: 2700, a: -12, p: 40 }, powodz: { x: 2600, y: -1200, d: 11500, a: -14, p: 44 }, lotnisko: { x: -12000, y: 300, d: 18000, a: 0, p: 50 } }, WIDOK_TEL = { zabytki: { x: 100, y: -150, d: 3300, a: -12, p: 48 }, powodz: { x: 3600, y: -900, d: 17500, a: 0, p: 56 }, lotnisko: { x: -8900, y: 900, d: 21000, a: 0, p: 58 } };
   var START = function(){
     /* są oferty: widok obejmuje je wszystkie; nie ma: Stare Miasto z Wawelem */
@@ -363,6 +375,8 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
     return [N * (A + (1 - T2 + C) * Math.pow(A, 3) / 6), m(p) - m(50.0617 * R) + N * s / c * (A * A / 2 + (5 - T2 + 9 * C) * Math.pow(A, 4) / 24)];
   }
   MAPA.metry = metry;
+  /* wejście z podstrony dzielnicy: #miejsce-krowodrza */
+  (function(){ var m = /^#miejsce-([a-z-]+)$/.exec(location.hash); if (!m) return; var b = [].filter.call(miejsca.querySelectorAll("[data-adres]"), function(x){ return x.dataset.adres.indexOf("/" + m[1] + "/") > 0; })[0]; if (!b) return; var f = function(){ rama.scrollIntoView({ behavior: "instant" }); }; f(); window.addEventListener("load", function(){ setTimeout(f, 60); }); poStarcie = function(){ miejsce(b); }; })();
   function ofertyNaMape(){
     if (!M || !MAPA.oferty.length) return; var g = guzik("oferty"); g.hidden = false;
     M.ustawOferty(MAPA.oferty.map(function(o){ var q = metry(o.lat, o.lon); return { id: o.id, x: q[0], y: q[1], etykieta: o.etykieta, opis: o.opis, obrys: o.obrys, wysokosc: o.wysokosc }; }));
@@ -388,7 +402,7 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
       return M.gotowa;
     }).then(function(){
       M.lec(START()); M.auto = !RM; kadr(); window.addEventListener("resize", kadr); ofertyNaMape(); if (stan){ var s = stan; stan = ""; warstwa(s); }
-      fetch(D.mapa.dane + "miejsca.json").then(function(r){ return r.json(); }).then(function(L){ M.ustawMiejsca(L); });
+      fetch(D.mapa.dane + "miejsca.json").then(function(r){ return r.json(); }).then(function(L){ M.ustawMiejsca(L); }); if (poStarcie) poStarcie();
       var t0 = Date.now(); (function czekaj(){ var n = 0; M.kafle.forEach(function(k){ if (k.stan === 2) n++; }); if (n >= (tel.matches ? 5 : 8) || Date.now() - t0 > 9000){ sek.classList.add("gotowa"); if (palec) podpowiedz(podp.dataset.palec); } else setTimeout(czekaj, 120); })();
     }).catch(function(x){ sek.classList.add("bez-3d"); if (window.console) console.warn("mapa:", x); });
   }

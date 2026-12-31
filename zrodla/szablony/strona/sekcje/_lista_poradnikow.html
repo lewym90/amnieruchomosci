@@ -1,0 +1,3 @@
+{% load strona %}<ul class="porad-l">
+      {% for p in lista %}<li><h3><a href="{{ p.adres }}">{{ p.tytul|tekst:pola }}</a></h3><p>{{ p.opis|tekst:pola }}</p></li>
+      {% endfor %}</ul>

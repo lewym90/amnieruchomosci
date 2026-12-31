@@ -43,8 +43,10 @@ def sierotki(tekst, jezyk="pl"):
     return tekst
 
 
-def _link(m):
+def _link(m, dom=""):
     tekst, cel = m.group(1), m.group(2)
+    if cel.startswith("#"):
+        return f'<a href="{dom}{cel}">{tekst}</a>'
     if cel.startswith("okno:"):
         return f'<button type="button" class="link" data-open="dlg-{cel[5:]}">{tekst}</button>'
     if cel.startswith("http"):
@@ -62,8 +64,14 @@ def tekst(wartosc, pola=None):
     wynik = re.sub(r"\[\[(\w+)\]\]", lambda m: str(pola.get(m.group(1), m.group(0))), wynik)
     wynik = re.sub(r"==(.+?)==", r"<mark>\1</mark>", wynik)
     wynik = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", wynik)
-    wynik = re.sub(r"\[([^\]]+)\]\(((?:#|okno:|https?://)[^)\s]*)\)", _link, wynik)
+    wynik = re.sub(r"\[([^\]]+)\]\(((?:#|okno:|https?://)[^)\s]*)\)", lambda m: _link(m, pola.get("_dom", "")), wynik)
     return mark_safe(wynik)
+
+
+@register.simple_tag
+def cel(link, dom=""):
+    """Adres pozycji menu: podstrona usługi („usluga”) albo miejsce na stronie głównej („cel”)."""
+    return f"{dom}#{link['cel']}"
 
 
 @register.filter
@@ -80,6 +88,16 @@ def pozostale(lista, ile):
 def wybrane(lista, numery):
     """Pozycje listy o podanych numerach (od zera), w podanej kolejności."""
     return [lista[n] for n in numery if n < len(lista)]
+
+
+@register.filter
+def slowa(tekst):
+    return str(tekst).split()
+
+
+@register.filter
+def adres_dzielnicy(dzielnice, nazwa):
+    return next((d["adres"] for d in dzielnice or [] if d["nazwa"] == nazwa), "")
 
 
 @register.filter

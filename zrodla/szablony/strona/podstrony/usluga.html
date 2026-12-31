@@ -1,0 +1,38 @@
+{% extends "strona/baza.html" %}{% load static strona %}
+{% block tresc %}<article>
+  <header class="pod-h"><div class="wrap">
+    {% include "strona/podstrony/_okruszki.html" %}
+    <div class="pod-g">
+      <div><h1>{{ u.tytul }}</h1><p class="pod-p">{{ u.podtytul|tekst:pola }}</p></div>
+      <div class="pod-t">{% for a in u.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}<div class="cta-row"><a class="btn" href="{{ dom }}#zapytanie-{{ u.zapytanie }}">{{ u.przycisk }}</a>{% if u.slug == "raport-weryfikacyjny" %}{% include "strona/sekcje/_przyklad_raportu.html" %}{% endif %}</div></div>
+    </div>
+    <dl class="pod-m"><div><dt>{{ t.uslugi.dla_kogo }}</dt><dd>{{ u.dla_kogo|tekst:pola }}</dd></div><div><dt>{{ t.uslugi.wynagrodzenie }}</dt><dd>{{ u.wynagrodzenie|tekst:pola }}</dd></div></dl>
+  </div></header>
+
+  {% if u.slug == "sprzedaz" %}<section class="sec"><div class="wrap">
+    <div class="sek-h dwa"><div><h2>{{ t.proces.tytul|tekst:pola }}</h2></div><div><p class="lede">{{ t.proces.lede|tekst:pola }}</p></div></div>
+    {% include "strona/sekcje/_kroki.html" %}
+    <div class="tydz">{% include "strona/sekcje/_tygodniowy.html" %}</div>
+  </div></section>
+  {% elif u.slug == "sprawy-trudne" %}<section class="sec hard"><div class="wrap">
+    <div><h2>{{ t.sprawy.tytul|tekst:pola }}</h2><p class="lede odstep">{{ t.sprawy.lede|tekst:pola }}</p>{% for a in t.sprawy.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}<p class="muted">{{ t.sprawy.uwaga|tekst:pola }}</p></div>
+    <ul class="cases" aria-label="{{ t.sprawy.przyklady_aria }}">{% for p in t.sprawy.przyklady %}<li>{{ p|tekst:pola }}</li>{% endfor %}</ul>
+  </div></section>
+  {% elif u.slug == "raport-weryfikacyjny" %}<section class="sec report"><div class="wrap report-grid">
+    <div><h2>{{ t.raport.tytul|tekst:pola }}</h2><p class="lede odstep">{{ t.raport.lede|tekst:pola }}</p><p>{{ t.raport.termin|tekst:pola }}</p>
+      <ul class="nots" aria-label="{{ t.raport.czym_nie_jest_aria }}">{% for n in t.raport.czym_nie_jest %}<li>{{ n|tekst:pola }}</li>{% endfor %}</ul></div>
+    {% include "strona/sekcje/_spis_raportu.html" %}
+  </div></section>
+  {% elif u.zakres %}<section class="sec"><div class="wrap">
+    <div class="sek-h"><h2>{{ u.zakres_tytul|tekst:pola }}</h2></div>
+    <ol class="steps" id="steps">{% for k in u.zakres %}<li><span class="dot">{{ forloop.counter }}</span><h3>{{ k.tytul }}</h3><p>{{ k.tekst|tekst:pola }}</p></li>{% endfor %}</ol>
+  </div></section>{% endif %}
+
+  <section class="sec jasna"><div class="wrap faq">
+    <div><h2>{{ t.podstrony.pytania|tekst:pola }}</h2></div>
+    <div>{% for p in pytania %}{% include "strona/sekcje/_pytanie.html" %}{% endfor %}
+      {% if zwiazane %}<div class="zwiaz"><h3>{{ t.podstrony.poradniki }}</h3>{% include "strona/sekcje/_lista_poradnikow.html" with lista=zwiazane %}</div>{% endif %}</div>
+  </div></section>
+  <section class="inne"><div class="wrap"><h2>{{ t.podstrony.inne_uslugi }}</h2><ul>{% for x in uslugi %}{% if x.slug != u.slug %}<li><a href="{{ x.adres }}"><b>{{ x.tytul }}</b><span>{{ x.podtytul|tekst:pola }}</span></a></li>{% endif %}{% endfor %}</ul></div></section>
+  {% include "strona/podstrony/_koniec.html" %}
+</article>{% endblock %}

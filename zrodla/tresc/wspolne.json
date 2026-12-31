@@ -114,6 +114,10 @@
       "gdy_mapa": false
     },
     {
+      "sekcja": "poradniki",
+      "widoczna": true
+    },
+    {
       "sekcja": "faq",
       "widoczna": true
     },

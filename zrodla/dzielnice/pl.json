@@ -1,0 +1,627 @@
+{
+  "_opis": "Strony dzielnic Krakowa. Liczby policzone z map (docs/MAPA-3D.md): powierzchnia i granice – OpenStreetMap, powódź – Wody Polskie (wersja 7.09.2022), zabytki – rejestr NID (grudzień 2026), lotnisko – uchwała XXXII/470/09.",
+  "dzielnice": [
+    {
+      "nazwa": "Stare Miasto",
+      "slug": "stare-miasto",
+      "numer": "I",
+      "gdzie": "na Starym Mieście",
+      "opis": "Kamienice, rejestr zabytków, parki kulturowe i lokatorzy: co sprawdzamy przed sprzedażą i zakupem mieszkania na Starym Mieście w Krakowie.",
+      "czesci": [
+        "Stare Miasto",
+        "Kazimierz",
+        "Stradom",
+        "Kleparz",
+        "Piasek",
+        "Nowy Świat",
+        "Przedmieście Warszawskie"
+      ],
+      "akapity": [
+        "Dzielnica I to nie tylko Rynek Główny i ulice wewnątrz Plant. Należą do niej także Kazimierz, Stradom, Kleparz, Piasek, Nowy Świat i Przedmieście Warszawskie.",
+        "Prawie 90% powierzchni dzielnicy leży na obszarach wpisanych do rejestru zabytków, a na mapie rejestru zaznaczono tu ponad 1200 budynków. Dlatego przy mieszkaniu w kamienicy zaczynamy od pytania, jaki wpis obejmuje budynek i czy wcześniejsze prace miały wymagane zgody.",
+        "Na Starym Mieście oraz na Kazimierzu ze Stradomiem obowiązują zasady dwóch parków kulturowych. Mają znaczenie przede wszystkim przy lokalach użytkowych: dotyczą między innymi szyldów i reklam.",
+        "W kamienicy sprawdzamy też, czy lokal jest wyodrębniony, czy sprzedawany jest tylko udział, oraz kto w nim mieszka i na jakiej podstawie."
+      ],
+      "poradniki": [
+        "kamienica-krakow-zakup",
+        "mieszkanie-po-spadku-krakow"
+      ],
+      "liczby": {
+        "powierzchnia": 5.6,
+        "obszary_zabytkowe": 89.7,
+        "powodz_100": 3.9,
+        "powodz_500": 24.8,
+        "wal": 7.8,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Grzegórzki",
+      "slug": "grzegorzki",
+      "numer": "II",
+      "gdzie": "na Grzegórzkach",
+      "opis": "Wesoła, Grzegórzki, Dąbie i Osiedle Oficerskie: ryzyko powodziowe, zabytki i dokumenty, które sprawdzamy przed sprzedażą i zakupem mieszkania.",
+      "czesci": [
+        "Wesoła",
+        "Grzegórzki",
+        "Dąbie",
+        "Osiedle Oficerskie"
+      ],
+      "akapity": [
+        "Dzielnica II leży na wschód od Starego Miasta i sięga Wisły. Tworzą ją Wesoła, Grzegórzki, Dąbie i Osiedle Oficerskie.",
+        "Tereny nad Wisłą i Białuchą są nisko położone. Według map Wód Polskich powódź, która zdarza się raz na 500 lat, objęłaby blisko połowę dzielnicy, a powódź raz na 100 lat około 6% jej powierzchni. Położenie konkretnego budynku sprawdzamy na mapie, bo sąsiednie ulice mogą różnić się pod tym względem.",
+        "Obszary wpisane do rejestru zabytków zajmują około jednej piątej dzielnicy. Przy kamienicach i willach ustalamy, czy ochrona obejmuje sam budynek, czy jego otoczenie."
+      ],
+      "poradniki": [
+        "kamienica-krakow-zakup",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 5.8,
+        "obszary_zabytkowe": 19.8,
+        "powodz_100": 6.1,
+        "powodz_500": 48.5,
+        "wal": 38.5,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Prądnik Czerwony",
+      "slug": "pradnik-czerwony",
+      "numer": "III",
+      "gdzie": "na Prądniku Czerwonym",
+      "opis": "Olsza, Rakowice, Ugorek i Wieczysta: forma własności mieszkań w blokach, sąsiednie inwestycje i dokumenty, które sprawdzamy przed transakcją.",
+      "czesci": [
+        "Olsza",
+        "Olsza II",
+        "Prądnik Czerwony",
+        "Rakowice",
+        "Ugorek",
+        "Wieczysta",
+        "Wiśniowa"
+      ],
+      "akapity": [
+        "Do dzielnicy III należą Olsza, Olsza II, Prądnik Czerwony, Rakowice, Ugorek, Wieczysta i Wiśniowa. Budynki wyższe niż 14 metrów zajmują około 42% powierzchni zabudowy, a obok nich stoją domy jednorodzinne.",
+        "Przy mieszkaniu w bloku zaczynamy od formy prawnej: odrębna własność czy spółdzielcze własnościowe prawo do lokalu, z księgą wieczystą czy bez niej. Od tego zależą dokumenty potrzebne do aktu notarialnego i kredytu.",
+        "Przez dzielnicę płyną Białucha i Sudół Dominikański. Zagrożenie powodzią raz na 100 lat dotyczy niecałych 3% jej powierzchni, głównie terenów przy samych korytach."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 6.4,
+        "obszary_zabytkowe": 5.4,
+        "powodz_100": 2.8,
+        "powodz_500": 4.5,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Prądnik Biały",
+      "slug": "pradnik-bialy",
+      "numer": "IV",
+      "gdzie": "na Prądniku Białym",
+      "opis": "Azory, Górka Narodowa, Krowodrza Górka, Żabiniec i Tonie: plany miejscowe, sąsiednie inwestycje i dokumenty mieszkań, które sprawdzamy.",
+      "czesci": [
+        "Azory",
+        "Bronowice Wielkie",
+        "Górka Narodowa",
+        "Krowodrza Górka",
+        "Prądnik Biały",
+        "Tonie",
+        "Witkowice",
+        "Żabiniec"
+      ],
+      "akapity": [
+        "Dzielnica IV jest rozległa i różnorodna: od osiedli Azory, Krowodrza Górka i Żabiniec po Górkę Narodową, Witkowice i Tonie przy północnej granicy miasta.",
+        "Przy mieszkaniach i domach na obrzeżach sprawdzamy przede wszystkim, co może powstać obok: czy obowiązuje plan miejscowy, co dopuszcza na sąsiednich działkach i jakie decyzje już wydano. Przy domach dochodzi dostęp do drogi publicznej i służebności.",
+        "Przez dzielnicę płyną Białucha, Sudół i Bibiczanka. Zagrożenie powodzią dotyczy tylko wąskich pasów przy tych rzekach, łącznie mniej niż 1% powierzchni dzielnicy."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz"
+      ],
+      "liczby": {
+        "powierzchnia": 23.4,
+        "obszary_zabytkowe": 1.8,
+        "powodz_100": 0.4,
+        "powodz_500": 0.7,
+        "wal": 0.0,
+        "lotnisko": 0.4,
+        "lotnisko_strefy": [
+          "C"
+        ]
+      }
+    },
+    {
+      "nazwa": "Krowodrza",
+      "slug": "krowodrza",
+      "numer": "V",
+      "gdzie": "na Krowodrzy",
+      "opis": "Łobzów, Nowa Wieś i Czarna Wieś: kamienice i bloki, ochrona zabytków oraz dokumenty, które sprawdzamy przed sprzedażą i zakupem mieszkania.",
+      "czesci": [
+        "Łobzów",
+        "Nowa Wieś",
+        "Czarna Wieś",
+        "Małe Błonia",
+        "Cichy Kącik"
+      ],
+      "akapity": [
+        "Dzielnica V sąsiaduje ze Starym Miastem od zachodu. Obejmuje między innymi Łobzów, Nową Wieś, Czarną Wieś i Cichy Kącik.",
+        "Zabudowa jest tu mieszana: kamienice, bloki i domy. Obszary wpisane do rejestru zabytków zajmują 14% powierzchni dzielnicy, a na mapie rejestru zaznaczono ponad 60 budynków. Przy starszych domach sprawdzamy więc zarówno księgę wieczystą, jak i zakres ochrony.",
+        "Mapy Wód Polskich niemal nie pokazują tu zagrożenia powodzią raz na 100 lat. Około 40% dzielnicy mogłaby jednak objąć powódź znacznie rzadsza, raz na 500 lat, a około 36% leży na terenach zagrożonych przy przerwaniu wału."
+      ],
+      "poradniki": [
+        "kamienica-krakow-zakup",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 5.6,
+        "obszary_zabytkowe": 14.0,
+        "powodz_100": 0.0,
+        "powodz_500": 40.4,
+        "wal": 35.6,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Bronowice",
+      "slug": "bronowice",
+      "numer": "VI",
+      "gdzie": "w Bronowicach",
+      "opis": "Bronowice i Mydlniki: strefa ograniczonego użytkowania lotniska w Balicach, plany miejscowe i dokumenty, które sprawdzamy przed transakcją.",
+      "czesci": [
+        "Bronowice",
+        "Bronowice Małe",
+        "Mydlniki",
+        "Osiedle Widok Zarzecze"
+      ],
+      "akapity": [
+        "Dzielnica VI leży w zachodniej części Krakowa. Należą do niej Bronowice, Bronowice Małe, Mydlniki i Osiedle Widok Zarzecze.",
+        "Najważniejsza sprawa, która wyróżnia tę dzielnicę, to lotnisko w Balicach. Około 23% powierzchni Bronowic leży w obszarze ograniczonego użytkowania, w strefach B i C. Dotyczą go szczególne zasady zabudowy i ochrony budynków przed hałasem, dlatego przy każdej nieruchomości sprawdzamy, czy leży w tym obszarze i w której strefie.",
+        "W Mydlnikach i Bronowicach Małych sprawdzamy też plan miejscowy oraz dojazd do działki. Zagrożenie powodzią raz na 100 lat dotyczy mniej niż 1% dzielnicy."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "sprzedaz-przed-5-latami-podatek"
+      ],
+      "liczby": {
+        "powierzchnia": 9.6,
+        "obszary_zabytkowe": 1.1,
+        "powodz_100": 0.8,
+        "powodz_500": 4.9,
+        "wal": 3.3,
+        "lotnisko": 22.6,
+        "lotnisko_strefy": [
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "nazwa": "Zwierzyniec",
+      "slug": "zwierzyniec",
+      "numer": "VII",
+      "gdzie": "na Zwierzyńcu",
+      "opis": "Salwator, Wola Justowska, Bielany i Olszanica: zabytki, zieleń chroniona, Rudawa i strefa lotniska. Co sprawdzamy przed transakcją.",
+      "czesci": [
+        "Salwator",
+        "Półwsie Zwierzynieckie",
+        "Wola Justowska",
+        "Przegorzały",
+        "Bielany",
+        "Chełm",
+        "Olszanica",
+        "Zakamycze"
+      ],
+      "akapity": [
+        "Dzielnica VII ciągnie się od Salwatora i Półwsia Zwierzynieckiego przez Wolę Justowską po Bielany, Chełm i Olszanicę. Leży tu Las Wolski z kopcem Piłsudskiego.",
+        "To dzielnica domów i działek, więc oprócz księgi wieczystej sprawdzamy plan miejscowy, dostęp do drogi, służebności i to, czy istniejąca zabudowa powstała zgodnie z dokumentami. Na mapie rejestru zabytków zaznaczono tu ponad 80 budynków.",
+        "Dwie sprawy zależą od położenia. Tereny nad Rudawą i Wisłą mogą być zagrożone powodzią (raz na 100 lat: około 5% dzielnicy). Zachodni kraniec, około 4% powierzchni, leży w obszarze ograniczonego użytkowania lotniska w Balicach."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "sprzedaz-przed-5-latami-podatek"
+      ],
+      "liczby": {
+        "powierzchnia": 28.7,
+        "obszary_zabytkowe": 3.7,
+        "powodz_100": 5.3,
+        "powodz_500": 13.2,
+        "wal": 15.9,
+        "lotnisko": 3.9,
+        "lotnisko_strefy": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "nazwa": "Dębniki",
+      "slug": "debniki",
+      "numer": "VIII",
+      "gdzie": "na Dębnikach",
+      "opis": "Ruczaj, Zakrzówek, Kobierzyn, Skotniki i Tyniec: plany miejscowe, sąsiednie inwestycje, ryzyko powodziowe i dokumenty, które sprawdzamy.",
+      "czesci": [
+        "Dębniki",
+        "Ludwinów",
+        "Zakrzówek",
+        "Osiedle Podwawelskie",
+        "Ruczaj",
+        "Kobierzyn",
+        "Pychowice",
+        "Skotniki",
+        "Kostrze",
+        "Bodzów",
+        "Sidzina",
+        "Tyniec"
+      ],
+      "akapity": [
+        "Dzielnica VIII jest druga pod względem wielkości w Krakowie. Obejmuje Dębniki, Ludwinów, Zakrzówek i Osiedle Podwawelskie blisko centrum, duże osiedla na Ruczaju i w Kobierzynie oraz Pychowice, Skotniki, Kostrze, Bodzów, Sidzinę i Tyniec.",
+        "Przy mieszkaniach na nowszych osiedlach sprawdzamy, co może powstać na sąsiednich działkach, stan prawny gruntu i dróg wewnętrznych oraz zasady korzystania z miejsc postojowych. Przy domach i działkach dochodzi plan miejscowy i dostęp do drogi publicznej.",
+        "Około 5% dzielnicy leży na terenach zagrożonych powodzią raz na 100 lat, a około 19% na terenach zagrożonych przy przerwaniu wału. Są to przede wszystkim okolice Wisły i jej dopływów."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "sprzedaz-przed-5-latami-podatek"
+      ],
+      "liczby": {
+        "powierzchnia": 46.2,
+        "obszary_zabytkowe": 2.9,
+        "powodz_100": 4.9,
+        "powodz_500": 10.8,
+        "wal": 19.1,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Łagiewniki-Borek Fałęcki",
+      "slug": "lagiewniki-borek-falecki",
+      "numer": "IX",
+      "gdzie": "w Łagiewnikach i Borku Fałęckim",
+      "opis": "Łagiewniki i Borek Fałęcki: Wilga, dawne tereny przemysłowe, forma własności mieszkań i dokumenty, które sprawdzamy przed transakcją.",
+      "czesci": [
+        "Łagiewniki",
+        "Borek Fałęcki",
+        "Cegielniana",
+        "Białe Morza"
+      ],
+      "akapity": [
+        "Dzielnica IX leży na południu Krakowa, wzdłuż Wilgi i Zakopianki. Tworzą ją Łagiewniki, Borek Fałęcki, Cegielniana i Białe Morza.",
+        "Nazwa Białe Morza pochodzi od osadników dawnych Krakowskich Zakładów Sodowych Solvay. Przy działkach w tej okolicy sprawdzamy, jak teren był wykorzystywany wcześniej i co przewiduje dla niego plan miejscowy.",
+        "Zagrożenie powodzią od Wilgi i mniejszych potoków dotyczy około 2% dzielnicy (powódź raz na 100 lat). Przy mieszkaniach w blokach ustalamy formę własności i stan rozliczeń ze wspólnotą albo spółdzielnią."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 5.4,
+        "obszary_zabytkowe": 1.8,
+        "powodz_100": 1.8,
+        "powodz_500": 3.1,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Swoszowice",
+      "slug": "swoszowice",
+      "numer": "X",
+      "gdzie": "w Swoszowicach",
+      "opis": "Swoszowice, Kliny, Opatkowice i Rajsko: strefy uzdrowiskowe, dawna kopalnia siarki, domy i działki. Co sprawdzamy przed transakcją.",
+      "czesci": [
+        "Swoszowice",
+        "Kliny",
+        "Opatkowice",
+        "Jugowice",
+        "Wróblowice",
+        "Kosocice",
+        "Rajsko",
+        "Zbydniowice",
+        "Soboniowice"
+      ],
+      "akapity": [
+        "Dzielnica X to południowy skraj Krakowa: Swoszowice, Kliny, Opatkowice, Jugowice, Wróblowice, Kosocice, Rajsko, Zbydniowice i Soboniowice. Przeważają domy. Budynki wyższe niż 14 metrów zajmują tylko około 4% powierzchni zabudowy.",
+        "Swoszowice są uzdrowiskiem, dlatego część dzielnicy obejmują strefy ochrony uzdrowiskowej A, B i C. Od strefy zależy, co i jak można tam budować. Do XIX wieku działała tu także kopalnia siarki. Przy domach i działkach sprawdzamy więc strefę, plan miejscowy i informacje o dawnych wyrobiskach.",
+        "Teren jest pagórkowaty. Przy działkach na zboczach sprawdzamy mapy osuwisk, a przy Wildze i jej dopływach mapy powodziowe."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "sprzedaz-przed-5-latami-podatek"
+      ],
+      "liczby": {
+        "powierzchnia": 25.6,
+        "obszary_zabytkowe": 3.0,
+        "powodz_100": 1.2,
+        "powodz_500": 3.4,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Podgórze Duchackie",
+      "slug": "podgorze-duchackie",
+      "numer": "XI",
+      "gdzie": "w Podgórzu Duchackim",
+      "opis": "Wola Duchacka, Kurdwanów i Piaski Wielkie: mieszkania w blokach, forma własności, wspólnoty i dokumenty, które sprawdzamy przed transakcją.",
+      "czesci": [
+        "Wola Duchacka",
+        "Kurdwanów",
+        "Osiedle Kurdwanów Nowy",
+        "Piaski Wielkie",
+        "Piaski Nowe"
+      ],
+      "akapity": [
+        "Dzielnica XI obejmuje Wolę Duchacką, Kurdwanów, Osiedle Kurdwanów Nowy, Piaski Wielkie i Piaski Nowe. Budynki wyższe niż 14 metrów zajmują około 41% powierzchni zabudowy, a między osiedlami stoją domy jednorodzinne.",
+        "Przy mieszkaniu w bloku najwięcej mówią dokumenty wspólnoty albo spółdzielni: zaległości, fundusz remontowy, kredyt i uchwały o planowanych pracach. Sprawdzamy też, czy to odrębna własność, czy spółdzielcze własnościowe prawo do lokalu.",
+        "Mapy Wód Polskich niemal nie pokazują tu zagrożenia powodziowego. Mimo to przy domach nad Potokiem Siarczanym sprawdzamy położenie działki, bo mapy nie obejmują wszystkich małych cieków."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "mieszkanie-po-spadku-krakow"
+      ],
+      "liczby": {
+        "powierzchnia": 9.5,
+        "obszary_zabytkowe": 0.3,
+        "powodz_100": 0.0,
+        "powodz_500": 0.1,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Bieżanów-Prokocim",
+      "slug": "biezanow-prokocim",
+      "numer": "XII",
+      "gdzie": "w Bieżanowie i Prokocimiu",
+      "opis": "Bieżanów, Prokocim, Kozłówka, Rżąka i Złocień: Serafa i ryzyko powodziowe, forma własności mieszkań i dokumenty, które sprawdzamy.",
+      "czesci": [
+        "Bieżanów",
+        "Nowy Bieżanów",
+        "Stary Bieżanów",
+        "Prokocim",
+        "Nowy Prokocim",
+        "Stary Prokocim",
+        "Kozłówka",
+        "Rżąka",
+        "Złocień",
+        "Kaim"
+      ],
+      "akapity": [
+        "Dzielnica XII łączy duże osiedla, takie jak Nowy Bieżanów, Nowy Prokocim, Kozłówka i Rżąka, z zabudową domów w Starym Bieżanowie, Starym Prokocimiu, Złocieniu i Kaimie.",
+        "Przez dzielnicę płyną Serafa, Drwinka, Drwina Długa, Malinówka i Potok Bieżanowski. Powódź raz na 100 lat dotyczy około 2% jej powierzchni, a powódź raz na 500 lat i przerwanie wału po około 16%. Przy domach i mieszkaniach na parterze zaczynamy więc od mapy powodziowej.",
+        "Na osiedlach sprawdzamy formę własności lokalu, rozliczenia ze spółdzielnią albo wspólnotą i uchwały o planowanych remontach."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 18.5,
+        "obszary_zabytkowe": 1.1,
+        "powodz_100": 2.1,
+        "powodz_500": 16.5,
+        "wal": 16.2,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Podgórze",
+      "slug": "podgorze",
+      "numer": "XIII",
+      "gdzie": "w Podgórzu",
+      "opis": "Stare Podgórze, Zabłocie i Płaszów: kamienice, nowe osiedla i ryzyko powodziowe. Co sprawdzamy przed sprzedażą i zakupem mieszkania.",
+      "czesci": [
+        "Stare Podgórze",
+        "Zabłocie",
+        "Płaszów",
+        "Rybitwy",
+        "Przewóz",
+        "Kabel"
+      ],
+      "akapity": [
+        "Dzielnica XIII leży na prawym brzegu Wisły. Obejmuje kamienice Starego Podgórza, nowe osiedla i lofty Zabłocia, Płaszów oraz Rybitwy i Przewóz na wschodzie.",
+        "To dzielnica, w której mapa powodziowa ma największe znaczenie. Powódź raz na 100 lat dotyczy około 12% powierzchni, ale raz na 500 lat już około 71%, a na terenach zagrożonych przy przerwaniu wału leży około 64% dzielnicy. Sprawdzamy położenie konkretnego budynku, garażu i komórki.",
+        "W Starym Podgórzu dochodzą sprawy typowe dla kamienic: ochrona zabytków, udziały i lokatorzy. Na Zabłociu i w Płaszowie sprawdzamy sąsiednie inwestycje, wcześniejsze wykorzystanie terenu i przeznaczenie lokalu, bo lokal użytkowy bywa oferowany jak mieszkanie."
+      ],
+      "poradniki": [
+        "kamienica-krakow-zakup",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 25.7,
+        "obszary_zabytkowe": 9.3,
+        "powodz_100": 11.5,
+        "powodz_500": 71.1,
+        "wal": 63.5,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Czyżyny",
+      "slug": "czyzyny",
+      "numer": "XIV",
+      "gdzie": "w Czyżynach",
+      "opis": "Czyżyny i Łęg: nowe osiedla, ryzyko powodziowe, sąsiednie inwestycje i dokumenty, które sprawdzamy przed sprzedażą i zakupem mieszkania.",
+      "czesci": [
+        "Czyżyny",
+        "Łęg",
+        "Osiedle Akademickie",
+        "Osiedle Avia",
+        "Osiedle Dywizjonu 303",
+        "Osiedle 2 Pułku Lotniczego"
+      ],
+      "akapity": [
+        "Dzielnica XIV leży między centrum a Nową Hutą. Należą do niej Czyżyny, Łęg oraz osiedla Akademickie, Avia, Dywizjonu 303 i 2 Pułku Lotniczego. Nazwy kilku z nich przypominają o dawnym lotnisku Rakowice-Czyżyny.",
+        "Południowa część dzielnicy, w stronę Wisły, jest nisko położona. Powódź raz na 100 lat dotyczy około 9% powierzchni Czyżyn, a mniej więcej połowa dzielnicy leży na terenach zagrożonych przy przerwaniu wału. Dlatego położenie budynku i garażu sprawdzamy na mapie.",
+        "Przy mieszkaniach na nowszych osiedlach sprawdzamy też, co może powstać na sąsiednich działkach, jak uregulowano drogi wewnętrzne i czy miejsce postojowe jest udziałem, czy prawem do korzystania."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "sprzedaz-przed-5-latami-podatek"
+      ],
+      "liczby": {
+        "powierzchnia": 12.3,
+        "obszary_zabytkowe": 4.7,
+        "powodz_100": 9.4,
+        "powodz_500": 46.0,
+        "wal": 49.5,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Mistrzejowice",
+      "slug": "mistrzejowice",
+      "numer": "XV",
+      "gdzie": "w Mistrzejowicach",
+      "opis": "Mistrzejowice: mieszkania w blokach, spółdzielcze własnościowe prawo do lokalu, wspólnoty i dokumenty, które sprawdzamy przed transakcją.",
+      "czesci": [
+        "Osiedle Tysiąclecia",
+        "Osiedle Złotego Wieku",
+        "Osiedle Bohaterów Września",
+        "Osiedle Piastów",
+        "Osiedle Oświecenia"
+      ],
+      "akapity": [
+        "Dzielnica XV to przede wszystkim osiedla Tysiąclecia, Złotego Wieku, Bohaterów Września, Piastów i Oświecenia. Budynki wyższe niż 14 metrów zajmują ponad połowę powierzchni zabudowy.",
+        "Przy mieszkaniu w bloku zaczynamy od pytania o formę prawną: odrębna własność czy spółdzielcze własnościowe prawo do lokalu, z księgą wieczystą czy bez niej. Potem sprawdzamy zaległości, fundusz remontowy i uchwały o planowanych pracach.",
+        "Obszary wpisane do rejestru zabytków zajmują tu około 3% powierzchni. Zagrożenie powodzią raz na 100 lat, około 6% powierzchni dzielnicy, dotyczy terenów w dolinie Dłubni i przy Sudole Dominikańskim."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "mieszkanie-po-spadku-krakow"
+      ],
+      "liczby": {
+        "powierzchnia": 5.6,
+        "obszary_zabytkowe": 2.6,
+        "powodz_100": 6.1,
+        "powodz_500": 7.1,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Bieńczyce",
+      "slug": "bienczyce",
+      "numer": "XVI",
+      "gdzie": "w Bieńczycach",
+      "opis": "Bieńczyce: mieszkania w blokach, spółdzielnie i wspólnoty, dolina Dłubni i dokumenty, które sprawdzamy przed sprzedażą i zakupem.",
+      "czesci": [
+        "Osiedle Albertyńskie",
+        "Osiedle Kościuszkowskie",
+        "Osiedle Niepodległości",
+        "Osiedle Wysokie",
+        "Osiedle Złotej Jesieni",
+        "Bieńczyce Stare"
+      ],
+      "akapity": [
+        "Dzielnica XVI jest najmniejsza w Krakowie: ma niecałe 4 km². Tworzą ją między innymi osiedla Albertyńskie, Kościuszkowskie, Niepodległości, Wysokie i Złotej Jesieni oraz Stare Bieńczyce.",
+        "Przy mieszkaniach w blokach sprawdzamy formę własności, księgę wieczystą, rozliczenia ze spółdzielnią albo wspólnotą i uchwały o planowanych remontach. Tam, gdzie mieszkanie nie ma księgi, ustalamy, czy przed sprzedażą warto ją założyć.",
+        "Dolina Dłubni i okolice Zalewu Nowohuckiego to tereny zagrożone powodzią: raz na 100 lat dotyczy to około 9% powierzchni dzielnicy, raz na 500 lat około 19%. Tereny wokół zalewu należą też do Parku Kulturowego Nowa Huta."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem"
+      ],
+      "liczby": {
+        "powierzchnia": 3.7,
+        "obszary_zabytkowe": 1.3,
+        "powodz_100": 9.5,
+        "powodz_500": 19.1,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Wzgórza Krzesławickie",
+      "slug": "wzgorza-krzeslawickie",
+      "numer": "XVII",
+      "gdzie": "na Wzgórzach Krzesławickich",
+      "opis": "Grębałów, Krzesławice, Lubocza i Kantorowice: domy i działki, dostęp do drogi, plany miejscowe i dokumenty, które sprawdzamy.",
+      "czesci": [
+        "Krzesławice",
+        "Grębałów",
+        "Lubocza",
+        "Kantorowice",
+        "Zesławice",
+        "Wadów",
+        "Węgrzynowice",
+        "Łuczanowice"
+      ],
+      "akapity": [
+        "Dzielnica XVII to północno-wschodni skraj Krakowa: Krzesławice, Grębałów, Lubocza, Kantorowice, Zesławice, Wadów, Węgrzynowice i Łuczanowice. Przeważają domy i działki. Budynki wyższe niż 14 metrów zajmują tylko około 9% powierzchni zabudowy.",
+        "Przy domach i działkach sprawdzamy granice i powierzchnię, dostęp do drogi publicznej, służebności, plan miejscowy oraz to, czy budynki powstały zgodnie z dokumentami. Przy gruntach rolnych ustalamy też, czy transakcja podlega ograniczeniom w obrocie ziemią rolną.",
+        "Zagrożenie powodzią raz na 100 lat dotyczy około 1% dzielnicy. Część dawnej wsi Krzesławice należy do Parku Kulturowego Nowa Huta."
+      ],
+      "poradniki": [
+        "jak-sprawdzic-mieszkanie-przed-zadatkiem",
+        "sprzedaz-przed-5-latami-podatek"
+      ],
+      "liczby": {
+        "powierzchnia": 23.8,
+        "obszary_zabytkowe": 1.7,
+        "powodz_100": 1.0,
+        "powodz_500": 1.7,
+        "wal": 0.0,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    },
+    {
+      "nazwa": "Nowa Huta",
+      "slug": "nowa-huta",
+      "numer": "XVIII",
+      "gdzie": "w Nowej Hucie",
+      "opis": "Nowa Huta: zabytkowy układ urbanistyczny, park kulturowy, Wisła i ryzyko powodziowe. Co sprawdzamy przed sprzedażą i zakupem nieruchomości.",
+      "czesci": [
+        "Nowa Huta",
+        "Mogiła",
+        "Pleszów",
+        "Kujawy",
+        "Branice",
+        "Ruszcza",
+        "Wolica",
+        "Przylasek Rusiecki",
+        "Wyciąże",
+        "Kościelniki",
+        "Górka Kościelnicka",
+        "Wróżenice"
+      ],
+      "akapity": [
+        "Dzielnica XVIII jest największa w Krakowie: zajmuje około 65 km², czyli jedną piątą miasta. Oprócz osiedli wokół placu Centralnego należą do niej Mogiła, Pleszów, Kujawy, Branice, Ruszcza, Wolica, Przylasek Rusiecki, Wyciąże, Kościelniki i Wróżenice.",
+        "Układ urbanistyczny najstarszej części Nowej Huty wpisano do rejestru zabytków w 2004 roku. Od 2020 roku działa tu park kulturowy, a od 2023 roku ten zespół jest pomnikiem historii. W budynkach na tym obszarze część prac, na przykład przy elewacji, wymaga zgody konserwatora.",
+        "Na wschodzie i południu dzielnica schodzi do Wisły. Powódź raz na 100 lat dotyczy około 8% jej powierzchni, a około jednej trzeciej leży na terenach zagrożonych przy przerwaniu wału. Przy domach i działkach sprawdzamy więc mapę powodziową, plan miejscowy i dojazd."
+      ],
+      "poradniki": [
+        "spoldzielcze-wlasnosciowe-prawo-sprzedaz",
+        "kamienica-krakow-zakup"
+      ],
+      "liczby": {
+        "powierzchnia": 65.4,
+        "obszary_zabytkowe": 5.5,
+        "powodz_100": 7.8,
+        "powodz_500": 26.3,
+        "wal": 33.2,
+        "lotnisko": 0.0,
+        "lotnisko_strefy": []
+      }
+    }
+  ]
+}
