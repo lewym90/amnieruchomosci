@@ -61,11 +61,11 @@
         "stopka": "Formalności"
       }
     ],
-    "cta": "Umówmy rozmowę"
+    "cta": "Umówmy się na rozmowę"
   },
   "hero": {
     "tytul": "Sprawdzamy każdą nieruchomość, **zanim ktokolwiek podpisze.**",
-    "lede": "Księga wieczysta, obciążenia, stan spadkowy, zadłużenie wobec wspólnoty, zgodność metrażu z dokumentacją. Sprawdzamy to wszystko i przekazujemy kupującemu na piśmie.",
+    "lede": "Księga wieczysta, obciążenia, stan spadkowy, zadłużenie wobec wspólnoty, zgodność metrażu z dokumentacją. Sprawdzamy to wszystko, a wynik przekazujemy kupującemu na piśmie.",
     "przycisk_sprzedaje": "Sprzedaję nieruchomość",
     "przycisk_kupuje": "Kupuję nieruchomość",
     "obszar": "Kraków i okolice",
@@ -92,7 +92,7 @@
         "tekst": "Każda oferta, którą Państwo u nas widzą, jest prawdziwa i dostępna."
       },
       {
-        "tytul": "Raport przy każdej transakcji.",
+        "tytul": "Raport przy każdej sprzedaży.",
         "tekst": "Na piśmie, z datą, numerem i podpisem."
       }
     ]
@@ -113,7 +113,7 @@
     ]
   },
   "porownanie": {
-    "kicker": "Po co to wszystko",
+    "kicker": "Po co to wszystko?",
     "tytul": "Największa decyzja finansowa w życiu. **Podejmowana na podstawie kilkunastu zdjęć.**",
     "lede": "Ogłoszenie pokazuje to, co widać. Dokumenty mówią resztę: o wpisach w księdze wieczystej, uchwałach wspólnoty, różnicach w metrażu i niezamkniętych sprawach spadkowych.",
     "wskazowka": "Wystarczy przesunąć linię na ilustracji, żeby zobaczyć, czego zwykle nie ma w ogłoszeniu.",
@@ -155,7 +155,7 @@
       ]
     },
     "suwak": "Porównanie ogłoszenia z dokumentami",
-    "podpis": "Ilustracja poglądowa. Nieruchomość i wpisy są fikcyjne, zestawione z typowych sytuacji, które sprawdzamy."
+    "podpis": "Ilustracja poglądowa. Nieruchomość i wpisy są fikcyjne, oparte na typowych sytuacjach, które sprawdzamy."
   },
   "uslugi": {
     "kicker": "Usługi",
@@ -179,7 +179,7 @@
         "tytul": "Sprawy trudne",
         "podtytul": "Spadki, lokatorzy, współwłasność, obciążenia",
         "akapity": [
-          "Nieruchomości o nieuregulowanym stanie prawnym wymagają miesięcy pracy na dokumentach i rozmów z ludźmi w konflikcie. Zaczynamy od ustalenia stanu faktycznego i prawnego, a następnie przedstawiamy go Państwu na piśmie, zanim zapadną jakiekolwiek decyzje."
+          "Nieruchomości o nieuregulowanym stanie prawnym wymagają miesięcy pracy z dokumentami i rozmów z ludźmi w konflikcie. Zaczynamy od ustalenia stanu faktycznego i prawnego, a następnie przedstawiamy go Państwu na piśmie, zanim zapadną jakiekolwiek decyzje."
         ],
         "link": {
           "cel": "sprawy-trudne",
@@ -192,7 +192,7 @@
         "tytul": "Raport Weryfikacyjny",
         "podtytul": "Dla nieruchomości kupowanej poza naszym biurem",
         "akapity": [
-          "Znaleźli Państwo mieszkanie, a za kilka dni trzeba wpłacić zadatek. Sprawdzamy stan prawny i faktyczny nieruchomości i przekazujemy pisemny raport z datą, numerem i podpisem."
+          "Znaleźli Państwo mieszkanie, a za kilka dni trzeba wpłacić zadatek. Sprawdzamy stan prawny i faktyczny nieruchomości, a ustalenia przekazujemy w pisemnym raporcie z datą, numerem i podpisem."
         ],
         "link": {
           "cel": "raport",
@@ -220,11 +220,11 @@
     "lede": "Raport ma charakter analityczny: zawiera fakty ustalone na podstawie dokumentów i źródeł, ich zestawienie oraz analizę. Każde ustalenie ma wskazane źródło oraz datę i godzinę sprawdzenia. Kupujący otrzymuje raport przed podpisaniem umowy przedwstępnej, w wersji drukowanej, w teczce. Raport przekazujemy w ciągu 5 dni roboczych od zlecenia. Jeśli urząd lub spółdzielnia wydaje dokument dłużej, zaznaczamy to w raporcie i dosyłamy uzupełnienie.",
     "czym_nie_jest_aria": "Czym raport nie jest",
     "czym_nie_jest": [
-      "Nie jest opinią prawną ani poradą w jakiejkolwiek dziedzinie.",
+      "Nie jest opinią prawną ani poradą w żadnej dziedzinie.",
       "Nie jest operatem szacunkowym. Wartość nieruchomości określa rzeczoznawca majątkowy.",
       "Nie zawiera rekomendacji. Decyzja należy wyłącznie do Państwa."
     ],
-    "przycisk": "Chcę zobaczyć przykładowy raport",
+    "przycisk": "Chcę zamówić raport",
     "zdjecie_alt": "Agata Ceglińska przy biurku analizuje rzuty mieszkania",
     "zdjecie_podpis": "Agata Ceglińska odpowiada za weryfikację i Raporty Weryfikacyjne.",
     "arkusz_aria": "Spis treści Raportu Weryfikacyjnego",
@@ -296,7 +296,7 @@
     "karty": [
       {
         "tytul": "Kamienice i zabytki",
-        "tekst": "Wpis do rejestru lub gminnej ewidencji zabytków, strefy ochrony konserwatorskiej i zasady Parku Kulturowego Stare Miasto. Od tego zależy, które prace wymagają zgody konserwatora i co wolno zmienić na elewacji."
+        "tekst": "Wpis do rejestru lub gminnej ewidencji zabytków, strefy ochrony konserwatorskiej oraz zasady parków kulturowych: Stare Miasto, Kazimierz ze Stradomiem i Nowa Huta. Od tego zależy, które prace wymagają zgody konserwatora i co wolno zmienić na elewacji."
       },
       {
         "tytul": "Ryzyko powodziowe",
@@ -304,7 +304,7 @@
       },
       {
         "tytul": "Lotnisko w Balicach",
-        "tekst": "Wokół lotniska Kraków-Balice obowiązuje obszar ograniczonego użytkowania. Sprawdzamy, czy nieruchomość w nim leży i co z tego wynika dla hałasu i zabudowy."
+        "tekst": "Wokół lotniska Kraków-Balice wyznaczono obszar ograniczonego użytkowania. Sprawdzamy, czy nieruchomość leży w jego granicach oraz jakie ma to skutki: poziom hałasu, wymagania dla budynków i ograniczenia zabudowy."
       },
       {
         "tytul": "Dawne wyrobiska",
@@ -312,7 +312,7 @@
       },
       {
         "tytul": "Spółdzielnie",
-        "tekst": "Spółdzielcze własnościowe prawo do lokalu często nie ma księgi wieczystej. Ustalamy stan prawny w spółdzielni i sprawdzamy, czy przed sprzedażą warto założyć księgę."
+        "tekst": "Dla spółdzielczego własnościowego prawa do lokalu często nie założono księgi wieczystej. Ustalamy stan prawny w spółdzielni i sprawdzamy, czy przed sprzedażą warto założyć księgę."
       },
       {
         "tytul": "Co powstanie za oknem",
@@ -389,7 +389,7 @@
   "sprawy": {
     "kicker": "Sprawy trudne",
     "tytul": "Trudne sprawy. **Czyste transakcje.**",
-    "lede": "Te sprawy da się doprowadzić do końca. Wymagają miesięcy pracy na dokumentach, rozmów z ludźmi w trudnej sytuacji i cierpliwości.",
+    "lede": "Wiele takich spraw da się doprowadzić do końca. Wymagają miesięcy pracy z dokumentami, rozmów z ludźmi w trudnej sytuacji i cierpliwości.",
     "akapity": [
       "Zaczynamy od ustalenia stanu faktycznego i prawnego. Przedstawiamy Państwu na piśmie, jakie czynności są do wykonania, w jakiej kolejności i ile mogą potrwać. Ten etap jest wyceniany osobno i można na nim poprzestać."
     ],
@@ -437,7 +437,7 @@
       },
       {
         "tytul": "Nie przyjmujemy spraw, których nie da się dokończyć.",
-        "tekst": "Jeśli odmówimy, powiemy, dlaczego i co trzeba zrobić najpierw."
+        "tekst": "Jeśli odmówimy, podamy powód i powiemy, co trzeba zrobić najpierw."
       }
     ]
   },
@@ -449,7 +449,7 @@
   "obszar": {
     "kicker": "Obszar działania",
     "tytul": "Kraków **i cztery powiaty wokół niego.**",
-    "lede": "Pracujemy bez stacjonarnego biura: spotykamy się w nieruchomości, u Państwa albo w umówionym miejscu. Dzięki temu dojeżdżamy tam, gdzie jest sprawa.",
+    "lede": "Nie mamy stacjonarnego biura, dlatego to my dojeżdżamy: do nieruchomości, do Państwa albo w umówione miejsce.",
     "grupy": [
       {
         "nazwa": "Kraków",
@@ -529,7 +529,8 @@
           "Łapanów",
           "Rzezawa",
           "Drwinia",
-          "Trzciana"
+          "Trzciana",
+          "Żegocina"
         ]
       }
     ],
@@ -551,7 +552,7 @@
       {
         "pytanie": "Czy Raport Weryfikacyjny jest poradą lub opinią prawną?",
         "odpowiedz": [
-          "Nie. Raport jest dokumentem analitycznym: przedstawia fakty ustalone na podstawie dokumentów i wskazanych źródeł, ich zestawienie oraz analizę. Nie jest opinią prawną, poradą w jakiejkolwiek dziedzinie ani operatem szacunkowym i nie zawiera rekomendacji. W sprawach wymagających pomocy prawnej właściwy jest adwokat, radca prawny lub notariusz."
+          "Nie. Raport jest dokumentem analitycznym: przedstawia fakty ustalone na podstawie dokumentów i wskazanych źródeł, ich zestawienie oraz analizę. Nie jest opinią prawną, poradą w żadnej dziedzinie ani operatem szacunkowym i nie zawiera rekomendacji. W sprawach wymagających pomocy prawnej właściwy jest adwokat, radca prawny lub notariusz."
         ]
       },
       {
@@ -563,7 +564,7 @@
       {
         "pytanie": "Dlaczego potrzebny jest dokument tożsamości?",
         "odpowiedz": [
-          "Pośrednik w obrocie nieruchomościami jest instytucją obowiązaną w rozumieniu ustawy o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu. Przed nawiązaniem współpracy musimy stosować środki bezpieczeństwa finansowego, w tym zidentyfikować klienta i zweryfikować jego tożsamość, a w określonych przypadkach ustalić beneficjenta rzeczywistego. Jeśli zastosowanie tych środków nie jest możliwe, przepisy nie pozwalają nam nawiązać współpracy.",
+          "Pośrednik w obrocie nieruchomościami jest instytucją obowiązaną w rozumieniu ustawy o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu. Przed nawiązaniem współpracy musimy zastosować środki bezpieczeństwa finansowego, w tym zidentyfikować klienta i zweryfikować jego tożsamość, a w określonych przypadkach ustalić beneficjenta rzeczywistego. Jeśli zastosowanie tych środków nie jest możliwe, przepisy nie pozwalają nam nawiązać współpracy.",
           "[Więcej o procedurze AML](okno:aml)"
         ]
       },
@@ -615,7 +616,7 @@
   "oferty": {
     "etykieta": "Nieruchomości",
     "tytul_pusty": "Pierwsze nieruchomości są w trakcie weryfikacji.",
-    "opis_pusty": "Oferta pojawia się tutaj dopiero po podpisaniu umowy z właścicielem i zakończeniu weryfikacji. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się pasująca.",
+    "opis_pusty": "Oferta pojawia się tutaj dopiero po podpisaniu umowy z właścicielem i zakończeniu weryfikacji. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
     "tytul_aktualne": "Aktualne oferty",
     "opis_aktualne": "Każda z nich ma podpisaną umowę z właścicielem i przeszła naszą weryfikację. Nic nie pasuje? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
     "przycisk": "Podam kryteria poszukiwań"
@@ -634,7 +635,7 @@
       "spotkania": "Spotkania"
     },
     "obszar": "Kraków i okolice",
-    "spotkania": "Po wcześniejszym umówieniu: w nieruchomości, u Państwa lub w dogodnym miejscu",
+    "spotkania": "Po uzgodnieniu terminu: w nieruchomości, u Państwa lub w dogodnym miejscu",
     "formularz": {
       "zakladki_aria": "Rodzaj zapytania",
       "zakladka_sprzedaz": "Sprzedaję lub wynajmuję",
@@ -643,7 +644,7 @@
       "krok1": "Krok 1: czego dotyczy sprawa",
       "krok2": "Krok 2: nieruchomość",
       "krok3": "Krok 3: kontakt",
-      "sprawa": "Czego dotyczy sprawa",
+      "sprawa": "Czego dotyczy sprawa?",
       "sprawy": [
         {
           "wartosc": "sprzedaz",
@@ -697,7 +698,7 @@
         },
         {
           "wartosc": "lokator",
-          "tekst": "W lokalu mieszka lokator"
+          "tekst": "Zamieszkana przez lokatora"
         },
         {
           "wartosc": "hipoteka",
@@ -715,7 +716,7 @@
       "dalej": "Dalej",
       "wstecz": "Wstecz",
       "wyslij": "Wysyłam zapytanie",
-      "cel": "Czego Państwo potrzebują",
+      "cel": "Czego Państwo potrzebują?",
       "cele": [
         {
           "wartosc": "szukam",
@@ -778,7 +779,7 @@
           "naglowek": "Okres przechowywania"
         },
         {
-          "akapit": "Dane z zapytań, które nie doprowadziły do zawarcia umowy, przechowujemy nie dłużej niż [[okres_przechowywania_zapytan]]. Dane związane z umową przechowujemy przez okres jej wykonywania, a następnie do upływu terminów przedawnienia roszczeń oraz okresów wymaganych przepisami podatkowymi. Dokumentację gromadzoną w ramach środków bezpieczeństwa finansowego przechowujemy przez 5 lat, licząc od pierwszego dnia roku następującego po roku, w którym zakończono stosunki gospodarcze lub przeprowadzono transakcję okazjonalną, zgodnie z ustawą o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu."
+          "akapit": "Dane z zapytań, które nie doprowadziły do zawarcia umowy, przechowujemy nie dłużej niż [[okres_przechowywania_zapytan]]. Dane związane z umową przechowujemy przez okres jej wykonywania, a następnie do upływu terminów przedawnienia roszczeń oraz okresów wymaganych przepisami podatkowymi. Dokumentację gromadzoną w ramach środków bezpieczeństwa finansowego przechowujemy przez 5 lat, licząc od dnia, w którym zakończono stosunki gospodarcze lub przeprowadzono transakcję okazjonalną, zgodnie z ustawą o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu."
         },
         {
           "naglowek": "Odbiorcy danych"
@@ -790,7 +791,7 @@
           "naglowek": "Państwa prawa"
         },
         {
-          "akapit": "Przysługuje Państwu prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia sprzeciwu wobec przetwarzania opartego na art. 6 ust. 1 lit. f RODO. Przysługuje Państwu również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa)."
+          "akapit": "Przysługuje Państwu prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia sprzeciwu wobec przetwarzania opartego na art. 6 ust. 1 lit. f RODO. Przysługuje Państwu również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa)."
         },
         {
           "naglowek": "Dobrowolność"
@@ -805,7 +806,7 @@
           "akapit": "[[formularz_dane]]"
         }
       ],
-      "formularz_program": "Dane z formularza trafiają bezpośrednio do programu, w którym prowadzimy sprawy biura, i są tam przechowywane przez okres wskazany wyżej.",
+      "formularz_program": "Dane z formularza trafiają bezpośrednio do programu, w którym prowadzimy sprawy biura. Są tam przechowywane przez okres wskazany wyżej.",
       "formularz_poczta": "Formularz nie zapisuje danych na serwerze strony. Po wypełnieniu przygotowuje wiadomość e-mail, którą wysyłają Państwo samodzielnie z własnego programu pocztowego.",
       "poza_eog": "Jeżeli którykolwiek dostawca przetwarza dane poza Europejskim Obszarem Gospodarczym, należy to tu wskazać wraz z podstawą przekazania."
     },
@@ -813,7 +814,7 @@
       "tytul": "Przeciwdziałanie praniu pieniędzy",
       "tresc": [
         {
-          "akapit": "Prowadząc działalność w zakresie pośrednictwa w obrocie nieruchomościami, jesteśmy instytucją obowiązaną w rozumieniu ustawy z dnia 1 marca 2018 r. o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu. Oznacza to obowiązki, które dotyczą każdego klienta, niezależnie od wartości transakcji."
+          "akapit": "Prowadząc działalność w zakresie pośrednictwa w obrocie nieruchomościami, jesteśmy instytucją obowiązaną w rozumieniu ustawy z dnia 1 marca 2018 r. o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu. Oznacza to obowiązki, które przy sprzedaży dotyczą każdego klienta, niezależnie od ceny nieruchomości. Przy najmie ustawa nakłada je na nas wtedy, gdy miesięczny czynsz wynosi co najmniej równowartość 10 000 euro."
         },
         {
           "naglowek": "Co to oznacza w praktyce"
@@ -822,7 +823,7 @@
           "lista": [
             "Identyfikujemy klienta i weryfikujemy jego tożsamość na podstawie dokumentu tożsamości.",
             "W przypadku osób prawnych i innych podmiotów ustalamy osoby uprawnione do reprezentacji oraz beneficjenta rzeczywistego.",
-            "Oceniamy stosunki gospodarcze i, w uzasadnionych przypadkach, ustalamy cel i charakter transakcji oraz źródło pochodzenia środków.",
+            "Oceniamy stosunki gospodarcze, a w uzasadnionych przypadkach ustalamy także cel i charakter transakcji oraz źródło pochodzenia środków.",
             "Ustalamy, czy klient jest osobą zajmującą eksponowane stanowisko polityczne.",
             "Na bieżąco monitorujemy stosunki gospodarcze."
           ]
@@ -848,7 +849,7 @@
           "akapit": "Ta strona nie używa plików cookies, narzędzi analitycznych ani pikseli reklamowych."
         },
         {
-          "akapit": "W pamięci przeglądarki strona zapisuje tylko informacje techniczne: że animacja powitalna została już pokazana w tej karcie (do jej zamknięcia) oraz kopię strony, która pozwala ją otworzyć bez połączenia z internetem. Nie służą one do rozpoznawania ani śledzenia odwiedzających."
+          "akapit": "W pamięci przeglądarki strona zapisuje tylko jedną informację techniczną: że animacja powitalna została już pokazana w tej karcie. Informacja znika po zamknięciu karty. Nie służy do rozpoznawania ani śledzenia odwiedzających."
         },
         {
           "akapit": "Czcionki i zdjęcia strony są pobierane z jej własnego serwera. Lista ofert i zdjęcia ofert są pobierane z serwera programu naszego biura. Link „Okolica na mapie” otwiera serwis OpenStreetMap dopiero po kliknięciu."
@@ -899,7 +900,7 @@
     "parter": "parter",
     "pietro": "piętro {n}",
     "z_pieter": "{n} z {m}",
-    "miesiecznie": "zł / mies.",
+    "miesiecznie": "zł/mies.",
     "zl": "zł",
     "zl_m2": "zł/m²",
     "mapa": "Okolica na mapie",

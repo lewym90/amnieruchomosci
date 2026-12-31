@@ -43,11 +43,13 @@ Podgórze, Nowy Świat, Piasek, Kleparz, Wesoła) zadania konserwatorskie, w tym
 wpisanych do rejestru, wykonuje na podstawie porozumienia Urząd Miasta Krakowa (Oddział Ochrony Zabytków). Poza tym
 obszarem właściwy jest co do zasady Małopolski Wojewódzki Konserwator Zabytków.
 
-## 2. Park Kulturowy Stare Miasto
+## 2. Parki kulturowe
 
 Rada Miasta Krakowa utworzyła **Park Kulturowy Stare Miasto** uchwałą z 3 listopada 2010 roku. Na jego obszarze
 obowiązują dodatkowe zasady, m.in. dotyczące reklam, szyldów i prowadzenia działalności w przestrzeni publicznej.
 Ma to znaczenie, jeśli kupują Państwo lokal użytkowy albo planują działalność w budynku.
+
+Własne zasady mają też dwa kolejne parki kulturowe w Krakowie: Kazimierz ze Stradomiem oraz Nowa Huta.
 
 ## 3. Lokatorzy i najemcy
 

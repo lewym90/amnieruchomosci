@@ -47,8 +47,8 @@ samym skutku prawnym:
   cztery sądy rejonowe: dla Krakowa-Śródmieścia, Krakowa-Krowodrzy, Krakowa-Nowej Huty i Krakowa-Podgórza. Który
   z nich jest właściwy, zależy od części miasta. Czas postępowania zależy od sądu i od sprawy: liczby uczestników,
   testamentu, sporu.
-- **Akt poświadczenia dziedziczenia u notariusza.** Wymaga udziału wszystkich osób, które mogą być spadkobiercami,
-  i braku sporu między nimi. Zwykle wystarcza jedna wizyta. Od 5 listopada 2026 roku maksymalna taksa notarialna
+- **Akt poświadczenia dziedziczenia u notariusza.** Wymaga udziału wszystkich osób, które mogą być spadkobiercami.
+  Nie może też być między nimi sporu. Zwykle wystarcza jedna wizyta. Od 5 listopada 2026 roku maksymalna taksa notarialna
   wynosi 200 zł netto za protokół dziedziczenia i 200 zł netto za akt poświadczenia dziedziczenia. Do tego
   dochodzą VAT, wypisy i opłata za wpis do Rejestru Spadkowego.
 

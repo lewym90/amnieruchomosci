@@ -92,7 +92,7 @@
         "tekst": "Every property you see with us is real and available."
       },
       {
-        "tytul": "A report with every transaction.",
+        "tytul": "A report with every sale.",
         "tekst": "In writing, dated, numbered and signed."
       }
     ]
@@ -224,7 +224,7 @@
       "It is not a valuation. The value of a property is determined by a licensed valuer.",
       "It contains no recommendation. The decision is yours alone."
     ],
-    "przycisk": "I’d like to see a sample report",
+    "przycisk": "I’d like to order a report",
     "zdjecie_alt": "Agata Ceglińska at her desk, reviewing floor plans of a flat",
     "zdjecie_podpis": "Agata Ceglińska is responsible for verification and the Verification Reports.",
     "arkusz_aria": "Contents of the Verification Report",
@@ -296,7 +296,7 @@
     "karty": [
       {
         "tytul": "Tenement houses and heritage",
-        "tekst": "Entry in the register or the municipal list of historic buildings, conservation zones and the rules of the Old Town Cultural Park. They decide which works need the conservator’s consent and what may be changed on the facade."
+        "tekst": "Entry in the register or the municipal list of historic buildings, conservation zones and the rules of the cultural parks: the Old Town, Kazimierz with Stradom, and Nowa Huta. They decide which works need the conservator’s consent and what may be changed on the facade."
       },
       {
         "tytul": "Flood risk",
@@ -304,7 +304,7 @@
       },
       {
         "tytul": "Balice airport",
-        "tekst": "A restricted-use area applies around Kraków-Balice airport. We check whether the property lies within it and what that means for noise and building."
+        "tekst": "A restricted-use area has been designated around Kraków-Balice airport. We check whether the property lies within it and what follows from that: noise levels, requirements for buildings and limits on development."
       },
       {
         "tytul": "Old mine workings",
@@ -312,7 +312,7 @@
       },
       {
         "tytul": "Housing cooperatives",
-        "tekst": "A cooperative ownership right to a flat often has no land register entry. We establish the legal position with the cooperative and check whether it is worth opening a register before the sale."
+        "tekst": "Many cooperative ownership rights to flats have no land and mortgage register. We establish the legal position with the cooperative and check whether it is worth opening a register before the sale."
       },
       {
         "tytul": "What may be built next door",
@@ -389,7 +389,7 @@
   "sprawy": {
     "kicker": "Difficult cases",
     "tytul": "Difficult cases. **Clean transactions.**",
-    "lede": "These cases can be seen through to the end. They take months of work on documents, conversations with people in a difficult situation, and patience.",
+    "lede": "Many of these cases can be seen through to the end. They take months of work on documents, conversations with people in a difficult situation, and patience.",
     "akapity": [
       "We start by establishing the legal and factual position. We set out for you in writing what needs to be done, in what order and how long it may take. This stage is priced separately, and you can stop there if you wish."
     ],
@@ -449,7 +449,7 @@
   "obszar": {
     "kicker": "Where we work",
     "tytul": "Kraków **and the four counties around it.**",
-    "lede": "We work without a fixed office: we meet at the property, at your place or wherever suits you. That way we can go wherever the case is.",
+    "lede": "We work without a fixed office: we meet at the property, at your place or wherever suits you. That way we can go wherever the property is.",
     "grupy": [
       {
         "nazwa": "Kraków",
@@ -529,7 +529,8 @@
           "Łapanów",
           "Rzezawa",
           "Drwinia",
-          "Trzciana"
+          "Trzciana",
+          "Żegocina"
         ]
       }
     ],
@@ -649,7 +650,7 @@
       "krok1": "Step 1: what it’s about",
       "krok2": "Step 2: the property",
       "krok3": "Step 3: contact details",
-      "sprawa": "What is it about",
+      "sprawa": "What is it about?",
       "sprawy": [
         {
           "wartosc": "sprzedaz",
@@ -721,7 +722,7 @@
       "dalej": "Next",
       "wstecz": "Back",
       "wyslij": "Send enquiry",
-      "cel": "What do you need",
+      "cel": "What do you need?",
       "cele": [
         {
           "wartosc": "szukam",
@@ -784,7 +785,7 @@
           "naglowek": "Retention period"
         },
         {
-          "akapit": "Data from enquiries that did not lead to an agreement is kept for no longer than [[okres_przechowywania_zapytan]]. Data related to an agreement is kept for the duration of the agreement and then until the limitation periods for claims and the periods required by tax law have expired. Documentation collected as part of customer due diligence is kept for 5 years from the first day of the year following the year in which the business relationship ended or the occasional transaction was carried out, as required by the Act on Counteracting Money Laundering and Terrorist Financing."
+          "akapit": "Data from enquiries that did not lead to an agreement is kept for no longer than [[okres_przechowywania_zapytan]]. Data related to an agreement is kept for the duration of the agreement and then until the limitation periods for claims and the periods required by tax law have expired. Documentation collected as part of customer due diligence is kept for 5 years from the day on which the business relationship ended or the occasional transaction was carried out, as required by the Act on Counteracting Money Laundering and Terrorist Financing."
         },
         {
           "naglowek": "Recipients"
@@ -796,7 +797,7 @@
           "naglowek": "Your rights"
         },
         {
-          "akapit": "You have the right to access your data, to rectify, erase or restrict its processing, to data portability and to object to processing based on Article 6(1)(f) GDPR. You also have the right to lodge a complaint with the President of the Personal Data Protection Office (ul. Stawki 2, 00-193 Warsaw)."
+          "akapit": "You have the right to access your data, to rectify, erase or restrict its processing, to data portability and to object to processing based on Article 6(1)(f) GDPR. You also have the right to lodge a complaint with the President of the Personal Data Protection Office (ul. Stanisława Moniuszki 1A, 00-014 Warsaw)."
         },
         {
           "naglowek": "Voluntary provision"
@@ -819,7 +820,7 @@
       "tytul": "Anti-money laundering",
       "tresc": [
         {
-          "akapit": "As a real estate broker, we are an obliged institution under the Polish Act of 1 March 2018 on Counteracting Money Laundering and Terrorist Financing. This means obligations that apply to every client, regardless of the value of the transaction."
+          "akapit": "As a real estate broker, we are an obliged institution under the Polish Act of 1 March 2018 on Counteracting Money Laundering and Terrorist Financing. On a sale, this means obligations that apply to every client, regardless of the price of the property. For lettings, the Act imposes them on us when the monthly rent is at least the equivalent of 10,000 euros."
         },
         {
           "naglowek": "What this means in practice"
@@ -854,7 +855,7 @@
           "akapit": "This website does not use cookies, analytics tools or advertising pixels."
         },
         {
-          "akapit": "The website stores only technical information in your browser: that the welcome animation has already been shown in this tab (until the tab is closed) and a copy of the page so that it can be opened without an internet connection. This information is not used to recognise or track visitors."
+          "akapit": "The website stores only one piece of technical information in your browser: that the welcome animation has already been shown in this tab. It disappears when the tab is closed and is not used to recognise or track visitors."
         },
         {
           "akapit": "The website’s fonts and images are loaded from its own server. The list of properties and their photos are loaded from the server of our agency’s software. The “Area on the map” link opens OpenStreetMap only when you click it."

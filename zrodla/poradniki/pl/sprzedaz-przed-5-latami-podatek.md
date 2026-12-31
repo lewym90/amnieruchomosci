@@ -18,7 +18,7 @@ zrodla:
 ---
 
 Sprzedaż mieszkania przed upływem pięciu lat nie zawsze kończy się podatkiem. Trzeba jednak dobrze policzyć
-termin, złożyć zeznanie i, jeśli to możliwe, skorzystać z ulgi mieszkaniowej. Wyjaśniamy najważniejsze zasady.
+termin i złożyć zeznanie, a jeśli to możliwe, także skorzystać z ulgi mieszkaniowej. Wyjaśniamy najważniejsze zasady.
 
 ## Jak liczyć 5 lat
 
