@@ -1,5 +1,5 @@
 ---
-tytul: "Sprzedaż mieszkania przed upływem 5 lat: kiedy jest podatek i jak go legalnie uniknąć"
+tytul: "Sprzedaż mieszkania przed upływem 5 lat: kiedy płaci się podatek"
 opis: "Jak liczyć 5 lat, ile wynosi podatek, co można odliczyć, kiedy złożyć PIT-39 i jak działa ulga mieszkaniowa przy sprzedaży mieszkania w 2026 roku."
 slug: sprzedaz-przed-5-latami-podatek
 jezyk: pl
