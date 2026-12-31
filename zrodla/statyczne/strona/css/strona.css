@@ -723,7 +723,7 @@ footer{padding-bottom:0}
 
 /* =================== mapa 3D (sekcje/mapa.html, zrodla/mapa) =================== */
 .mapa{background:var(--onyx);padding:0 0 clamp(64px,7vw,104px)}
-.mapa-rama{position:relative;height:clamp(640px,92vh,1100px);height:clamp(640px,92svh,1100px);overflow:hidden;background:var(--onyx);isolation:isolate;border-bottom:1px solid var(--line)}
+.mapa-rama{position:relative;height:clamp(600px,calc(100vh - 78px),1600px);height:clamp(600px,calc(100svh - 78px),1600px);overflow:hidden;background:var(--onyx);isolation:isolate;border-bottom:1px solid var(--line)}
 .mapa-pole{position:absolute;inset:0;overflow:hidden;cursor:grab;outline-offset:-4px}
 .mapa-pole.m3-trzyma{cursor:grabbing}
 .m3-plotno{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity 1.2s var(--ease)}
@@ -1098,3 +1098,12 @@ a.more:hover{border-color:var(--gold-l)}
 }
 
 @media (max-width:620px){.dz-siatka{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.dz-siatka b{font-size:1.2rem;margin-top:10px}}
+
+@media (min-width:761px) and (max-width:900px){.mapa-rama:not(.pelna){height:clamp(600px,calc(100svh - 156px),1300px)}}
+@media (max-width:760px){
+  .mapa-rama.pelna .mapa-dol{gap:0;padding:0 8px}
+  .mapa-rama.pelna .mapa-pasek{order:2;flex-wrap:nowrap;border:1px solid rgba(237,232,223,.15)}
+  .mapa-rama.pelna .mapa-pasek button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;text-align:center;gap:5px;min-height:66px;padding:8px 3px;font-size:.7rem;line-height:1.15;border-bottom:0}
+  .mapa-rama.pelna .mapa-pasek svg{width:21px;height:21px}
+  .mapa-rama.pelna .mapa-karta{border-bottom:0;border-top:2px solid var(--gold);background:rgba(14,14,16,.92);max-height:46vh}
+}

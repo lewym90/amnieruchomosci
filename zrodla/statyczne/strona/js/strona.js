@@ -328,7 +328,7 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
   function kadr(){
     if (!M) return; var R = pole.getBoundingClientRect(), L = [], duzy = R.width > 1100;
     [karta, rama.querySelector(".mapa-pasek"), rama.querySelector(".mapa-ster")].concat(rama.classList.contains("pracuje") || rama.classList.contains("pelna") ? [] : [document.getElementById("h-mapa"), rama.querySelector(".mapa-glowa .lede")]).forEach(function(e){ var q = e.getBoundingClientRect(); if (q.width) L.push([q.left - R.left - 14, q.top - R.top - 10, q.right - R.left + 14, q.bottom - R.top + 10]); });
-    M.ustawKadr(duzy ? Math.min(R.width * .13, 250) : 0, L);
+    var kr = karta.getBoundingClientRect(); M.ustawKadr(duzy ? Math.min(R.width * .13, 250) : 0, L, rama.classList.contains("pelna") && R.width <= 760 && kr.height ? (R.bottom - kr.top) / 2 : 0);
   }
   function guzik(id){ return rama.querySelector('[data-warstwa="' + id + '"]'); }
   function warstwa(id){
@@ -340,7 +340,7 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
   function granica(n){
     [].forEach.call(miejsca.querySelectorAll("[data-miejsce]"), function(b){ if (b.dataset.miejsce === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     if (!M) return; if (!n){ M.granica(null); return; }
-    (obrysy || (obrysy = fetch(D.mapa.dane + "obrysy.json").then(function(r){ return r.json(); }))).then(function(O){ var g = O[n]; if (!g) return; M.granica(g[3]); M.lec({ x: g[0], y: g[1] - g[2] * .06, d: g[2] * (tel.matches ? 2.3 : 1.55), a: 0, p: 46 }); }).catch(function(){ obrysy = null; });
+    (obrysy || (obrysy = fetch(D.mapa.dane + "obrysy.json").then(function(r){ return r.json(); }))).then(function(O){ var g = O[n]; if (!g) return; M.granica(g[3]); M.lec({ x: g[0], y: g[1] - g[2] * .06, d: g[2] * (tel.matches ? 2.2 : 1.32), a: 0, p: 46 }); }).catch(function(){ obrysy = null; });
   }
   function miejsce(b){
     var n = b.dataset.miejsce, e = karta.querySelector('[data-opis="miejsce"]'), a = e.querySelector("a"); warstwa(null); panel(false);

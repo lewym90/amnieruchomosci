@@ -251,7 +251,7 @@ export class Mapa {
 
   /* nazwy miejsc */
   ustawMiejsca(L) { this.miejsca = L.map(([nazwa, x, y, r]) => { const el = document.createElement("span"); el.className = "m3-nazwa r" + r; el.textContent = nazwa; this.etyk.appendChild(el); return { nazwa, x, y, r, el, a: 0 }; }); this.brudne = true; }
-  ustawKadr(przes, strefy) { this.przes = przes; this.strefy = strefy; this.brudne = true; this.obudz(); }
+  ustawKadr(przes, strefy, dol = 0) { this.przes = przes; this.przesY = dol; this.strefy = strefy; this.brudne = true; this.obudz(); }
   warstwa(id, tak) { this.cele[id] = tak ? 1 : 0; if (tak) { const k = { powodz: "x", zabytki: "y", lotnisko: "z" }[id]; this.u.uFala.value[k] = this.o.ruch ? 0 : 1e6; this.fale = this.fale || {}; this.fale[id] = this.czas; this.u.uSrodek.value.set(this.c.x, this.c.y); } this.obudz(); }
 
   /* granica dzielnicy albo gminy: złota kurtyna światła. L = [x, y, x, y, …] w metrach, null = zgaś */
@@ -309,7 +309,7 @@ export class Mapa {
   jakosc(dt) { this.srFps = this.srFps * .95 + dt * 1000 * .05; if (this.czas - (this.zmJ || 0) < 2.5) return; if (this.srFps > 30 && this.dpr > .8) { this.dpr = Math.max(.8, this.dpr * .82); this.maxKafli = Math.max(18, Math.round(this.maxKafli * .82)); this.zmJ = this.czas; this.srFps = 20; this.rozmiar(); } }
   ustawKamere() {
     const c = this.c, k = this.kam, p = c.p * RAD, a = c.a * RAD, h = this.wysD(c.x, c.y), r = Math.cos(p) * c.d; let ox = c.x - Math.sin(a) * r, oy = c.y - Math.cos(a) * r, oz = h + Math.sin(p) * c.d; oz = Math.max(oz, this.wysD(ox, oy) + 45);
-    k.position.set(ox, oz, -oy); k.up.set(0, 1, 0); k.lookAt(c.x, h + Math.min(40, c.d * .02), -c.y); { const cx = this.o.ruch ? mieszaj(this.przX || 0, this.przes || 0, .09) : this.przes || 0; if (Math.abs(cx - (this.przX || 0)) > .3) this.brudne = true; this.przX = Math.abs(cx - (this.przes || 0)) < .5 ? this.przes || 0 : cx; if (this.przX) k.setViewOffset(this.w, this.h, -this.przX, 0, this.w, this.h); else if (k.view && k.view.enabled) k.clearViewOffset(); } k.near = Math.max(4, c.d * .03); k.far = Math.max(16000, c.d * 9); k.updateProjectionMatrix(); k.updateMatrixWorld(true);
+    k.position.set(ox, oz, -oy); k.up.set(0, 1, 0); k.lookAt(c.x, h + Math.min(40, c.d * .02), -c.y); { const cx = this.o.ruch ? mieszaj(this.przX || 0, this.przes || 0, .09) : this.przes || 0; if (Math.abs(cx - (this.przX || 0)) > .3) this.brudne = true; this.przX = Math.abs(cx - (this.przes || 0)) < .5 ? this.przes || 0 : cx; const cy = this.o.ruch ? mieszaj(this.przY || 0, this.przesY || 0, .09) : this.przesY || 0; if (Math.abs(cy - (this.przY || 0)) > .3) this.brudne = true; this.przY = Math.abs(cy - (this.przesY || 0)) < .5 ? this.przesY || 0 : cy; if (this.przX || this.przY) k.setViewOffset(this.w, this.h, -this.przX, this.przY, this.w, this.h); else if (k.view && k.view.enabled) k.clearViewOffset(); } k.near = Math.max(4, c.d * .03); k.far = Math.max(16000, c.d * 9); k.updateProjectionMatrix(); k.updateMatrixWorld(true);
     const u = this.u; u.uOko.value.copy(k.position); u.uOdl.value = c.d; u.uMgla.value = c.d < 9000 ? 5200 + c.d * 2.0 : 23200 + (c.d - 9000) * 3.4; u.uCzas.value = this.czas; u.uOkna.value = ogr(1.35 - c.d / 2600, 0, 1); u.uKreska.value = c.d < 900 ? 1 : ogr(1.12 - (c.d - 900) / 4200, 0, 1) * .82;
   }
   rysuj() {
