@@ -85,10 +85,6 @@
       "gdy_mapa": false
     },
     {
-      "sekcja": "zasady",
-      "widoczna": true
-    },
-    {
       "sekcja": "porownanie",
       "widoczna": true
     },
@@ -131,24 +127,11 @@
       "widoczna": true
     },
     {
-      "sekcja": "motto",
-      "widoczna": true
-    },
-    {
       "sekcja": "kontakt",
       "widoczna": true
     }
   ],
   "zdjecia": {
-    "raport": {
-      "plik": "zdjecie-raport",
-      "szerokosci": [
-        700,
-        1400
-      ],
-      "wysokosc_1400": 933,
-      "ai": true
-    },
     "zespol": {
       "plik": "zdjecie-zespol",
       "szerokosci": [

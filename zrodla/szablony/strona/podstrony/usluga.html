@@ -10,22 +10,20 @@
   </div></header>
 
   {% if u.slug == "sprzedaz" %}<section class="sec"><div class="wrap">
-    <div class="sek-h dwa"><div><h2>{{ t.proces.tytul|tekst:pola }}</h2></div><div><p class="lede">{{ t.proces.lede|tekst:pola }}</p></div></div>
+    <div class="sek-h dwa"><div><h2>{{ t.proces.kroki_tytul|tekst:pola }}</h2></div></div>
     {% include "strona/sekcje/_kroki.html" %}
     <div class="tydz">{% include "strona/sekcje/_tygodniowy.html" %}</div>
   </div></section>
   {% elif u.slug == "sprawy-trudne" %}<section class="sec hard"><div class="wrap">
-    <div><h2>{{ t.sprawy.tytul|tekst:pola }}</h2><p class="lede odstep">{{ t.sprawy.lede|tekst:pola }}</p>{% for a in t.sprawy.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}<p class="muted">{{ t.sprawy.uwaga|tekst:pola }}</p></div>
+    <div><h2>{{ t.sprawy.tytul_podstrony|tekst:pola }}</h2><p class="lede odstep">{{ t.sprawy.lede|tekst:pola }}</p>{% for a in t.sprawy.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}<p class="muted">{{ t.sprawy.uwaga|tekst:pola }}</p></div>
     <ul class="cases" aria-label="{{ t.sprawy.przyklady_aria }}">{% for p in t.sprawy.przyklady %}<li>{{ p|tekst:pola }}</li>{% endfor %}</ul>
   </div></section>
-  {% elif u.slug == "raport-weryfikacyjny" %}<section class="sec report"><div class="wrap report-grid">
-    <div><h2>{{ t.raport.tytul|tekst:pola }}</h2><p class="lede odstep">{{ t.raport.lede|tekst:pola }}</p><p>{{ t.raport.termin|tekst:pola }}</p>
-      <ul class="nots" aria-label="{{ t.raport.czym_nie_jest_aria }}">{% for n in t.raport.czym_nie_jest %}<li>{{ n|tekst:pola }}</li>{% endfor %}</ul></div>
-    {% include "strona/sekcje/_spis_raportu.html" %}
-  </div></section>
+  {% elif u.slug == "raport-weryfikacyjny" %}<section class="sec report raport"><div class="wrap raport-g"><h2>{{ t.raport.tytul_podstrony|tekst:pola }}</h2><div><p class="lede">{{ t.raport.lede|tekst:pola }}</p><p>{{ t.raport.termin|tekst:pola }}</p></div></div>
+  {% include "strona/sekcje/_strony_raportu.html" %}
+  {% include "strona/sekcje/_spis_raportu.html" %}</section>
   {% elif u.zakres %}<section class="sec"><div class="wrap">
     <div class="sek-h"><h2>{{ u.zakres_tytul|tekst:pola }}</h2></div>
-    <ol class="steps" id="steps">{% for k in u.zakres %}<li><span class="dot">{{ forloop.counter }}</span><h3>{{ k.tytul }}</h3><p>{{ k.tekst|tekst:pola }}</p></li>{% endfor %}</ol>
+    <ol class="steps">{% for k in u.zakres %}<li><h3>{{ k.tytul|tekst:pola }}</h3><p>{{ k.tekst|tekst:pola }}</p></li>{% endfor %}</ol>
   </div></section>{% endif %}
 
   <section class="sec jasna"><div class="wrap faq">

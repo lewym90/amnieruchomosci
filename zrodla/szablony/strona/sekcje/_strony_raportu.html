@@ -1,0 +1,1 @@
+{% load static strona %}<a class="rap-strony" href="{% static 'strona/dokumenty/przykladowy-raport-weryfikacyjny.pdf' %}" target="_blank" rel="noopener" aria-label="{{ t.raport.przyklad }}">{% for n in "1 4 6 9"|slowa %}<img src="{% static 'strona/img/' %}raport-strona-{{ n }}.webp" alt="" width="900" height="1273" loading="lazy" decoding="async">{% endfor %}</a>

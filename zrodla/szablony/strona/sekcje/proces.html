@@ -1,7 +1,11 @@
 {% load strona %}<section class="sec" id="proces" aria-labelledby="h-proces">
-  <div class="wrap">
-    <div class="sek-h dwa"><div><span class="kicker">{{ t.proces.kicker }}</span><h2 id="h-proces">{{ t.proces.tytul|tekst:pola }}</h2></div>
-    <div><p class="lede">{{ t.proces.lede|tekst:pola }}</p><p><a class="more" href="{{ uslugi.0.adres }}#raport-tygodniowy">{{ t.proces.tygodniowy.przycisk }}</a></p></div></div>
-    {% include "strona/sekcje/_kroki.html" %}
+  <div class="wrap proces">
+    <div>
+      <h2 id="h-proces">{{ t.proces.tytul|tekst:pola }}</h2>
+      <p class="lede odstep">{{ t.proces.lede|tekst:pola }}</p>
+      <dl class="wazne">{% for k in t.proces.wazne %}<div><dt>{{ k.tytul|tekst:pola }}</dt><dd>{{ k.tekst|tekst:pola }}</dd></div>{% endfor %}</dl>
+      <p><a class="more" href="{{ uslugi.0.adres }}#etapy">{{ t.proces.kroki_link }}</a></p>
+    </div>
+    {% include "strona/sekcje/_tygodniowy.html" %}
   </div>
 </section>

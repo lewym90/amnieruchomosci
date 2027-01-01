@@ -1,24 +1,11 @@
-{% load strona %}<section class="hero" id="top" aria-labelledby="h1">
-  <div class="wrap hero-in">
-    <div class="hero-tekst">
-      <p class="area"><span class="pkt" aria-hidden="true"></span>{{ t.hero.obszar|tekst:pola }}</p>
-      <h1 id="h1">{{ t.hero.tytul|tekst:pola }}</h1>
-      <p class="lede">{{ t.hero.lede|tekst:pola }}</p>
-      <div class="ctas">
-        <a class="btn strz" href="#zapytanie-sprzedaz">{{ t.hero.przycisk_sprzedaje }}</a>
-        <a class="btn ghost" href="#zapytanie-szukam">{{ t.hero.przycisk_kupuje }}</a>
-      </div>
-    </div>
-    <div class="hero-rys" id="hero-rys">
-      {% include "strona/sekcje/_fasada.html" %}
-      <aside class="check" aria-label="{{ t.hero.lista_tytul }}">
-        <h2>{{ t.hero.lista_tytul }}</h2>
-        <ol id="checklist">
-          {% for p in t.hero.lista %}<li><b>{{ p|tekst:pola }}</b><svg viewBox="0 0 20 20" fill="none" stroke="#C6A15B" stroke-width="1.6" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></li>
-          {% endfor %}</ol>
-        <p class="note">{{ t.hero.lista_nota|tekst:pola }}</p>
-      </aside>
+{% load static strona %}<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-ulica" aria-hidden="true"><img src="{% static 'strona/img/ulica.svg' %}" alt="" width="2000" height="640" decoding="async"></div>
+  <div class="wrap hero-tekst">
+    <h1 id="h1">{{ t.hero.tytul|tekst:pola }}</h1>
+    <p class="lede">{{ t.hero.lede|tekst:pola }}</p>
+    <div class="ctas">
+      <a class="btn" href="#zapytanie-sprzedaz">{{ t.hero.przycisk_sprzedaje }}</a>
+      <a class="btn ghost" href="#zapytanie-szukam">{{ t.hero.przycisk_kupuje }}</a>
     </div>
   </div>
-  <div class="wrap hero-dol" aria-hidden="true"><span>50°03′N&nbsp;&nbsp;19°56′E</span><i></i></div>
 </section>

@@ -1,6 +1,6 @@
 {% load strona %}{% if poradniki %}<section class="sec jasna porad" id="poradniki" aria-labelledby="h-poradniki">
   <div class="wrap">
-    <div class="sek-h dwa"><div><span class="kicker">{{ t.podstrony.poradniki }}</span><h2 id="h-poradniki">{{ t.podstrony.poradniki_tytul|tekst:pola }}</h2></div>
+    <div class="sek-h dwa"><div><h2 id="h-poradniki">{{ t.podstrony.poradniki_tytul|tekst:pola }}</h2></div>
     <div><p class="lede">{{ t.podstrony.poradniki_lede|tekst:pola }}</p></div></div>
     {% include "strona/sekcje/_lista_poradnikow.html" with lista=poradniki %}
   </div>

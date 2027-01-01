@@ -64,57 +64,13 @@
     "cta": "Umówmy się na rozmowę"
   },
   "hero": {
-    "tytul": "Sprawdzamy każdą nieruchomość, **zanim ktokolwiek podpisze umowę.**",
-    "lede": "Księga wieczysta, obciążenia, stan spadkowy, zadłużenie wobec wspólnoty, zgodność metrażu z dokumentacją. Sprawdzamy to wszystko, a wynik przekazujemy kupującemu na piśmie.",
+    "tytul": "Sprawdzamy każdą nieruchomość, **zanim ktokolwiek podpisze umowę**",
+    "lede": "Jesteśmy biurem nieruchomości w Krakowie i okolicach. Przed podpisaniem umowy sprawdzamy księgę wieczystą, obciążenia, sprawy spadkowe, zadłużenie wobec wspólnoty oraz metraż, a wynik przekazujemy kupującemu na piśmie.",
     "przycisk_sprzedaje": "Sprzedaję nieruchomość",
-    "przycisk_kupuje": "Kupuję nieruchomość",
-    "obszar": "Kraków i okolice",
-    "lista_tytul": "Zakres weryfikacji",
-    "lista": [
-      "Księga wieczysta, działy I–IV",
-      "Obciążenia i roszczenia",
-      "Podstawa nabycia",
-      "Zadłużenie wobec wspólnoty",
-      "Metraż: dokument i pomiar",
-      "Umocowanie sprzedającego"
-    ],
-    "lista_nota": "To sześć z jedenastu sekcji raportu. Wszystkie opisujemy niżej."
-  },
-  "zasady": {
-    "aria": "Nasze zasady",
-    "lista": [
-      {
-        "tytul": "Wynagrodzenie od jednej strony.",
-        "tekst": "Reprezentujemy Państwa, a nie obie strony transakcji naraz."
-      },
-      {
-        "tytul": "Żadnej oferty bez umowy z właścicielem.",
-        "tekst": "Każda oferta na tej stronie ma podpisaną umowę z właścicielem. Zdejmujemy ją w dniu sprzedaży lub wynajmu."
-      },
-      {
-        "tytul": "Raport przy każdej sprzedaży.",
-        "tekst": "Na piśmie, z datą, numerem i podpisem."
-      }
-    ]
-  },
-  "pasek": {
-    "lista": [
-      "Księga wieczysta",
-      "Hipoteka",
-      "Służebności",
-      "Stan spadkowy",
-      "Wspólnota",
-      "Media",
-      "Plan miejscowy",
-      "Ochrona konserwatorska",
-      "Ryzyko powodziowe",
-      "Pomiar kontrolny",
-      "Umocowanie sprzedającego"
-    ]
+    "przycisk_kupuje": "Kupuję nieruchomość"
   },
   "porownanie": {
-    "kicker": "Po co to wszystko?",
-    "tytul": "Największa decyzja finansowa w życiu. **Podejmowana na podstawie kilkunastu zdjęć.**",
+    "tytul": "Największą decyzję finansową w życiu podejmuje się na podstawie kilkunastu zdjęć",
     "lede": "Ogłoszenie pokazuje to, co widać. Dokumenty mówią resztę: o wpisach w księdze wieczystej, uchwałach wspólnoty, różnicach w metrażu i niezamkniętych sprawach spadkowych.",
     "wskazowka": "Wystarczy przesunąć linię na ilustracji, żeby zobaczyć, czego zwykle nie ma w ogłoszeniu.",
     "ogloszenie": {
@@ -158,11 +114,9 @@
     "podpis": "Ilustracja poglądowa. Nieruchomość i wpisy są fikcyjne, oparte na typowych sytuacjach, które sprawdzamy."
   },
   "uslugi": {
-    "kicker": "Usługi",
-    "tytul": "Cztery usługi. **Każda zaczyna się od dokumentów.**",
+    "tytul": "Każda z czterech usług zaczyna się od dokumentów",
     "dla_kogo": "Dla kogo",
     "wynagrodzenie": "Wynagrodzenie",
-    "licznik": "Usługa {n} z {m}",
     "lista": [
       {
         "tytul": "Sprzedaż",
@@ -213,7 +167,7 @@
         "slug": "najem",
         "zapytanie": "najem",
         "przycisk": "Chcę wynająć mieszkanie",
-        "zakres_tytul": "Co obejmuje **obsługa najmu**",
+        "zakres_tytul": "Co obejmuje obsługa najmu",
         "zakres": [
           {
             "tytul": "Ogłoszenie i prezentacje",
@@ -240,8 +194,7 @@
     ]
   },
   "raport": {
-    "kicker": "Raport Weryfikacyjny",
-    "tytul": "Dokument, który można położyć na stole **i pokazać rodzinie.**",
+    "tytul": "Raport Weryfikacyjny, który można położyć na stole i pokazać rodzinie",
     "lede": "Raport zawiera fakty ustalone na podstawie dokumentów i źródeł, ich zestawienie oraz analizę. Każde ustalenie ma wskazane źródło oraz datę i godzinę sprawdzenia.",
     "czym_nie_jest_aria": "Czym raport nie jest",
     "czym_nie_jest": [
@@ -250,14 +203,7 @@
       "Nie zawiera rekomendacji. Decyzja należy wyłącznie do Państwa."
     ],
     "przycisk": "Chcę zamówić raport",
-    "zdjecie_alt": "Agata Ceglińska przy biurku analizuje rzuty mieszkania",
-    "zdjecie_podpis": "Agata Ceglińska odpowiada za weryfikację i Raporty Weryfikacyjne.",
     "arkusz_aria": "Spis treści Raportu Weryfikacyjnego",
-    "arkusz_naglowek": [
-      "Raport Weryfikacyjny nr [numer]",
-      "stan na dzień [data, godzina]",
-      "wzór struktury dokumentu"
-    ],
     "arkusz_tytul": "Zawartość raportu",
     "arkusz_podtytul": "Jedenaście sekcji, wykaz źródeł i załączniki.",
     "sekcje": [
@@ -312,14 +258,13 @@
     },
     "przycisk_wiecej": "Pełny spis: 11 sekcji i wykaz źródeł",
     "przycisk_zwin": "Zwiń spis",
-    "klauzula": "Raport sporządzono na podstawie dokumentów i informacji uzyskanych ze źródeł wskazanych w wykazie, według stanu na dzień [data]. Ustalenia dotyczą wyłącznie stanu z tego dnia. Raport ma charakter analityczny i nie stanowi opinii prawnej, porady ani operatu szacunkowego.",
     "termin": "Raport jest gotowy w 5 dni roboczych od zlecenia. Dane pochodzą z urzędów i rejestrów, dlatego warto zamówić go przed ustaleniem terminu wpłaty zadatku. Jeśli urząd lub spółdzielnia wydaje dokument dłużej, zaznaczamy to w raporcie i dosyłamy uzupełnienie.",
     "przyklad": "Zobacz przykładowy raport",
-    "przyklad_nota": "PDF, 12 stron. Adres, księga wieczysta i osoby są zmyślone."
+    "przyklad_nota": "PDF, 12 stron. Adres, księga wieczysta i osoby są zmyślone.",
+    "tytul_podstrony": "Dokument, który można położyć na stole i pokazać rodzinie"
   },
   "krakow": {
-    "kicker": "Kraków i okolice",
-    "tytul": "Tu ogłoszenie **nie powie Państwu wszystkiego.**",
+    "tytul": "Tu ogłoszenie nie powie Państwu wszystkiego",
     "lede": "Krakowski rynek ma swoje pułapki. Oprócz księgi wieczystej i dokumentów wspólnoty sprawdzamy sprawy, które w tym regionie potrafią zmienić cenę nieruchomości albo plany kupującego.",
     "karty": [
       {
@@ -349,7 +294,6 @@
     ]
   },
   "mapa": {
-    "kicker": "Mapa 3D",
     "aria": "Trójwymiarowa mapa Krakowa i okolic",
     "lede": "Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje na mapie jedną rzecz, którą sprawdzamy przed podpisaniem umowy.",
     "przyciski": {
@@ -454,13 +398,24 @@
     "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone."
   },
   "proces": {
-    "kicker": "Jak pracujemy",
-    "tytul": "Pięć etapów, **od pierwszej rozmowy do aktu notarialnego.**",
-    "lede": "Na pierwszym spotkaniu niczego nie podpisujemy. Umowę zostawiamy Państwu do spokojnego przeczytania.",
+    "tytul": "Na pierwszym spotkaniu niczego nie podpisujemy",
+    "lede": "Umowę zostawiamy Państwu do spokojnego przeczytania.",
+    "wazne": [
+      {
+        "tytul": "Najpierw dokumenty, potem ogłoszenie",
+        "tekst": "Jeśli coś jest nie tak, mówimy to od razu, a nie po trzech miesiącach."
+      },
+      {
+        "tytul": "W każdy piątek raport na piśmie",
+        "tekst": "Ile osób oglądało, co mówiły i co robimy dalej. Tak aż do aktu notarialnego."
+      }
+    ],
+    "kroki_tytul": "Pięć etapów, od pierwszej rozmowy do aktu notarialnego",
+    "kroki_link": "Etapy sprzedaży krok po kroku",
     "kroki": [
       {
         "tytul": "Spotkanie i oględziny",
-        "tekst": "Przyjeżdżamy, oglądamy nieruchomość, pytamy o dokumenty i słuchamy."
+        "tekst": "Oglądamy nieruchomość i zbieramy dokumenty. Niczego nie podpisujemy, umowę zostawiamy do spokojnego przeczytania."
       },
       {
         "tytul": "Weryfikacja",
@@ -520,8 +475,7 @@
     }
   },
   "sprawy": {
-    "kicker": "Sprawy trudne",
-    "tytul": "Trudne sprawy. **Czyste transakcje.**",
+    "tytul": "Prowadzimy też trudne sprawy",
     "lede": "Wiele takich spraw da się doprowadzić do końca. Wymagają miesięcy pracy z dokumentami, rozmów z ludźmi w trudnej sytuacji i cierpliwości.",
     "akapity": [
       "Zaczynamy od ustalenia stanu faktycznego i prawnego na podstawie dokumentów i rejestrów, a potem prowadzimy sprzedaż. Wszystko w ramach jednego wynagrodzenia za pośrednictwo, bez osobnej opłaty za ten etap."
@@ -530,16 +484,16 @@
     "przycisk": "Opiszę swoją sprawę",
     "przyklady_aria": "Przykłady spraw",
     "przyklady": [
-      "Mieszkanie po zmarłym bez przeprowadzonego postępowania spadkowego.",
-      "Lokator, który nie chce się wyprowadzić.",
-      "Hipoteka wyższa niż wartość nieruchomości.",
-      "Współwłaściciele, którzy ze sobą nie rozmawiają.",
-      "Udział w kamienicy, której współwłaścicieli trudno ustalić."
-    ]
+      "Mieszkanie po zmarłym bez przeprowadzonego postępowania spadkowego",
+      "Lokator, który nie chce się wyprowadzić",
+      "Hipoteka wyższa niż wartość nieruchomości",
+      "Współwłaściciele, którzy ze sobą nie rozmawiają",
+      "Udział w kamienicy, której współwłaścicieli trudno ustalić"
+    ],
+    "tytul_podstrony": "Zaczynamy od ustalenia stanu prawnego"
   },
   "o_nas": {
-    "kicker": "O nas",
-    "tytul": "Przez lata nie wolno nam było **niczego przyjąć na słowo.**",
+    "tytul": "Przez lata nie wolno nam było niczego przyjąć na słowo",
     "lede": "Pracowaliśmy zawodowo tam, gdzie każdy dokument trzeba było przeczytać do końca, a każdą informację potwierdzić w niezależnym źródle. Od naszej rzetelności zależały sprawy innych ludzi. Tę samą metodę pracy przenieśliśmy do obrotu nieruchomościami.",
     "zdjecie_alt": "Michał Lewandowski i Agata Ceglińska, właściciele AM Nieruchomości",
     "osoby": [
@@ -557,31 +511,26 @@
     "czego_nie_robimy_aria": "Czego nie robimy",
     "czego_nie_robimy": [
       {
-        "tytul": "Nie obiecujemy ceny ani terminu.",
+        "tytul": "Nie obiecujemy ceny ani terminu",
         "tekst": "Przedstawiamy zestawienie cen transakcyjnych i pokazujemy, co jest w dokumentach i rejestrach, także wtedy, gdy nie jest to dobra wiadomość."
       },
       {
-        "tytul": "Nie bierzemy wynagrodzenia od obu stron.",
+        "tytul": "Nie bierzemy wynagrodzenia od obu stron",
         "tekst": "Reprezentujemy jedną stronę i ta strona wie o tym od początku."
       },
       {
-        "tytul": "Nie publikujemy ofert bez umowy.",
-        "tekst": "Żadnych cudzych ogłoszeń ani nieruchomości, których nie sprawdziliśmy."
+        "tytul": "Nie publikujemy ofert bez umowy",
+        "tekst": "Żadnych cudzych ogłoszeń ani nieruchomości, których nie sprawdziliśmy. Ofertę zdejmujemy w dniu sprzedaży lub wynajmu."
       },
       {
-        "tytul": "Nie przyjmujemy spraw, których nie da się dokończyć.",
+        "tytul": "Nie przyjmujemy spraw, których nie da się dokończyć",
         "tekst": "Jeśli odmówimy, podamy powód i powiemy, co trzeba zrobić najpierw."
       }
     ]
   },
-  "motto": {
-    "aria": "Hasło",
-    "tekst": "Najpierw dokumenty, potem podpis.",
-    "podpis": "Dokumenty sprawdzamy przed podpisaniem umowy, a sprawę prowadzimy aż do aktu notarialnego."
-  },
   "obszar": {
     "kicker": "Obszar działania",
-    "tytul": "Kraków **i cztery powiaty wokół niego.**",
+    "tytul": "Kraków i cztery powiaty wokół niego",
     "lede": "Nie mamy stacjonarnego biura, dlatego to my dojeżdżamy: do nieruchomości, do Państwa albo w umówione miejsce.",
     "grupy": [
       {
@@ -670,8 +619,7 @@
     "nota": "Poza tym obszarem przyjmujemy sprawy po indywidualnym uzgodnieniu, zwłaszcza Raporty Weryfikacyjne i sprawy trudne."
   },
   "faq": {
-    "kicker": "Formalności",
-    "tytul": "Zasady, przepisy **i odpowiedzi na częste pytania.**",
+    "tytul": "Zasady, przepisy i odpowiedzi na częste pytania",
     "lede": "Działamy w granicach przepisów o gospodarce nieruchomościami, ochronie danych osobowych, prawach konsumenta oraz przeciwdziałaniu praniu pieniędzy i finansowaniu terroryzmu.",
     "widoczne": 5,
     "wiecej": "Więcej pytań ({n})",
@@ -748,7 +696,7 @@
   },
   "oferty": {
     "etykieta": "Nieruchomości",
-    "tytul_pusty": "Każda oferta trafia tu **dopiero po sprawdzeniu dokumentów.**",
+    "tytul_pusty": "Każda oferta trafia tu dopiero po sprawdzeniu dokumentów",
     "opis_pusty": "Najpierw umowa z właścicielem i weryfikacja, potem publikacja. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
     "tytul_aktualne": "Aktualne oferty",
     "opis_aktualne": "Każda z nich ma podpisaną umowę z właścicielem i przeszła naszą weryfikację. Nic nie pasuje? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
@@ -756,7 +704,7 @@
   },
   "kontakt": {
     "kicker": "Kontakt",
-    "tytul": "Zacznijmy **od rozmowy.**",
+    "tytul": "Zacznijmy od rozmowy",
     "lede": "Wystarczy krótko opisać sytuację. Oddzwonimy lub odpiszemy i umówimy spotkanie. Pierwsza rozmowa do niczego nie zobowiązuje.",
     "przycisk_telefon": "Telefon",
     "przycisk_email": "E-mail",
@@ -1220,7 +1168,7 @@
     "obszar_ceny_metraz": "Średnia powierzchnia",
     "obszar_ceny_zrodlo": "Liczone z rynkowych sprzedaży całych mieszkań, bez danych stron transakcji. To zestawienie cen z zawartych transakcji, a nie operat szacunkowy: cena konkretnego mieszkania zależy od stanu, piętra i wielu innych rzeczy.",
     "okruszki": "Ścieżka",
-    "poradniki_tytul": "Poradniki **ze źródłami i datą.**",
+    "poradniki_tytul": "Poradniki ze źródłami i datą",
     "poradniki_lede": "Pięć tematów ważnych przy sprzedaży i zakupie mieszkania w Krakowie. W każdym podajemy stan prawny na konkretny dzień i wykaz źródeł.",
     "poradniki_inne": "Pozostałe poradniki",
     "spis": "W tym poradniku",
@@ -1231,7 +1179,7 @@
     "dz_numer": "Dzielnica {n}",
     "dz_tytul": "{miejsce}: sprzedaż, zakup i najem | AM Nieruchomości",
     "dz_naglowek": "Sprzedaż, zakup i najem nieruchomości {gdzie}",
-    "dz_sprawdzamy": "Co sprawdzamy **{gdzie}**",
+    "dz_sprawdzamy": "Co sprawdzamy {gdzie}",
     "dz_alt": "Trójwymiarowa mapa z zaznaczoną granicą dzielnicy {miejsce}",
     "dz_pow": "Powierzchnia",
     "dz_zab": "Obszary w rejestrze zabytków",

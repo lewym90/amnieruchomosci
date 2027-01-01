@@ -1,4 +1,3 @@
 {% extends "strona/baza.html" %}{% load static %}
-{% block intro %}<div id="intro" aria-hidden="true"><img class="mark" src="{% static 'strona/img/znak.webp' %}" alt="" width="240" height="152"><i class="rule"></i></div>{% endblock %}
 {% block tresc %}{% for s in uklad %}{% if s.widoczna %}{% include s.szablon %}
 {% endif %}{% endfor %}{% endblock %}

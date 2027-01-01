@@ -21,6 +21,13 @@ panel „Strona www”. Stan na 24.11.2026, zmiany z 31.12.2026 w sekcji 0a.
 
 ## 0a. Co się zmieniło 31.12.2026 (gałąź `premium-2027`)
 
+- **Strona bez ozdobników (1.01.2027)**. Nie ma już: przesuwanego paska haseł, numerów i napisów nad tytułami sekcji, kafli „zasad”,
+  cytatu, ekranu powitalnego, efektów przy przewijaniu, naklejek na zdjęciach. Nie wracać do nich przy przenoszeniu do programu.
+  Zniknęły klucze treści `pasek`, `motto`, `zasady`, `hero.obszar`, `hero.lista*`, `raport.zdjecie_*`, `raport.klauzula` i większość `kicker`.
+  Nowe klucze: `proces.wazne`, `proces.kroki_tytul`, `proces.kroki_link`, `raport.tytul_podstrony`, `sprawy.tytul_podstrony`.
+  Zasady są w sekcji „O nas” (`o_nas.html`), etapy sprzedaży na podstronie `uslugi/sprzedaz/#etapy`, lista sprawdzanych rzeczy w spisie raportu.
+- **Wstęp**: ulica kamienic nocą `static/strona/img/ulica.svg` z `narzedzia/ulica.py` (kamienice wymyślone).
+- **Raport na stronie**: prawdziwe strony przykładowego raportu `static/strona/img/raport-strona-{1,4,6,9}.webp`. Po zmianie raportu trzeba je zrobić na nowo z PDF.
 - **Mapa 3D** z ofertami i warstwami zaraz po wstępie (`docs/MAPA-3D.md`). Wyłącznik: `wspolne.json` → `mapa.wlaczona`.
   Pozycje `uklad` mogą mieć `gdy_mapa`: `true` (tylko z mapą) albo `false` (tylko bez mapy).
 - **Podstrony**: `uslugi/<slug>/` (pl, en, uk), `poradniki/`, `poradniki/<slug>/`, `obszar/`, `obszar/<slug>/` (pl). Poradniki i dzielnice są schowane do startu biura (`podstrony` w `zrodla/tresc/wspolne.json`).
@@ -66,14 +73,14 @@ amnieruchomosci/
 │   ├── strona_tagi.py        ← filtry szablonów → apps/strona/templatetags/strona.py
 │   ├── szablony/strona/      ← szablony Django → apps/strona/templates/strona/
 │   │   ├── glowna.html       ← cała strona (head, nawigacja, pętla sekcji, stopka, okna)
-│   │   ├── sekcje/*.html     ← po jednym pliku na sekcję + _fasada.html (rysunek w hero), _pytanie.html
+│   │   ├── sekcje/*.html     ← po jednym pliku na sekcję + części wspólne (_kroki, _tygodniowy, _strony_raportu, _spis_raportu, _pytanie)
 │   │   ├── stopka.html, okna.html
 │   │   └── sw.js             ← service worker (szablon)
 │   ├── tresc/
 │   │   ├── wspolne.json      ← dane firmy, adresy programu, układ sekcji, języki, zdjęcia
 │   │   └── pl.json, en.json, uk.json  ← CAŁA treść strony, po jednym pliku na język
 │   └── statyczne/strona/     ← css/strona.css, js/strona.js, img/, fonty/ → apps/strona/static/strona/
-├── narzedzia/fasada.py      ← generuje sekcje/_fasada.html (rysunek kamienicy w hero); uruchamiać tylko przy zmianie rysunku
+├── narzedzia/ulica.py       ← generuje static/strona/img/ulica.svg (ulica nocą we wstępie); uruchamiać tylko przy zmianie rysunku
 ├── index.html, en/, uk/, static/, manifest.webmanifest, sw.js  ← WYNIK budowania (nie edytować)
 └── docs/PRZEKAZANIE-MOJA-AGENCJA.md  ← ten plik
 ```
@@ -92,7 +99,7 @@ zamienia:
 | zapis | wynik |
 |---|---|
 | `==tekst==` | wyróżnienie `<mark>` (używane w ilustracji „Dokumenty”) |
-| `**tekst**` | wyróżnienie; w tytułach sekcji (h1, h2) wyświetla się kursywą w jaśniejszym złocie |
+| `**tekst**` | wyróżnienie; kursywa w jaśniejszym złocie jest tylko w tytule wstępu, tytuły sekcji są bez wyróżnień |
 | `[tekst](#kotwica)` | link do części strony |
 | `[tekst](okno:rodo)` | przycisk otwierający okno: `rodo`, `aml`, `cookies`, `nota` |
 | `[tekst](https://…)` | link zewnętrzny |
@@ -139,7 +146,7 @@ z programu.
 | Oferty na stronie | **`publikacja.strona_www`** (już istnieje) | Rozszerzyć dane (sekcja 6). |
 | Treść strony | **nowe** `strona.TrescStrony` | Wersjonowana, opis niżej. |
 | Ustawienia strony | **nowe** `strona.UstawieniaStrony` (jeden wiersz) | `publiczna` (bool, domyślnie False), `adres` (domena), `uklad` (JSON: lista `{sekcja, widoczna}` w kolejności), `zapytania_wlaczone`, `stawka` (tekst do FAQ i usług), `cena_raportu_mieszkanie` i `cena_raportu_dom` (liczby w zł, dziś 599 i 899; zdanie z nimi składa szablon `cena_raportu_wzor` w każdym języku, więc cena żyje w jednym miejscu — zasada 12). |
-| Zdjęcia strony | **nowe** `strona.ZdjecieStrony` | `klucz` (`raport`, `zespol`, `og`), `plik`, `wygenerowane_ai`, `rodzaj_modyfikacji` (zasada 5). Rozmiary 700/1400 i 450/900 generowane przy zapisie, bez EXIF (jak `biuro/miniatury.py`). |
+| Zdjęcia strony | **nowe** `strona.ZdjecieStrony` | `klucz` (`zespol`, `og`), `plik`, `wygenerowane_ai`, `rodzaj_modyfikacji` (zasada 5). Rozmiary 700/1400 i 450/900 generowane przy zapisie, bez EXIF (jak `biuro/miniatury.py`). |
 | Zapytania ze strony | **nowe** `klienci.ZapytanieZeStrony` | Opis w sekcji 7. Widoczne na tej samej liście co leady z poczty (kolumna „Źródło”). |
 
 ### `TrescStrony`

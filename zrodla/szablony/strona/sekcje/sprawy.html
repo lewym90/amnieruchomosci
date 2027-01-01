@@ -1,7 +1,6 @@
 {% load strona %}<section class="sec hard" id="sprawy-trudne" aria-labelledby="h-hard">
   <div class="wrap">
     <div>
-      <span class="kicker">{{ t.sprawy.kicker }}</span>
       <h2 id="h-hard">{{ t.sprawy.tytul|tekst:pola }}</h2>
       <p class="lede odstep">{{ t.sprawy.lede|tekst:pola }}</p>
       <div class="cta-row"><a class="btn" href="#zapytanie-sprawa_trudna">{{ t.sprawy.przycisk }}</a><a class="more" href="{{ uslugi.1.adres }}">{{ t.podstrony.usluga_wiecej }}</a></div>

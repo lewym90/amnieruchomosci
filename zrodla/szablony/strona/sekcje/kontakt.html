@@ -1,7 +1,6 @@
 {% load strona %}{% with f=t.kontakt.formularz %}<section class="sec report" id="kontakt" aria-labelledby="h-kontakt">
   <div class="wrap contact">
     <div>
-      <span class="kicker">{{ t.kontakt.kicker }}</span>
       <h2 id="h-kontakt">{{ t.kontakt.tytul|tekst:pola }}</h2>
       <p class="lede odstep">{{ t.kontakt.lede|tekst:pola }}</p>
       {% if w.firma.telefon or w.firma.email %}<div class="quick">{% if w.firma.telefon %}<a class="btn" href="tel:{{ w.firma.telefon|tel }}">{{ t.kontakt.przycisk_telefon }}</a>{% endif %}{% if w.firma.email %}<a class="btn ghost" href="mailto:{{ w.firma.email }}">{{ t.kontakt.przycisk_email }}</a>{% endif %}</div>{% endif %}
