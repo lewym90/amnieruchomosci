@@ -449,7 +449,6 @@
     "dzielnica_link": "Co sprawdzamy w tej okolicy",
     "miejsce_opis": "Złota linia to granica obszaru.",
     "zobacz_oferte": "Zobacz ofertę",
-    "przyklad": "Przykład, nie oferta",
     "blad": "Mapa trójwymiarowa nie działa w tej przeglądarce. Opisy pod przyciskami są dostępne.",
     "zrodla_przycisk": "Źródła danych",
     "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone."
@@ -1173,8 +1172,14 @@
     "blad_email": "Adres e-mail wygląda na niepoprawny. Prosimy go sprawdzić.",
     "mapa_dokladna": "Na mapie zaznaczony jest dokładny budynek.",
     "na_mapie": "Pokaż na mapie 3D",
-    "przyklad_tytul": "Przykładowe oferty",
-    "przyklad_opis": "Trzy zmyślone nieruchomości na krakowskich Błoniach. Służą tylko do obejrzenia, jak będzie działać mapa."
+    "opis": "Opis",
+    "sprawdzone": "Co sprawdziliśmy przed publikacją",
+    "szczegoly": "Szczegóły",
+    "do_zalatwienia": "Wymaga uwagi",
+    "poprzednie": "Poprzednie zdjęcie",
+    "nastepne": "Następne zdjęcie",
+    "powieksz": "Powiększ zdjęcie",
+    "pomniejsz": "Zamknij powiększenie"
   },
   "podstrony": {
     "poradnik": "Poradnik",

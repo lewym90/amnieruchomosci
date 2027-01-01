@@ -270,6 +270,9 @@ def main():
     shutil.copytree(ZRODLA / "statyczne", cel_static)
     if not w["podstrony"]["dzielnice"]:
         shutil.rmtree(cel_static / "strona/dzielnice", ignore_errors=True)
+    przyklady = w["oferty_przykladowe"]["wlaczone"] and (ZRODLA / "przyklady/oferty.json").exists()
+    if przyklady:
+        shutil.copytree(ZRODLA / "przyklady", cel_static / "strona/przyklady")
     for k in ("uslugi", "poradniki", "obszar", "en", "uk"):
         shutil.rmtree(KATALOG / k, ignore_errors=True)
 
@@ -304,6 +307,7 @@ def main():
         dane_js = {
             "jezyk": j["kod"],
             "program": w["program"],
+            "przyklady": static("strona/przyklady/") if przyklady else "",
             "email": w["firma"]["email"],
             "teksty": t["js"],
             "formularz": {

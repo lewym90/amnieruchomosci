@@ -387,7 +387,7 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
   function wybrana(o){
     if (!o) return; var q = MAPA.oferty.filter(function(x){ return x.id === o.id; })[0], e = karta.querySelector('[data-opis="oferta"]'); if (!q) return; e.textContent = "";
     if (q.zdjecie){ var im = el("img", "zdj"); im.src = q.zdjecie; im.alt = ""; e.appendChild(im); }
-    if (q.przyklad) e.appendChild(el("span", "przyk", e.dataset.przyklad));
+    if (q.znak) e.appendChild(el("span", "przyk", q.znak));
     e.appendChild(el("span", "cena", q.cena)); e.appendChild(el("b", null, q.tytul)); e.appendChild(el("p", null, q.parametry));
     if (q.otworz){ var b = el("button", "btn", e.dataset.zobacz); b.type = "button"; b.addEventListener("click", q.otworz); e.appendChild(b); }
     ["zabytki", "powodz", "lotnisko"].forEach(function(w){ guzik(w).setAttribute("aria-pressed", "false"); M.warstwa(w, false); }); stan = ""; granica(null); opis("oferta");
@@ -416,15 +416,16 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
   var lista = document.getElementById("oferty-lista"); if (!lista || !D.program || !D.program.oferty || !window.fetch) return;
   var LOC = { pl: "pl-PL", en: "en-GB", uk: "uk-UA" }[JEZYK] || "pl-PL";
   var zl = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0 });
-  var dz = new Intl.NumberFormat(LOC, { maximumFractionDigits: 2 });
-  var oferty = [];
+  var dz = new Intl.NumberFormat(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var oferty = [], P = null; /* P: napisy ofert przykładowych (zrodla/przyklady), puste przy prawdziwych ofertach */
+  function jez(x){ return x && typeof x === "object" ? x[JEZYK] || x.pl : x; }
   function kod(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l"); }
   function typ(o){ return T.typy[o.typ] || o.typ_nazwa || T.typy.inne; }
   function tryb(o){ return T.tryby[o.tryb] || String(o.tryb_nazwa || "").toLowerCase(); }
   function rynek(o){ var k = o.rynek_kod || kod(o.rynek); return T.rynki[k] || o.rynek; }
   function tytul(o){ return (JEZYK === "pl" ? o.tytul : o.tytuly && o.tytuly[JEZYK]) || [typ(o), metraz(o)].filter(Boolean).join(", "); }
   function opis(o){ return JEZYK === "pl" ? o.opis : (o.opisy && o.opisy[JEZYK]) || o.opis; }
-  function metraz(o){ return o.powierzchnia ? dz.format(o.powierzchnia) + "\u00a0" + T.m2 : ""; }
+  function metraz(o){ return o.powierzchnia ? (o.powierzchnia % 1 ? dz : zl).format(o.powierzchnia) + "\u00a0" + T.m2 : ""; }
   function kwota(o){ return o.tryb === "najem" ? (o.czynsz ? zl.format(o.czynsz) + " " + T.miesiecznie : "") : (o.cena ? zl.format(o.cena) + " " + T.zl : ""); }
   function pietro(o, krotko){
     if (o.pietro == null) return "";
@@ -439,26 +440,55 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
     if (o.pietro != null) p.push(pietro(o, false));
     return p.join(" · ");
   }
-  function miejsce(o){ return [o.ulica, o.miejscowosc].filter(Boolean).join(", "); }
+  function miejsce(o){ return [o.ulica, o.dzielnica, o.miejscowosc].filter(Boolean).join(", "); }
   function link(o){ return location.origin + location.pathname + "#oferta-" + o.numer; }
+  /* galeria: przesuwanie palcem, strzałki, miniatury i powiększenie na cały ekran */
+  function galeria(o){
+    var g = el("div", "gal"), tor = el("div", "gal-tor"), min = el("div", "gal-min"), pod = el("p", "gal-pod"), n = o.zdjecia.length, teraz = 0, POW = "M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15";
+    function strz(kl, napis, d){ var b = el("button", "gal-s " + kl); b.type = "button"; b.setAttribute("aria-label", napis); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; return b; }
+    function stan(i){ teraz = i; var z = o.zdjecia[i]; g.classList.toggle("plan", !!z.rzut); pod.textContent = ""; pod.appendChild(el("b", null, jez(z.opis) || fmt(T.zdjecie, { n: i + 1 }))); pod.appendChild(el("span", null, (i + 1) + " / " + n)); [].forEach.call(min.children, function(b, k){ b.setAttribute("aria-current", String(k === i)); }); wst.disabled = i === 0; dal.disabled = i === n - 1; }
+    function idz(i, nagle){ i = Math.max(0, Math.min(n - 1, i)); tor.scrollTo({ left: i * tor.clientWidth, behavior: nagle || RM ? "instant" : "smooth" }); stan(i); }
+    function duza(tak){ g.classList.toggle("duza", tak); pow.setAttribute("aria-label", tak ? T.pomniejsz : T.powieksz); pow.querySelector("path").setAttribute("d", tak ? "M6 6l12 12M18 6L6 18" : POW); idz(teraz, true); }
+    var wst = strz("wst", T.poprzednie, "M15 5l-7 7 7 7"), dal = strz("dal", T.nastepne, "M9 5l7 7-7 7"), pow = strz("pow", T.powieksz, POW);
+    o.zdjecia.forEach(function(z, i){
+      var f = el("figure", z.rzut ? "rzut" : null), im = el("img"); im.src = jez(z.url); im.alt = tytul(o) + ", " + (jez(z.opis) || fmt(T.zdjecie, { n: i + 1 })); im.decoding = "async"; if (i > 1) im.loading = "lazy"; im.addEventListener("click", function(){ duza(!g.classList.contains("duza")); }); f.appendChild(im); tor.appendChild(f);
+      var b = el("button"), mi = el("img"); b.type = "button"; b.setAttribute("aria-label", jez(z.opis) || fmt(T.zdjecie, { n: i + 1 })); mi.src = jez(z.url); mi.alt = ""; mi.loading = "lazy"; b.appendChild(mi); b.addEventListener("click", function(){ idz(i); }); min.appendChild(b);
+    });
+    wst.addEventListener("click", function(){ idz(teraz - 1); }); dal.addEventListener("click", function(){ idz(teraz + 1); }); pow.addEventListener("click", function(){ duza(!g.classList.contains("duza")); });
+    var cz = 0; tor.addEventListener("scroll", function(){ clearTimeout(cz); cz = setTimeout(function(){ var i = Math.round(tor.scrollLeft / Math.max(1, tor.clientWidth)); if (i !== teraz && o.zdjecia[i]) stan(i); }, 90); }, { passive: true });
+    g.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft") { e.preventDefault(); idz(teraz - 1); } else if (e.key === "ArrowRight") { e.preventDefault(); idz(teraz + 1); } });
+    g.zmniejsz = function(){ if (!g.classList.contains("duza")) return false; duza(false); return true; };
+    var ram = el("div", "gal-ram"); [tor, wst, dal, pow, pod].forEach(function(x){ ram.appendChild(x); }); g.appendChild(ram); if (n > 1) g.appendChild(min); else { wst.hidden = dal.hidden = true; } stan(0);
+    return g;
+  }
   function pokaz(o){
     var d = document.getElementById("dlg-oferta"), t = document.getElementById("do-tresc");
     document.getElementById("do-t").textContent = tytul(o);
     t.textContent = "";
-    if (o.zdjecia && o.zdjecia.length){
-      var g = el("div", "gal"); o.zdjecia.forEach(function(z, i){ var im = el("img"); im.src = z.url; im.alt = tytul(o) + ", " + fmt(T.zdjecie, { n: i + 1 }); im.loading = "lazy"; im.decoding = "async"; im.onerror = function(){ im.remove(); }; g.appendChild(im); }); t.appendChild(g);
-      if (o.zdjecia.some(function(z){ return z.ai; })) t.appendChild(el("p", "ai", T.ai_oferta));
-    }
-    t.appendChild(el("p", "cena-d", kwota(o) + (o.cena_m2 ? " · " + zl.format(o.cena_m2) + " " + T.zl_m2 : "")));
+    var gora = el("div", "of-gora"), bok = el("div", "of-bok"), glw = el("div", "of-gl"), dolne = el("div", "of-dol"); t.appendChild(gora); t.appendChild(dolne);
+    if (o.zdjecia && o.zdjecia.length) gora.appendChild(galeria(o)); else gora.classList.add("bez");
+    gora.appendChild(bok); dolne.appendChild(glw);
+    if (P) bok.appendChild(el("span", "przyk", jez(P.znak)));
+    bok.appendChild(el("p", "cena-d", kwota(o))); if (o.cena_m2) bok.appendChild(el("p", "cena-m", zl.format(o.cena_m2) + " " + T.zl_m2));
+    bok.appendChild(el("p", "of-adres", miejsce(o)));
     var E = T.etykiety, dl = el("dl");
-    [[E.rodzaj, typ(o) + " · " + tryb(o)], [E.okolica, miejsce(o)], [E.powierzchnia, metraz(o)], [E.pokoje, o.pokoje], [E.pietro, pietro(o, true)], [E.rok, o.rok_budowy], [E.dzialka, o.powierzchnia_dzialki ? zl.format(o.powierzchnia_dzialki) + "\u00a0" + T.m2 : ""], [E.oplaty, o.oplaty_dodatkowe ? zl.format(o.oplaty_dodatkowe) + " " + T.miesiecznie : ""], [E.rynek, rynek(o)], [E.numer, o.numer]].forEach(function(p){
+    [[E.rodzaj, typ(o) + " · " + tryb(o)], [E.powierzchnia, metraz(o)], [E.pokoje, o.pokoje], [E.pietro, pietro(o, true)], [E.rok, o.rok_budowy], [E.dzialka, o.powierzchnia_dzialki ? zl.format(o.powierzchnia_dzialki) + "\u00a0" + T.m2 : ""], [E.oplaty, o.oplaty_dodatkowe ? zl.format(o.oplaty_dodatkowe) + " " + T.miesiecznie : ""], [E.rynek, rynek(o)], [E.numer, o.numer]].forEach(function(p){
       if (p[1] === null || p[1] === undefined || p[1] === "") return; var w = el("div"); w.appendChild(el("dt", null, p[0])); w.appendChild(el("dd", null, String(p[1]))); dl.appendChild(w);
     });
-    t.appendChild(dl);
+    bok.appendChild(dl);
     var op = opis(o);
-    if (op){ if (JEZYK !== "pl" && T.opis_po_polsku && op === o.opis) t.appendChild(el("p", "uwaga-jezyk", T.opis_po_polsku)); t.appendChild(el("p", "opis", op)); }
-    if (o.lat && o.lon && D.mapa){ var pn = el("p", "muted"), bn = el("button", "link", T.na_mapie); bn.type = "button"; bn.addEventListener("click", function(){ d.close(); MAPA.pokaz(String(o.numer)); }); pn.appendChild(bn); pn.appendChild(document.createTextNode(". " + T.mapa_dokladna)); t.appendChild(pn); }
-    else if (o.okolica){ var m = el("a", null, T.mapa); m.href = "https://www.openstreetmap.org/?mlat=" + o.okolica.lat + "&mlon=" + o.okolica.lon + "#map=15/" + o.okolica.lat + "/" + o.okolica.lon; m.target = "_blank"; m.rel = "noopener"; var pm = el("p", "muted"); pm.appendChild(m); pm.appendChild(document.createTextNode(". " + T.mapa_nota)); t.appendChild(pm); }
+    if (P) glw.appendChild(el("p", "of-uwaga", jez(P.uwaga))); else if (o.zdjecia && o.zdjecia.some(function(z){ return z.ai; })) glw.appendChild(el("p", "ai", T.ai_oferta));
+    if (op){ if (JEZYK !== "pl" && T.opis_po_polsku && op === o.opis) glw.appendChild(el("p", "uwaga-jezyk", T.opis_po_polsku)); glw.appendChild(el("h3", null, T.opis)); glw.appendChild(el("p", "opis", op)); }
+    if (o.sprawdzone && o.sprawdzone.length){
+      glw.appendChild(el("h3", null, T.sprawdzone)); var ul = el("ul", "of-spr");
+      o.sprawdzone.forEach(function(x){ var li = el("li", x.uwaga ? "uw" : null); li.appendChild(el("b", null, jez(x.n))); li.appendChild(el("span", null, jez(x.w))); if (x.uwaga) li.appendChild(el("i", "sr", T.do_zalatwienia)); ul.appendChild(li); }); glw.appendChild(ul);
+    }
+    if (o.szczegoly && o.szczegoly.length){
+      var sz = el("div", "of-szcz"), ds = el("dl"); sz.appendChild(el("h3", null, T.szczegoly));
+      o.szczegoly.forEach(function(x){ var w = el("div"); w.appendChild(el("dt", null, jez(x.n))); w.appendChild(el("dd", null, jez(x.w))); ds.appendChild(w); }); sz.appendChild(ds); dolne.appendChild(sz);
+    }
+    if (o.lat && o.lon && D.mapa){ var bn = el("button", "link", T.na_mapie); bn.type = "button"; bn.addEventListener("click", function(){ d.close(); MAPA.pokaz(String(o.numer)); }); var pn = el("p", "of-mapa"); pn.appendChild(bn); bok.appendChild(pn); }
+    else if (o.okolica){ var m = el("a", null, T.mapa); m.href = "https://www.openstreetmap.org/?mlat=" + o.okolica.lat + "&mlon=" + o.okolica.lon + "#map=15/" + o.okolica.lat + "/" + o.okolica.lon; m.target = "_blank"; m.rel = "noopener"; var pm = el("p", "muted"); pm.appendChild(m); pm.appendChild(document.createTextNode(". " + T.mapa_nota)); bok.appendChild(pm); }
     var cta = el("div", "cta-row"), b = el("a", "btn", T.zapytaj); b.href = "#kontakt";
     b.addEventListener("click", function(){
       d.close(); selTab("buy"); ofertaZapytanie = o.numer;
@@ -470,16 +500,17 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
       if (navigator.share){ navigator.share({ title: tytul(o), url: u }).catch(function(){}); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ s.textContent = T.skopiowano; setTimeout(function(){ s.textContent = T.udostepnij; }, 2200); });
     });
-    cta.appendChild(b); cta.appendChild(s); t.appendChild(cta);
+    cta.appendChild(b); cta.appendChild(s); bok.appendChild(cta);
     if (history.replaceState) history.replaceState(null, "", "#oferta-" + o.numer);
-    if (d.showModal && !d.open) d.showModal();
+    if (d.showModal && !d.open) d.showModal(); d.scrollTop = 0;
   }
   var dlg = document.getElementById("dlg-oferta");
+  dlg.addEventListener("cancel", function(e){ var g = dlg.querySelector(".gal"); if (g && g.zmniejsz()) e.preventDefault(); });
   dlg.addEventListener("close", function(){ if (/^#oferta-/.test(location.hash) && history.replaceState) history.replaceState(null, "", location.pathname + location.search); });
   function karta(o){
     var k = el("button", "oferta-k"); k.type = "button";
-    var f = el("div", "fot"); if (o.zdjecia && o.zdjecia.length){ var im = el("img"); im.src = o.zdjecia[0].url; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.onerror = function(){ im.remove(); }; f.appendChild(im); }
-    f.appendChild(el("span", "znak", typ(o) + " · " + tryb(o))); k.appendChild(f);
+    var f = el("div", "fot"); if (o.zdjecia && o.zdjecia.length){ var im = el("img"); im.src = jez(o.zdjecia[0].url); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.onerror = function(){ im.remove(); }; f.appendChild(im); }
+    f.appendChild(el("span", "znak", typ(o) + " · " + tryb(o))); if (P) f.appendChild(el("span", "znak przy", jez(P.znak))); k.appendChild(f);
     var tr = el("div", "tr"); tr.appendChild(el("span", "cena", kwota(o))); tr.appendChild(el("span", "tyt", tytul(o)));
     tr.appendChild(el("span", "par", [parametry(o), miejsce(o)].filter(Boolean).join(" · "))); k.appendChild(tr);
     k.addEventListener("click", function(){ pokaz(o); });
@@ -487,7 +518,8 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
   }
   function zHasha(){ var m = /^#oferta-(.+)$/.exec(location.hash); if (!m) return; var o = oferty.filter(function(x){ return x.numer === decodeURIComponent(m[1]); })[0]; if (o) pokaz(o); }
   window.addEventListener("hashchange", zHasha);
-  function wczytaj(zrodlo){ lista.textContent = ""; fetch(zrodlo, { mode: "cors", credentials: "omit" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(dane){
+  function pobierz(zrodlo){ var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function(){ c.abort(); }, 5000); return fetch(zrodlo, { mode: "cors", credentials: "omit", signal: c ? c.signal : undefined }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
+  function wstaw(dane){
     if (!dane || !dane.wlaczona) return;
     var liczby = (dane.statystyki && dane.statystyki.transakcje_w_roku || []).filter(function(x){ return x.liczba > 0; });
     if (liczby.length){
@@ -497,17 +529,19 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
     }
     if (!dane.oferty || !dane.oferty.length) return;
     oferty = dane.oferty;
-    var h = document.getElementById("h-oferty"); h.textContent = dane.przyklad ? T.przyklad_tytul : h.dataset.aktualne || h.textContent;
-    var op = document.getElementById("oferty-opis"); op.textContent = dane.przyklad ? T.przyklad_opis : op.dataset.aktualne || op.textContent;
+    var h = document.getElementById("h-oferty"); h.textContent = P ? jez(P.tytul) : h.dataset.aktualne || h.textContent;
+    var op = document.getElementById("oferty-opis"); op.textContent = P ? jez(P.opis) : op.dataset.aktualne || op.textContent;
     oferty.forEach(function(o){ lista.appendChild(karta(o)); });
     lista.hidden = false;
     /* na mapie: dokładny budynek (lat, lon z programu); obrys i wysokość, gdy budynku jeszcze nie ma na mapie */
-    MAPA.ustaw(oferty.filter(function(o){ return o.lat && o.lon; }).map(function(o){ return { id: String(o.numer), lat: o.lat, lon: o.lon, obrys: o.obrys, wysokosc: o.wysokosc, przyklad: dane.przyklad, etykieta: kwota(o), opis: tytul(o) + ", " + kwota(o), cena: kwota(o), tytul: tytul(o), parametry: [parametry(o), miejsce(o)].filter(Boolean).join(" · "), zdjecie: o.zdjecia && o.zdjecia[0] && o.zdjecia[0].url, otworz: function(){ pokaz(o); } }; }));
+    MAPA.ustaw(oferty.filter(function(o){ return o.lat && o.lon; }).map(function(o){ return { id: String(o.numer), lat: o.lat, lon: o.lon, obrys: o.obrys, wysokosc: o.wysokosc, znak: P && jez(P.znak), etykieta: kwota(o), opis: tytul(o) + ", " + kwota(o), cena: kwota(o), tytul: tytul(o), parametry: [parametry(o), miejsce(o)].filter(Boolean).join(" · "), zdjecie: o.zdjecia && o.zdjecia[0] && jez(o.zdjecia[0].url), otworz: function(){ pokaz(o); } }; }));
     zHasha();
-  }).catch(function(){}); }
-  /* ?przyklad w adresie: zmyślone oferty na pustych łąkach, tylko do obejrzenia działania mapy */
-  MAPA.przyklady = function(){ wczytaj(D.mapa.dane + "przyklady.json"); };
-  if (D.mapa && /[?&]przyklad\b/.test(location.search)) MAPA.przyklady(); else wczytaj(D.program.oferty);
+  }
+  /* oferty przykładowe (zrodla/przyklady) tylko wtedy, gdy program biura nie ma jeszcze żadnej prawdziwej */
+  pobierz(D.program.oferty).then(function(dane){
+    if (!D.przyklady || (dane && dane.wlaczona && dane.oferty && dane.oferty.length)) return wstaw(dane);
+    return pobierz(D.przyklady + "oferty.json").then(function(p){ if (!p) return; P = p.przyklad; p.oferty.forEach(function(o){ var A = function(u){ return /^(blob|data|https?):/.test(u) ? u : D.przyklady + "zdjecia/" + u; }; o.zdjecia.forEach(function(z){ if (typeof z.url === "string") z.url = A(z.url); else Object.keys(z.url).forEach(function(k){ z.url[k] = A(z.url[k]); }); }); }); wstaw(p); });
+  });
 })();
 
 })();

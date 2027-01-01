@@ -1,0 +1,1607 @@
+{
+ "wlaczona": true,
+ "przyklad": {
+  "znak": {
+   "pl": "Przykład",
+   "en": "Example",
+   "uk": "Приклад"
+  },
+  "tytul": {
+   "pl": "Przykładowe oferty",
+   "en": "Example listings",
+   "uk": "Приклади пропозицій"
+  },
+  "opis": {
+   "pl": "Pięć zmyślonych nieruchomości. Pokazują, jak będą wyglądać oferty na mapie i na stronie.",
+   "en": "Five invented properties. They show how listings will look on the map and on the website.",
+   "uk": "П’ять вигаданих об’єктів. Вони показують, як виглядатимуть пропозиції на мапі та на сайті."
+  },
+  "uwaga": {
+   "pl": "To jest przykład. Nieruchomość, adres, cena i wszystkie ustalenia są zmyślone, a zdjęcia stworzyła sztuczna inteligencja.",
+   "en": "This is an example. The property, address, price and all findings are invented, and the photos were created by artificial intelligence.",
+   "uk": "Це приклад. Об’єкт, адреса, ціна та всі відомості вигадані, а фотографії створив штучний інтелект."
+  }
+ },
+ "oferty": [
+  {
+   "numer": "PRZYKŁAD-1",
+   "typ": "mieszkanie",
+   "tryb": "sprzedaz",
+   "tytul": "Mieszkanie w kamienicy, 3 pokoje, 81,42 m²",
+   "tytuly": {
+    "en": "Flat in a historic townhouse, 3 rooms, 81.42 m²",
+    "uk": "Квартира в кам’яниці, 3 кімнати, 81,42 м²"
+   },
+   "cena": 1790000,
+   "powierzchnia": 81.42,
+   "pokoje": 3,
+   "pietro": 2,
+   "liczba_pieter": 4,
+   "rok_budowy": 1908,
+   "oplaty_dodatkowe": 890,
+   "rynek_kod": "wtorny",
+   "miejscowosc": "Kraków",
+   "dzielnica": "Stare Miasto",
+   "ulica": "ul. Szklanej Latarni 14",
+   "lat": 50.063471,
+   "lon": 19.933515,
+   "obrys": [
+    [
+     -11.69,
+     -10.23
+    ],
+    [
+     14.06,
+     -6.61
+    ],
+    [
+     11.69,
+     10.23
+    ],
+    [
+     -14.06,
+     6.61
+    ]
+   ],
+   "wysokosc": 19,
+   "opis": "Mieszkanie zajmuje drugie piętro kamienicy z 1908 roku. Salon i sypialnia mają okna od ulicy, a kuchnia i gabinet wychodzą na podwórze. Po remoncie w 2023 roku zostały dębowa jodełka na podłogach, sztukateria oraz dwuskrzydłowe drzwi.\n\nWymieniono całą instalację elektryczną i wodną. Kuchnia ma zabudowę na wymiar, a sprzęt zostaje w cenie. W łazience jest prysznic bez brodzika.\n\nDo mieszkania należy piwnica o powierzchni 6,20 m².",
+   "opisy": {
+    "en": "The flat is on the second floor of a townhouse built in 1908. The living room and bedroom face the street, while the kitchen and study overlook the courtyard. The 2023 renovation kept the oak herringbone floors, the stucco and the double doors.\n\nAll electrical wiring and plumbing has been replaced. The kitchen is made to measure and the appliances are included in the price. The bathroom has a level-access shower.\n\nA cellar of 6.20 m² belongs to the flat.",
+    "uk": "Квартира розташована на третьому поверсі кам’яниці 1908 року. Вікна вітальні та спальні виходять на вулицю, а кухні й кабінету – у двір. Після ремонту 2023 року збережено дубову ялинку на підлозі, ліпнину та двостулкові двері.\n\nПовністю замінено електропроводку й водопровід. Кухню виготовлено на замовлення, техніка входить у ціну. У ванній кімнаті є душ без піддона.\n\nДо квартири належить підвал площею 6,20 м²."
+   },
+   "szczegoly": [
+    {
+     "n": {
+      "pl": "Stan",
+      "en": "Condition",
+      "uk": "Стан"
+     },
+     "w": {
+      "pl": "po remoncie w 2023 r.",
+      "en": "renovated in 2023",
+      "uk": "після ремонту 2023 р."
+     }
+    },
+    {
+     "n": {
+      "pl": "Wysokość pomieszczeń",
+      "en": "Ceiling height",
+      "uk": "Висота стель"
+     },
+     "w": {
+      "pl": "3,40 m",
+      "en": "3.40 m",
+      "uk": "3,40 м"
+     }
+    },
+    {
+     "n": {
+      "pl": "Kuchnia",
+      "en": "Kitchen",
+      "uk": "Кухня"
+     },
+     "w": {
+      "pl": "oddzielna, z oknem",
+      "en": "separate, with a window",
+      "uk": "окрема, з вікном"
+     }
+    },
+    {
+     "n": {
+      "pl": "Okna",
+      "en": "Windows",
+      "uk": "Вікна"
+     },
+     "w": {
+      "pl": "drewniane, z 2023 r.",
+      "en": "timber, from 2023",
+      "uk": "дерев’яні, 2023 р."
+     }
+    },
+    {
+     "n": {
+      "pl": "Ogrzewanie",
+      "en": "Heating",
+      "uk": "Опалення"
+     },
+     "w": {
+      "pl": "miejskie",
+      "en": "district heating",
+      "uk": "централізоване"
+     }
+    },
+    {
+     "n": {
+      "pl": "Winda",
+      "en": "Lift",
+      "uk": "Ліфт"
+     },
+     "w": {
+      "pl": "jest",
+      "en": "yes",
+      "uk": "є"
+     }
+    },
+    {
+     "n": {
+      "pl": "Piwnica",
+      "en": "Cellar",
+      "uk": "Підвал"
+     },
+     "w": {
+      "pl": "6,20 m²",
+      "en": "6.20 m²",
+      "uk": "6,20 м²"
+     }
+    },
+    {
+     "n": {
+      "pl": "Parkowanie",
+      "en": "Parking",
+      "uk": "Паркування"
+     },
+     "w": {
+      "pl": "bez własnego miejsca",
+      "en": "no private space",
+      "uk": "без власного місця"
+     }
+    },
+    {
+     "n": {
+      "pl": "Forma własności",
+      "en": "Ownership",
+      "uk": "Форма власності"
+     },
+     "w": {
+      "pl": "odrębna własność lokalu",
+      "en": "freehold of the flat",
+      "uk": "окрема власність на приміщення"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wydanie",
+      "en": "Handover",
+      "uk": "Передання"
+     },
+     "w": {
+      "pl": "miesiąc po umowie końcowej",
+      "en": "one month after the final deed",
+      "uk": "через місяць після остаточного договору"
+     }
+    },
+    {
+     "n": {
+      "pl": "Energia: EU / EK / EP",
+      "en": "Energy: EU / EK / EP",
+      "uk": "Енергія: EU / EK / EP"
+     },
+     "w": {
+      "pl": "96,4 / 128,7 / 117,9 kWh/(m²·rok)",
+      "en": "96.4 / 128.7 / 117.9 kWh/(m²·year)",
+      "uk": "96,4 / 128,7 / 117,9 кВт·год/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Emisja CO₂",
+      "en": "CO₂ emissions",
+      "uk": "Викиди CO₂"
+     },
+     "w": {
+      "pl": "0,044 t/(m²·rok)",
+      "en": "0.044 t/(m²·year)",
+      "uk": "0,044 т/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Udział OZE",
+      "en": "Renewable energy share",
+      "uk": "Частка ВДЕ"
+     },
+     "w": {
+      "pl": "0%",
+      "en": "0%",
+      "uk": "0%"
+     }
+    }
+   ],
+   "sprawdzone": [
+    {
+     "n": {
+      "pl": "Księga wieczysta",
+      "en": "Land and mortgage register",
+      "uk": "Земельно-іпотечна книга"
+     },
+     "w": {
+      "pl": "Działy I, II i III bez obciążeń oraz bez wzmianek.",
+      "en": "Sections I, II and III show no encumbrances and no pending entries.",
+      "uk": "Розділи I, II і III без обтяжень і без позначок про подані заяви."
+     }
+    },
+    {
+     "n": {
+      "pl": "Hipoteka",
+      "en": "Mortgage",
+      "uk": "Іпотека"
+     },
+     "w": {
+      "pl": "W dziale IV jest hipoteka banku. Zostanie spłacona z ceny sprzedaży, bank potwierdził warunki na piśmie.",
+      "en": "Section IV shows a bank mortgage. It will be repaid from the sale price and the bank has confirmed the terms in writing.",
+      "uk": "У розділі IV є іпотека банку. Її буде погашено з ціни продажу, банк письмово підтвердив умови."
+     },
+     "uwaga": true
+    },
+    {
+     "n": {
+      "pl": "Podstawa nabycia",
+      "en": "Title",
+      "uk": "Підстава набуття"
+     },
+     "w": {
+      "pl": "Umowa sprzedaży z 2014 r. Sprzedający są jedynymi właścicielami.",
+      "en": "Purchase deed from 2014. The sellers are the sole owners.",
+      "uk": "Договір купівлі-продажу 2014 р. Продавці є єдиними власниками."
+     }
+    },
+    {
+     "n": {
+      "pl": "Opłaty we wspólnocie",
+      "en": "Residents' association charges",
+      "uk": "Платежі спільноті"
+     },
+     "w": {
+      "pl": "Brak zaległości, jest zaświadczenie.",
+      "en": "No arrears, certificate obtained.",
+      "uk": "Заборгованості немає, довідку отримано."
+     }
+    },
+    {
+     "n": {
+      "pl": "Metraż",
+      "en": "Floor area",
+      "uk": "Площа"
+     },
+     "w": {
+      "pl": "81,42 m² w dokumentach i w naszym pomiarze.",
+      "en": "81.42 m² in the documents and in our own measurement.",
+      "uk": "81,42 м² у документах і за нашим вимірюванням."
+     }
+    },
+    {
+     "n": {
+      "pl": "Osoby zameldowane",
+      "en": "Registered residents",
+      "uk": "Зареєстровані особи"
+     },
+     "w": {
+      "pl": "Nikt nie jest zameldowany.",
+      "en": "Nobody is registered at the address.",
+      "uk": "Ніхто не зареєстрований."
+     }
+    }
+   ],
+   "zdjecia": [
+    {
+     "url": "kamienica-1.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Salon",
+      "en": "Living room",
+      "uk": "Вітальня"
+     }
+    },
+    {
+     "url": "kamienica-2.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Kuchnia",
+      "en": "Kitchen",
+      "uk": "Кухня"
+     }
+    },
+    {
+     "url": "kamienica-3.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Sypialnia",
+      "en": "Bedroom",
+      "uk": "Спальня"
+     }
+    },
+    {
+     "url": "kamienica-4.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Łazienka",
+      "en": "Bathroom",
+      "uk": "Ванна кімната"
+     }
+    },
+    {
+     "url": {
+      "pl": "kamienica-rzut-pl.webp",
+      "en": "kamienica-rzut-en.webp",
+      "uk": "kamienica-rzut-uk.webp"
+     },
+     "rzut": true,
+     "opis": {
+      "pl": "Rzut",
+      "en": "Floor plan",
+      "uk": "План"
+     }
+    }
+   ],
+   "cena_m2": 21985
+  },
+  {
+   "numer": "PRZYKŁAD-2",
+   "typ": "mieszkanie",
+   "tryb": "sprzedaz",
+   "tytul": "Mieszkanie z tarasem, 2 pokoje, 58,60 m²",
+   "tytuly": {
+    "en": "Flat with a terrace, 2 rooms, 58.60 m²",
+    "uk": "Квартира з терасою, 2 кімнати, 58,60 м²"
+   },
+   "cena": 1060000,
+   "powierzchnia": 58.6,
+   "pokoje": 2,
+   "pietro": 4,
+   "liczba_pieter": 5,
+   "rok_budowy": 2026,
+   "oplaty_dodatkowe": 610,
+   "rynek_kod": "pierwotny",
+   "miejscowosc": "Kraków",
+   "dzielnica": "Podgórze",
+   "ulica": "ul. Srebrnego Kompasu 5",
+   "lat": 50.043422,
+   "lon": 19.943875,
+   "obrys": [
+    [
+     -20.22,
+     -0.3
+    ],
+    [
+     15.3,
+     -13.23
+    ],
+    [
+     20.22,
+     0.3
+    ],
+    [
+     6.69,
+     5.23
+    ],
+    [
+     10.38,
+     15.38
+    ],
+    [
+     -11.6,
+     23.38
+    ]
+   ],
+   "wysokosc": 18,
+   "opis": "Nowe mieszkanie na czwartym piętrze, gotowe do wprowadzenia. Salon z kuchnią ma przeszklenie na całą szerokość i wyjście na taras o powierzchni 12,40 m². Z sypialni wchodzi się do osobnej garderoby.\n\nWykończenie jest spójne w całym mieszkaniu: deska dębowa, jasne ściany, zabudowy w kolorze orzecha oraz czarne detale. Ogrzewanie podłogowe ma osobny sterownik w każdym pomieszczeniu.\n\nW cenie jest miejsce w garażu podziemnym i komórka lokatorska.",
+   "opisy": {
+    "en": "A new fourth-floor flat, ready to move into. The living room with kitchen has full-width glazing and opens onto a terrace of 12.40 m². The bedroom leads to a separate walk-in wardrobe.\n\nThe finish is consistent throughout: oak boards, pale walls, walnut-coloured joinery and black details. The underfloor heating has its own control in each room.\n\nThe price includes a space in the underground garage and a storage unit.",
+    "uk": "Нова квартира на п’ятому поверсі, готова до заселення. Вітальня з кухнею має скління на всю ширину та вихід на терасу площею 12,40 м². Зі спальні можна потрапити до окремої гардеробної.\n\nОздоблення витримане в одному стилі: дубова дошка, світлі стіни, меблі кольору горіха та чорні деталі. Тепла підлога має окремий регулятор у кожному приміщенні.\n\nУ ціну входять місце в підземному гаражі та комора."
+   },
+   "szczegoly": [
+    {
+     "n": {
+      "pl": "Stan",
+      "en": "Condition",
+      "uk": "Стан"
+     },
+     "w": {
+      "pl": "wykończone, nowe",
+      "en": "finished, new",
+      "uk": "з оздобленням, нове"
+     }
+    },
+    {
+     "n": {
+      "pl": "Taras",
+      "en": "Terrace",
+      "uk": "Тераса"
+     },
+     "w": {
+      "pl": "12,40 m²",
+      "en": "12.40 m²",
+      "uk": "12,40 м²"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wysokość pomieszczeń",
+      "en": "Ceiling height",
+      "uk": "Висота стель"
+     },
+     "w": {
+      "pl": "2,75 m",
+      "en": "2.75 m",
+      "uk": "2,75 м"
+     }
+    },
+    {
+     "n": {
+      "pl": "Kuchnia",
+      "en": "Kitchen",
+      "uk": "Кухня"
+     },
+     "w": {
+      "pl": "otwarta na salon",
+      "en": "open to the living room",
+      "uk": "відкрита до вітальні"
+     }
+    },
+    {
+     "n": {
+      "pl": "Ogrzewanie",
+      "en": "Heating",
+      "uk": "Опалення"
+     },
+     "w": {
+      "pl": "miejskie, podłogowe",
+      "en": "district, underfloor",
+      "uk": "централізоване, тепла підлога"
+     }
+    },
+    {
+     "n": {
+      "pl": "Winda",
+      "en": "Lift",
+      "uk": "Ліфт"
+     },
+     "w": {
+      "pl": "jest",
+      "en": "yes",
+      "uk": "є"
+     }
+    },
+    {
+     "n": {
+      "pl": "Parkowanie",
+      "en": "Parking",
+      "uk": "Паркування"
+     },
+     "w": {
+      "pl": "miejsce w garażu, w cenie",
+      "en": "garage space, included",
+      "uk": "місце в гаражі, у ціні"
+     }
+    },
+    {
+     "n": {
+      "pl": "Piwnica",
+      "en": "Cellar",
+      "uk": "Підвал"
+     },
+     "w": {
+      "pl": "komórka lokatorska, w cenie",
+      "en": "storage unit, included",
+      "uk": "комора, у ціні"
+     }
+    },
+    {
+     "n": {
+      "pl": "Forma własności",
+      "en": "Ownership",
+      "uk": "Форма власності"
+     },
+     "w": {
+      "pl": "odrębna własność lokalu",
+      "en": "freehold of the flat",
+      "uk": "окрема власність на приміщення"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wydanie",
+      "en": "Handover",
+      "uk": "Передання"
+     },
+     "w": {
+      "pl": "w dniu umowy końcowej",
+      "en": "on the day of the final deed",
+      "uk": "у день остаточного договору"
+     }
+    },
+    {
+     "n": {
+      "pl": "Energia: EU / EK / EP",
+      "en": "Energy: EU / EK / EP",
+      "uk": "Енергія: EU / EK / EP"
+     },
+     "w": {
+      "pl": "32,1 / 58,6 / 54,2 kWh/(m²·rok)",
+      "en": "32.1 / 58.6 / 54.2 kWh/(m²·year)",
+      "uk": "32,1 / 58,6 / 54,2 кВт·год/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Emisja CO₂",
+      "en": "CO₂ emissions",
+      "uk": "Викиди CO₂"
+     },
+     "w": {
+      "pl": "0,019 t/(m²·rok)",
+      "en": "0.019 t/(m²·year)",
+      "uk": "0,019 т/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Udział OZE",
+      "en": "Renewable energy share",
+      "uk": "Частка ВДЕ"
+     },
+     "w": {
+      "pl": "12%",
+      "en": "12%",
+      "uk": "12%"
+     }
+    }
+   ],
+   "sprawdzone": [
+    {
+     "n": {
+      "pl": "Księga wieczysta",
+      "en": "Land and mortgage register",
+      "uk": "Земельно-іпотечна книга"
+     },
+     "w": {
+      "pl": "Księga lokalu założona, działy III i IV bez wpisów.",
+      "en": "The flat has its own register, sections III and IV are empty.",
+      "uk": "Книгу квартири заведено, розділи III і IV без записів."
+     }
+    },
+    {
+     "n": {
+      "pl": "Odbiór mieszkania",
+      "en": "Flat inspection",
+      "uk": "Приймання квартири"
+     },
+     "w": {
+      "pl": "Na odbiorze znaleźliśmy rysę na szybie drzwi tarasowych. Deweloper wymieni ją przed wydaniem kluczy, jest protokół.",
+      "en": "We found a scratch on the terrace door glass during the inspection. The developer will replace it before handing over the keys, as recorded in the report.",
+      "uk": "Під час приймання ми виявили подряпину на склі терасних дверей. Забудовник замінить його до передання ключів, є протокол."
+     },
+     "uwaga": true
+    },
+    {
+     "n": {
+      "pl": "Pozwolenie na użytkowanie",
+      "en": "Occupancy permit",
+      "uk": "Дозвіл на використання"
+     },
+     "w": {
+      "pl": "Budynek ma pozwolenie na użytkowanie.",
+      "en": "The building has an occupancy permit.",
+      "uk": "Будинок має дозвіл на використання."
+     }
+    },
+    {
+     "n": {
+      "pl": "Sprzedający",
+      "en": "Seller",
+      "uk": "Продавець"
+     },
+     "w": {
+      "pl": "Spółka z KRS, umowę podpisuje osoba z prawem do reprezentacji.",
+      "en": "A registered company, the agreement is signed by a person authorised to represent it.",
+      "uk": "Компанія з реєстру KRS, договір підписує особа з правом представництва."
+     }
+    },
+    {
+     "n": {
+      "pl": "Metraż",
+      "en": "Floor area",
+      "uk": "Площа"
+     },
+     "w": {
+      "pl": "58,60 m² w dokumentach i w naszym pomiarze.",
+      "en": "58.60 m² in the documents and in our own measurement.",
+      "uk": "58,60 м² у документах і за нашим вимірюванням."
+     }
+    }
+   ],
+   "zdjecia": [
+    {
+     "url": "taras-1.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Salon z kuchnią",
+      "en": "Living room with kitchen",
+      "uk": "Вітальня з кухнею"
+     }
+    },
+    {
+     "url": "taras-2.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Sypialnia",
+      "en": "Bedroom",
+      "uk": "Спальня"
+     }
+    },
+    {
+     "url": "taras-3.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Łazienka",
+      "en": "Bathroom",
+      "uk": "Ванна кімната"
+     }
+    },
+    {
+     "url": "taras-4.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Taras",
+      "en": "Terrace",
+      "uk": "Тераса"
+     }
+    },
+    {
+     "url": {
+      "pl": "taras-rzut-pl.webp",
+      "en": "taras-rzut-en.webp",
+      "uk": "taras-rzut-uk.webp"
+     },
+     "rzut": true,
+     "opis": {
+      "pl": "Rzut",
+      "en": "Floor plan",
+      "uk": "План"
+     }
+    }
+   ],
+   "cena_m2": 18089
+  },
+  {
+   "numer": "PRZYKŁAD-3",
+   "typ": "dom",
+   "tryb": "sprzedaz",
+   "tytul": "Dom z ogrodem, 5 pokoi, 147,34 m²",
+   "tytuly": {
+    "en": "House with a garden, 5 rooms, 147.34 m²",
+    "uk": "Будинок із садом, 5 кімнат, 147,34 м²"
+   },
+   "cena": 2150000,
+   "powierzchnia": 147.34,
+   "pokoje": 5,
+   "powierzchnia_dzialki": 640,
+   "rok_budowy": 2019,
+   "rynek_kod": "wtorny",
+   "miejscowosc": "Kraków",
+   "dzielnica": "Dębniki",
+   "ulica": "ul. Papierowych Żurawi 21",
+   "lat": 50.050299,
+   "lon": 19.918535,
+   "obrys": [
+    [
+     -4.6,
+     -5.27
+    ],
+    [
+     6.35,
+     -2.94
+    ],
+    [
+     4.6,
+     5.27
+    ],
+    [
+     -6.35,
+     2.94
+    ]
+   ],
+   "wysokosc": 7.5,
+   "opis": "Piętrowy dom z 2019 roku na działce o powierzchni 640 m². Na parterze jest salon z jadalnią i wyjściem do ogrodu, kuchnia z wyspą, gabinet oraz łazienka. Na piętrze są trzy sypialnie, druga łazienka i garderoba.\n\nDom ogrzewa pompa ciepła, a prąd dają panele na dachu o mocy 6,5 kWp. Okna mają trzy szyby, od południa dochodzą żaluzje fasadowe.\n\nOgród jest urządzony, z tarasem z desek oraz automatycznym podlewaniem. Na podjeździe mieszczą się dwa samochody.",
+   "opisy": {
+    "en": "A two-storey house built in 2019 on a plot of 640 m². The ground floor has a living and dining room opening onto the garden, a kitchen with an island, a study and a bathroom. Upstairs there are three bedrooms, a second bathroom and a walk-in wardrobe.\n\nA heat pump heats the house and 6.5 kWp of roof panels generate electricity. The windows are triple glazed, with external blinds on the south side.\n\nThe garden is landscaped, with a timber deck and automatic watering. The driveway fits two cars.",
+    "uk": "Двоповерховий будинок 2019 року на ділянці площею 640 м². На першому поверсі розташовані вітальня з їдальнею та виходом у сад, кухня з островом, кабінет і ванна кімната. На другому – три спальні, друга ванна кімната та гардеробна.\n\nБудинок опалює тепловий насос, а електроенергію дають панелі на даху потужністю 6,5 кВт. Вікна з потрійним склінням, з південного боку є зовнішні жалюзі.\n\nСад облаштовано, є дерев’яна тераса й автоматичний полив. На під’їзді вміщуються два автомобілі."
+   },
+   "szczegoly": [
+    {
+     "n": {
+      "pl": "Stan",
+      "en": "Condition",
+      "uk": "Стан"
+     },
+     "w": {
+      "pl": "do wprowadzenia",
+      "en": "ready to move into",
+      "uk": "готовий до заселення"
+     }
+    },
+    {
+     "n": {
+      "pl": "Kondygnacje",
+      "en": "Storeys",
+      "uk": "Поверхи"
+     },
+     "w": {
+      "pl": "parter i piętro",
+      "en": "ground and first floor",
+      "uk": "два поверхи"
+     }
+    },
+    {
+     "n": {
+      "pl": "Ogrzewanie",
+      "en": "Heating",
+      "uk": "Опалення"
+     },
+     "w": {
+      "pl": "pompa ciepła, podłogowe",
+      "en": "heat pump, underfloor",
+      "uk": "тепловий насос, тепла підлога"
+     }
+    },
+    {
+     "n": {
+      "pl": "Fotowoltaika",
+      "en": "Solar panels",
+      "uk": "Сонячні панелі"
+     },
+     "w": {
+      "pl": "6,5 kWp",
+      "en": "6.5 kWp",
+      "uk": "6,5 кВт"
+     }
+    },
+    {
+     "n": {
+      "pl": "Okna",
+      "en": "Windows",
+      "uk": "Вікна"
+     },
+     "w": {
+      "pl": "trzyszybowe",
+      "en": "triple glazed",
+      "uk": "з потрійним склінням"
+     }
+    },
+    {
+     "n": {
+      "pl": "Parkowanie",
+      "en": "Parking",
+      "uk": "Паркування"
+     },
+     "w": {
+      "pl": "dwa miejsca na podjeździe",
+      "en": "two spaces on the driveway",
+      "uk": "два місця на під’їзді"
+     }
+    },
+    {
+     "n": {
+      "pl": "Media",
+      "en": "Utilities",
+      "uk": "Комунікації"
+     },
+     "w": {
+      "pl": "prąd, woda, kanalizacja, światłowód",
+      "en": "electricity, water, sewerage, fibre",
+      "uk": "електрика, вода, каналізація, оптоволокно"
+     }
+    },
+    {
+     "n": {
+      "pl": "Forma własności",
+      "en": "Ownership",
+      "uk": "Форма власності"
+     },
+     "w": {
+      "pl": "własność budynku i gruntu",
+      "en": "freehold of the building and land",
+      "uk": "власність на будинок і землю"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wydanie",
+      "en": "Handover",
+      "uk": "Передання"
+     },
+     "w": {
+      "pl": "dwa miesiące po umowie końcowej",
+      "en": "two months after the final deed",
+      "uk": "через два місяці після остаточного договору"
+     }
+    },
+    {
+     "n": {
+      "pl": "Energia: EU / EK / EP",
+      "en": "Energy: EU / EK / EP",
+      "uk": "Енергія: EU / EK / EP"
+     },
+     "w": {
+      "pl": "41,3 / 24,8 / 48,6 kWh/(m²·rok)",
+      "en": "41.3 / 24.8 / 48.6 kWh/(m²·year)",
+      "uk": "41,3 / 24,8 / 48,6 кВт·год/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Emisja CO₂",
+      "en": "CO₂ emissions",
+      "uk": "Викиди CO₂"
+     },
+     "w": {
+      "pl": "0,014 t/(m²·rok)",
+      "en": "0.014 t/(m²·year)",
+      "uk": "0,014 т/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Udział OZE",
+      "en": "Renewable energy share",
+      "uk": "Частка ВДЕ"
+     },
+     "w": {
+      "pl": "68%",
+      "en": "68%",
+      "uk": "68%"
+     }
+    }
+   ],
+   "sprawdzone": [
+    {
+     "n": {
+      "pl": "Księga wieczysta",
+      "en": "Land and mortgage register",
+      "uk": "Земельно-іпотечна книга"
+     },
+     "w": {
+      "pl": "Dział IV bez hipoteki, brak wzmianek.",
+      "en": "Section IV shows no mortgage and there are no pending entries.",
+      "uk": "Розділ IV без іпотеки, позначок про подані заяви немає."
+     }
+    },
+    {
+     "n": {
+      "pl": "Służebność",
+      "en": "Easement",
+      "uk": "Сервітут"
+     },
+     "w": {
+      "pl": "W dziale III jest służebność dla operatora sieci energetycznej. Obejmuje pas o szerokości 1,5 m wzdłuż ogrodzenia.",
+      "en": "Section III shows an easement for the power grid operator. It covers a strip 1.5 m wide along the fence.",
+      "uk": "У розділі III є сервітут на користь оператора електромережі. Він охоплює смугу завширшки 1,5 м уздовж огорожі."
+     },
+     "uwaga": true
+    },
+    {
+     "n": {
+      "pl": "Zgodność z projektem",
+      "en": "Compliance with the design",
+      "uk": "Відповідність проєкту"
+     },
+     "w": {
+      "pl": "Dom zbudowano zgodnie z projektem, budowa jest formalnie zakończona.",
+      "en": "The house was built to the approved design and the works are formally completed.",
+      "uk": "Будинок зведено відповідно до проєкту, будівництво офіційно завершено."
+     }
+    },
+    {
+     "n": {
+      "pl": "Granice działki",
+      "en": "Plot boundaries",
+      "uk": "Межі ділянки"
+     },
+     "w": {
+      "pl": "Zgodne z ewidencją gruntów.",
+      "en": "Consistent with the land register map.",
+      "uk": "Відповідають земельному кадастру."
+     }
+    },
+    {
+     "n": {
+      "pl": "Dojazd",
+      "en": "Access",
+      "uk": "Під’їзд"
+     },
+     "w": {
+      "pl": "Własny zjazd z drogi publicznej.",
+      "en": "Private driveway from a public road.",
+      "uk": "Власний з’їзд із дороги загального користування."
+     }
+    },
+    {
+     "n": {
+      "pl": "Metraż",
+      "en": "Floor area",
+      "uk": "Площа"
+     },
+     "w": {
+      "pl": "147,34 m² w dokumentach i w naszym pomiarze.",
+      "en": "147.34 m² in the documents and in our own measurement.",
+      "uk": "147,34 м² у документах і за нашим вимірюванням."
+     }
+    }
+   ],
+   "zdjecia": [
+    {
+     "url": "dom-1.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Dom od strony ogrodu",
+      "en": "The house from the garden",
+      "uk": "Будинок з боку саду"
+     }
+    },
+    {
+     "url": "dom-2.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Salon z jadalnią",
+      "en": "Living and dining room",
+      "uk": "Вітальня з їдальнею"
+     }
+    },
+    {
+     "url": "dom-3.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Kuchnia z wyspą",
+      "en": "Kitchen with an island",
+      "uk": "Кухня з островом"
+     }
+    },
+    {
+     "url": "dom-4.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Sypialnia",
+      "en": "Bedroom",
+      "uk": "Спальня"
+     }
+    },
+    {
+     "url": {
+      "pl": "dom-parter-rzut-pl.webp",
+      "en": "dom-parter-rzut-en.webp",
+      "uk": "dom-parter-rzut-uk.webp"
+     },
+     "rzut": true,
+     "opis": {
+      "pl": "Rzut parteru",
+      "en": "Ground floor plan",
+      "uk": "План першого поверху"
+     }
+    },
+    {
+     "url": {
+      "pl": "dom-pietro-rzut-pl.webp",
+      "en": "dom-pietro-rzut-en.webp",
+      "uk": "dom-pietro-rzut-uk.webp"
+     },
+     "rzut": true,
+     "opis": {
+      "pl": "Rzut piętra",
+      "en": "First floor plan",
+      "uk": "План другого поверху"
+     }
+    }
+   ],
+   "cena_m2": 14592
+  },
+  {
+   "numer": "PRZYKŁAD-4",
+   "typ": "mieszkanie",
+   "tryb": "najem",
+   "tytul": "Kawalerka do wynajęcia, 31,65 m²",
+   "tytuly": {
+    "en": "Studio flat to let, 31.65 m²",
+    "uk": "Квартира-студія в оренду, 31,65 м²"
+   },
+   "czynsz": 2800,
+   "powierzchnia": 31.65,
+   "pokoje": 1,
+   "pietro": 3,
+   "liczba_pieter": 4,
+   "rok_budowy": 1962,
+   "oplaty_dodatkowe": 480,
+   "miejscowosc": "Kraków",
+   "dzielnica": "Krowodrza",
+   "ulica": "ul. Cichego Zegara 8",
+   "lat": 50.067561,
+   "lon": 19.924366,
+   "obrys": [
+    [
+     -19.47,
+     -3.48
+    ],
+    [
+     18.32,
+     -7.46
+    ],
+    [
+     19.47,
+     3.48
+    ],
+    [
+     -18.32,
+     7.46
+    ]
+   ],
+   "wysokosc": 15,
+   "opis": "Kawalerka na trzecim piętrze, odnowiona w 2025 roku. Pokój z aneksem kuchennym ma dwa okna, a część do spania oddziela regał. Jest miejsce na biurko przy oknie.\n\nMieszkanie jest umeblowane. Zostają łóżko, sofa, stół, biurko, szafa oraz sprzęt: lodówka, płyta, piekarnik, zmywarka i pralka.\n\nCzynsz najmu nie obejmuje opłat administracyjnych oraz prądu. Zwierzęta są mile widziane.",
+   "opisy": {
+    "en": "A third-floor studio renovated in 2025. The main room with a kitchenette has two windows and a shelving unit separates the sleeping area. There is space for a desk by the window.\n\nThe flat is furnished. The bed, sofa, table, desk, wardrobe and appliances stay: fridge, hob, oven, dishwasher and washing machine.\n\nThe rent does not include building charges or electricity. Pets are welcome.",
+    "uk": "Квартира-студія на четвертому поверсі, відремонтована 2025 року. Кімната з кухонною зоною має два вікна, а спальне місце відокремлює стелаж. Біля вікна є місце для письмового столу.\n\nКвартира мебльована. Залишаються ліжко, диван, стіл, письмовий стіл, шафа та техніка: холодильник, варильна поверхня, духовка, посудомийна й пральна машини.\n\nОрендна плата не включає комунальних платежів та електроенергії. З тваринами можна."
+   },
+   "szczegoly": [
+    {
+     "n": {
+      "pl": "Dostępne od",
+      "en": "Available from",
+      "uk": "Доступно з"
+     },
+     "w": {
+      "pl": "1 lutego 2027 r.",
+      "en": "1 February 2027",
+      "uk": "1 лютого 2027 р."
+     }
+    },
+    {
+     "n": {
+      "pl": "Kaucja",
+      "en": "Deposit",
+      "uk": "Застава"
+     },
+     "w": {
+      "pl": "2800 zł",
+      "en": "2,800 PLN",
+      "uk": "2800 злотих"
+     }
+    },
+    {
+     "n": {
+      "pl": "Umowa",
+      "en": "Agreement",
+      "uk": "Договір"
+     },
+     "w": {
+      "pl": "najem okazjonalny, minimum rok",
+      "en": "with a notarial statement by the tenant, at least one year",
+      "uk": "з нотаріальною заявою орендаря, щонайменше рік"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wyposażenie",
+      "en": "Furnishing",
+      "uk": "Оснащення"
+     },
+     "w": {
+      "pl": "umeblowane, ze sprzętem",
+      "en": "furnished, with appliances",
+      "uk": "з меблями та технікою"
+     }
+    },
+    {
+     "n": {
+      "pl": "Stan",
+      "en": "Condition",
+      "uk": "Стан"
+     },
+     "w": {
+      "pl": "po remoncie w 2025 r.",
+      "en": "renovated in 2025",
+      "uk": "після ремонту 2025 р."
+     }
+    },
+    {
+     "n": {
+      "pl": "Ogrzewanie",
+      "en": "Heating",
+      "uk": "Опалення"
+     },
+     "w": {
+      "pl": "miejskie",
+      "en": "district heating",
+      "uk": "централізоване"
+     }
+    },
+    {
+     "n": {
+      "pl": "Winda",
+      "en": "Lift",
+      "uk": "Ліфт"
+     },
+     "w": {
+      "pl": "brak",
+      "en": "no",
+      "uk": "немає"
+     }
+    },
+    {
+     "n": {
+      "pl": "Parkowanie",
+      "en": "Parking",
+      "uk": "Паркування"
+     },
+     "w": {
+      "pl": "ogólnodostępne przy budynku",
+      "en": "public, next to the building",
+      "uk": "загальнодоступне біля будинку"
+     }
+    },
+    {
+     "n": {
+      "pl": "Energia: EU / EK / EP",
+      "en": "Energy: EU / EK / EP",
+      "uk": "Енергія: EU / EK / EP"
+     },
+     "w": {
+      "pl": "88,2 / 121,5 / 108,3 kWh/(m²·rok)",
+      "en": "88.2 / 121.5 / 108.3 kWh/(m²·year)",
+      "uk": "88,2 / 121,5 / 108,3 кВт·год/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Emisja CO₂",
+      "en": "CO₂ emissions",
+      "uk": "Викиди CO₂"
+     },
+     "w": {
+      "pl": "0,041 t/(m²·rok)",
+      "en": "0.041 t/(m²·year)",
+      "uk": "0,041 т/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Udział OZE",
+      "en": "Renewable energy share",
+      "uk": "Частка ВДЕ"
+     },
+     "w": {
+      "pl": "0%",
+      "en": "0%",
+      "uk": "0%"
+     }
+    }
+   ],
+   "sprawdzone": [
+    {
+     "n": {
+      "pl": "Właściciel",
+      "en": "Owner",
+      "uk": "Власник"
+     },
+     "w": {
+      "pl": "Wynajmuje jedyny właściciel, potwierdza to księga wieczysta.",
+      "en": "Let by the sole owner, as confirmed by the land and mortgage register.",
+      "uk": "Здає єдиний власник, це підтверджує земельно-іпотечна книга."
+     }
+    },
+    {
+     "n": {
+      "pl": "Przeglądy instalacji",
+      "en": "Installation checks",
+      "uk": "Огляди інсталяцій"
+     },
+     "w": {
+      "pl": "Przegląd instalacji elektrycznej jest ważny do 2030 r. Przegląd wentylacji odbędzie się przed przekazaniem kluczy.",
+      "en": "The electrical check is valid until 2030. The ventilation check will take place before the keys are handed over.",
+      "uk": "Огляд електромережі дійсний до 2030 р. Огляд вентиляції відбудеться до передання ключів."
+     },
+     "uwaga": true
+    },
+    {
+     "n": {
+      "pl": "Opłaty we wspólnocie",
+      "en": "Residents' association charges",
+      "uk": "Платежі спільноті"
+     },
+     "w": {
+      "pl": "Brak zaległości, jest zaświadczenie.",
+      "en": "No arrears, certificate obtained.",
+      "uk": "Заборгованості немає, довідку отримано."
+     }
+    },
+    {
+     "n": {
+      "pl": "Osoby zameldowane",
+      "en": "Registered residents",
+      "uk": "Зареєстровані особи"
+     },
+     "w": {
+      "pl": "Nikt nie jest zameldowany.",
+      "en": "Nobody is registered at the address.",
+      "uk": "Ніхто не зареєстрований."
+     }
+    }
+   ],
+   "zdjecia": [
+    {
+     "url": "kawalerka-1.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Pokój z aneksem",
+      "en": "Main room with kitchenette",
+      "uk": "Кімната з кухонною зоною"
+     }
+    },
+    {
+     "url": "kawalerka-2.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Aneks kuchenny",
+      "en": "Kitchenette",
+      "uk": "Кухонна зона"
+     }
+    },
+    {
+     "url": "kawalerka-3.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Biurko przy oknie",
+      "en": "Desk by the window",
+      "uk": "Стіл біля вікна"
+     }
+    },
+    {
+     "url": "kawalerka-4.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Łazienka",
+      "en": "Bathroom",
+      "uk": "Ванна кімната"
+     }
+    },
+    {
+     "url": {
+      "pl": "kawalerka-rzut-pl.webp",
+      "en": "kawalerka-rzut-en.webp",
+      "uk": "kawalerka-rzut-uk.webp"
+     },
+     "rzut": true,
+     "opis": {
+      "pl": "Rzut",
+      "en": "Floor plan",
+      "uk": "План"
+     }
+    }
+   ]
+  },
+  {
+   "numer": "PRZYKŁAD-5",
+   "typ": "lokal_uzytkowy",
+   "tryb": "sprzedaz",
+   "tytul": "Lokal użytkowy na parterze, 76,38 m²",
+   "tytuly": {
+    "en": "Ground-floor commercial unit, 76.38 m²",
+    "uk": "Комерційне приміщення на першому поверсі, 76,38 м²"
+   },
+   "cena": 1390000,
+   "powierzchnia": 76.38,
+   "pietro": 0,
+   "liczba_pieter": 4,
+   "rok_budowy": 1911,
+   "oplaty_dodatkowe": 740,
+   "rynek_kod": "wtorny",
+   "miejscowosc": "Kraków",
+   "dzielnica": "Kazimierz",
+   "ulica": "ul. Siedmiu Kominów 3",
+   "lat": 50.048745,
+   "lon": 19.944225,
+   "obrys": [
+    [
+     -9.92,
+     -8.46
+    ],
+    [
+     11.87,
+     -5.4
+    ],
+    [
+     9.92,
+     8.46
+    ],
+    [
+     -11.87,
+     5.4
+    ]
+   ],
+   "wysokosc": 16,
+   "opis": "Lokal z dwiema witrynami oraz osobnym wejściem z ulicy. Sala ma 52,08 m², do tego dochodzą zaplecze z oknem na podwórze, magazyn i toaleta dla gości.\n\nPoprzednio działała tu kawiarnia. Zostają bar z kamiennym blatem, oświetlenie oraz przyłącza pod zmywarkę i ekspres. Kanał wentylacyjny wychodzi ponad dach.\n\nLokal jest pusty, klucze można odebrać w dniu umowy końcowej.",
+   "opisy": {
+    "en": "A unit with two shop windows and its own street entrance. The main room is 52.08 m², plus a back room with a courtyard window, a storeroom and a guest toilet.\n\nIt was previously a café. The bar with a stone top, the lighting and the connections for a dishwasher and coffee machine stay. The ventilation duct runs above the roof.\n\nThe unit is vacant and the keys can be collected on the day of the final deed.",
+    "uk": "Приміщення з двома вітринами та окремим входом з вулиці. Зал має 52,08 м², також є підсобне приміщення з вікном у двір, склад і туалет для гостей.\n\nРаніше тут працювала кав’ярня. Залишаються бар із кам’яною стільницею, освітлення та підключення для посудомийної й кавової машин. Вентиляційний канал виведено над дахом.\n\nПриміщення вільне, ключі можна отримати в день остаточного договору."
+   },
+   "szczegoly": [
+    {
+     "n": {
+      "pl": "Stan",
+      "en": "Condition",
+      "uk": "Стан"
+     },
+     "w": {
+      "pl": "gotowy do pracy",
+      "en": "ready for use",
+      "uk": "готове до роботи"
+     }
+    },
+    {
+     "n": {
+      "pl": "Witryny",
+      "en": "Shop windows",
+      "uk": "Вітрини"
+     },
+     "w": {
+      "pl": "dwie, od ulicy",
+      "en": "two, facing the street",
+      "uk": "дві, з боку вулиці"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wejście",
+      "en": "Entrance",
+      "uk": "Вхід"
+     },
+     "w": {
+      "pl": "osobne, bez schodów",
+      "en": "separate, step-free",
+      "uk": "окремий, без сходів"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wysokość pomieszczeń",
+      "en": "Ceiling height",
+      "uk": "Висота стель"
+     },
+     "w": {
+      "pl": "3,80 m",
+      "en": "3.80 m",
+      "uk": "3,80 м"
+     }
+    },
+    {
+     "n": {
+      "pl": "Moc przyłączeniowa",
+      "en": "Connected power",
+      "uk": "Підключена потужність"
+     },
+     "w": {
+      "pl": "25 kW",
+      "en": "25 kW",
+      "uk": "25 кВт"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wentylacja",
+      "en": "Ventilation",
+      "uk": "Вентиляція"
+     },
+     "w": {
+      "pl": "mechaniczna, kanał ponad dach",
+      "en": "mechanical, duct above the roof",
+      "uk": "механічна, канал над дахом"
+     }
+    },
+    {
+     "n": {
+      "pl": "Ogrzewanie",
+      "en": "Heating",
+      "uk": "Опалення"
+     },
+     "w": {
+      "pl": "miejskie",
+      "en": "district heating",
+      "uk": "централізоване"
+     }
+    },
+    {
+     "n": {
+      "pl": "Forma własności",
+      "en": "Ownership",
+      "uk": "Форма власності"
+     },
+     "w": {
+      "pl": "odrębna własność lokalu",
+      "en": "freehold of the unit",
+      "uk": "окрема власність на приміщення"
+     }
+    },
+    {
+     "n": {
+      "pl": "Wydanie",
+      "en": "Handover",
+      "uk": "Передання"
+     },
+     "w": {
+      "pl": "w dniu umowy końcowej",
+      "en": "on the day of the final deed",
+      "uk": "у день остаточного договору"
+     }
+    },
+    {
+     "n": {
+      "pl": "Energia: EU / EK / EP",
+      "en": "Energy: EU / EK / EP",
+      "uk": "Енергія: EU / EK / EP"
+     },
+     "w": {
+      "pl": "102,8 / 139,4 / 131,6 kWh/(m²·rok)",
+      "en": "102.8 / 139.4 / 131.6 kWh/(m²·year)",
+      "uk": "102,8 / 139,4 / 131,6 кВт·год/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Emisja CO₂",
+      "en": "CO₂ emissions",
+      "uk": "Викиди CO₂"
+     },
+     "w": {
+      "pl": "0,048 t/(m²·rok)",
+      "en": "0.048 t/(m²·year)",
+      "uk": "0,048 т/(м²·рік)"
+     }
+    },
+    {
+     "n": {
+      "pl": "Udział OZE",
+      "en": "Renewable energy share",
+      "uk": "Частка ВДЕ"
+     },
+     "w": {
+      "pl": "0%",
+      "en": "0%",
+      "uk": "0%"
+     }
+    }
+   ],
+   "sprawdzone": [
+    {
+     "n": {
+      "pl": "Księga wieczysta",
+      "en": "Land and mortgage register",
+      "uk": "Земельно-іпотечна книга"
+     },
+     "w": {
+      "pl": "Działy III i IV bez wpisów oraz bez wzmianek.",
+      "en": "Sections III and IV are empty, with no pending entries.",
+      "uk": "Розділи III і IV без записів і без позначок про подані заяви."
+     }
+    },
+    {
+     "n": {
+      "pl": "Zgoda wspólnoty",
+      "en": "Association's consent",
+      "uk": "Згода спільноти"
+     },
+     "w": {
+      "pl": "Wspólnota zgadza się na kawiarnię. Ogródek przed lokalem wymaga osobnej uchwały.",
+      "en": "The association consents to a café. An outdoor seating area requires a separate resolution.",
+      "uk": "Спільнота погоджується на кав’ярню. Літній майданчик потребує окремого рішення."
+     },
+     "uwaga": true
+    },
+    {
+     "n": {
+      "pl": "Przeznaczenie",
+      "en": "Permitted use",
+      "uk": "Призначення"
+     },
+     "w": {
+      "pl": "Lokal niemieszkalny, tak stoi w księdze i w dokumentach budynku.",
+      "en": "Non-residential, as stated in the register and the building documents.",
+      "uk": "Нежитлове приміщення, так зазначено в книзі та документах будинку."
+     }
+    },
+    {
+     "n": {
+      "pl": "Umowy najmu",
+      "en": "Leases",
+      "uk": "Договори оренди"
+     },
+     "w": {
+      "pl": "Brak najemców i umów na przyszłość.",
+      "en": "No tenants and no future leases.",
+      "uk": "Орендарів і майбутніх договорів немає."
+     }
+    },
+    {
+     "n": {
+      "pl": "Opłaty we wspólnocie",
+      "en": "Residents' association charges",
+      "uk": "Платежі спільноті"
+     },
+     "w": {
+      "pl": "Brak zaległości, jest zaświadczenie.",
+      "en": "No arrears, certificate obtained.",
+      "uk": "Заборгованості немає, довідку отримано."
+     }
+    }
+   ],
+   "zdjecia": [
+    {
+     "url": "lokal-1.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Sala z barem",
+      "en": "Main room with the bar",
+      "uk": "Зал із баром"
+     }
+    },
+    {
+     "url": "lokal-2.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Witryna i stoliki",
+      "en": "Shop window and tables",
+      "uk": "Вітрина та столики"
+     }
+    },
+    {
+     "url": "lokal-3.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Zaplecze",
+      "en": "Back room",
+      "uk": "Підсобне приміщення"
+     }
+    },
+    {
+     "url": "lokal-4.webp",
+     "ai": true,
+     "opis": {
+      "pl": "Wejście od ulicy",
+      "en": "Street entrance",
+      "uk": "Вхід з вулиці"
+     }
+    },
+    {
+     "url": {
+      "pl": "lokal-rzut-pl.webp",
+      "en": "lokal-rzut-en.webp",
+      "uk": "lokal-rzut-uk.webp"
+     },
+     "rzut": true,
+     "opis": {
+      "pl": "Rzut",
+      "en": "Floor plan",
+      "uk": "План"
+     }
+    }
+   ],
+   "cena_m2": 18198
+  }
+ ]
+}

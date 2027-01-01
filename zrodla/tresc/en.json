@@ -449,7 +449,6 @@
     "dzielnica_link": "What we check in this area",
     "miejsce_opis": "The gold line marks the boundary.",
     "zobacz_oferte": "See the listing",
-    "przyklad": "Example, not a listing",
     "blad": "The three-dimensional map does not work in this browser. The descriptions under the buttons are still available.",
     "zrodla_przycisk": "Data sources",
     "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution). Building shapes are simplified."
@@ -1175,8 +1174,14 @@
     "blad_email": "The e-mail address doesn’t look right. Please check it.",
     "mapa_dokladna": "The map shows the exact building.",
     "na_mapie": "Show on the 3D map",
-    "przyklad_tytul": "Sample listings",
-    "przyklad_opis": "Three invented properties on the Błonia meadow. They only show how the map will work."
+    "opis": "Description",
+    "sprawdzone": "What we checked before publishing",
+    "szczegoly": "Details",
+    "do_zalatwienia": "Needs attention",
+    "poprzednie": "Previous photo",
+    "nastepne": "Next photo",
+    "powieksz": "Enlarge photo",
+    "pomniejsz": "Close enlarged view"
   },
   "podstrony": {
     "poradnik": "Guide",

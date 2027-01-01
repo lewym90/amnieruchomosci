@@ -53,11 +53,11 @@ for i, j in chce:
     for n in (f"{i}_{j}.bin", f"w_{i}_{j}.bin"):
         if (D / n).exists():
             pliki[n] = b64(D / n)
-for n in ("teren.bin", "przeglad.bin", "swiatla.webp", "miejsca.json", "obrysy.json", "przyklady.json"):
+for n in ("teren.bin", "przeglad.bin", "swiatla.webp", "miejsca.json", "obrysy.json"):
     pliki[n] = b64(D / n)
 pliki["indeks.json"] = base64.b64encode(json.dumps(idx, separators=(",", ":")).encode()).decode()
 pliki["przykladowy-raport-weryfikacyjny.pdf"] = b64(S / "dokumenty/przykladowy-raport-weryfikacyjny.pdf")
-for p in (S / "dzielnice").glob("*.webp"):
+for p in [*(S / "dzielnice").glob("*.webp"), *(S / "przyklady").glob("**/*.*")]:
     pliki[p.name] = b64(p)
 
 
@@ -81,7 +81,7 @@ html = re.sub(r'<script src="[^"]*strona\.js[^"]*" defer></script>', "@@SKRYPT@@
 html = obrazki(html)
 DOD = """
 <style>#pp{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;gap:8px;align-items:center;background:rgba(14,14,16,.94);border:1px solid rgba(198,161,91,.5);padding:8px 8px 8px 14px;font-size:.82rem;color:#CFC9BE}#pp button{min-height:40px;padding:0 12px;background:none;border:1px solid rgba(237,232,223,.25);color:#EDE8DF;cursor:pointer;font-size:.82rem}@media(max-width:900px){#pp{top:calc(82px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:8px;padding:4px}#pp span{display:none}}body.mapa-pelna #pp{display:none}#main2 .rv{opacity:1;transform:none}</style>
-<div id="pp"><span>Podgląd, nic nie jest opublikowane</span><button type="button" id="pp-of">Pokaż przykładowe oferty</button></div>
+<div id="pp"><span>Podgląd, nic nie jest opublikowane</span></div>
 <script type="application/json" id="pp-pliki">@@PLIKI@@</script>
 <script type="application/json" id="pp-strony">@@STRONY@@</script>
 <script type="application/json" id="pp-kod">@@KOD@@</script>
@@ -97,7 +97,7 @@ DOD = """
   var W0 = window.Worker; window.Worker = function(u){ var w = new W0(u); w.addEventListener("message", function(e){ if (!e.data || !e.data._plik) return; e.stopImmediatePropagation(); var b = BB[e.data._plik], k = b ? b.slice().buffer : null; w.postMessage({ _dane: 1, nr: e.data.nr, k: k }, k ? [k] : []); }); return w; };
   var prac = "const CZEKA={};let NR=0;self.addEventListener('message',e=>{if(!e.data||!e.data._dane)return;e.stopImmediatePropagation();const f=CZEKA[e.data.nr];delete CZEKA[e.data.nr];f(e.data.k?new Response(e.data.k):new Response('',{status:404}))});self.fetch=u=>new Promise(f=>{CZEKA[++NR]=f;self.postMessage({_plik:String(u).split('/').pop(),nr:NR})});" + KOD.pracownik;
   var d = document.getElementById("dane-strony"), D = JSON.parse(d.textContent);
-  D.mapa = { skrypt: URL.createObjectURL(new Blob([KOD.silnik], { type: "text/javascript" })), pracownik: URL.createObjectURL(new Blob([prac], { type: "text/javascript" })), dane: "dane/" }; D.program.oferty = "brak/oferty-brak.json"; d.textContent = JSON.stringify(D);
+  D.mapa = { skrypt: URL.createObjectURL(new Blob([KOD.silnik], { type: "text/javascript" })), pracownik: URL.createObjectURL(new Blob([prac], { type: "text/javascript" })), dane: "dane/" }; D.program.oferty = "brak/oferty-brak.json"; if (BB["oferty.json"]) BB["oferty.json"] = new TextEncoder().encode(new TextDecoder().decode(BB["oferty.json"]).replace(/"([\\w-]+\\.webp)"/g, function(m, n){ return JSON.stringify(U[n]); })); d.textContent = JSON.stringify(D);
   var ST = JSON.parse(document.getElementById("pp-strony").textContent), B = "/amnieruchomosci/", dom = document.getElementById("main"), inna = document.createElement("main"); inna.id = "main2"; inna.hidden = true; dom.after(inna); var gdzie = 0;
   var wypelnij = function(e){ [].forEach.call(e.querySelectorAll("[data-plik]"), function(i){ var n = i.dataset.plik; if (innerWidth < 760 && U[n.replace(".webp", "-m.webp")]) n = n.replace(".webp", "-m.webp"); i.src = U[n]; }); };
   function strona(a){ if (!dom.hidden) gdzie = scrollY; inna.innerHTML = ST[a]; wypelnij(inna); [].forEach.call(inna.querySelectorAll(".steps"), function(s){ s.style.setProperty("--p", 1); [].forEach.call(s.children, function(l){ l.classList.add("on"); }); }); [].forEach.call(inna.querySelectorAll(".toc li"), function(l){ l.classList.add("in"); }); [].forEach.call(inna.querySelectorAll(".toc-more"), function(b){ b.addEventListener("click", function(){ b.closest(".sheet").classList.toggle("exp"); }); }); inna.hidden = false; dom.hidden = true; document.body.classList.add("podstrona"); scrollTo({ top: 0, behavior: "instant" }); }
@@ -112,7 +112,6 @@ DOD = """
     if (p.indexOf(B) !== 0) return; e.preventDefault(); e.stopPropagation(); var m = document.querySelector("#menu.open"); if (m) document.getElementById("burger").click();
     if (ST[p]) { strona(p); if (k){ var c2 = inna.querySelector(k); if (c2) c2.scrollIntoView(); } } else if (p === B) glowna(k || "#top"); else alert("W podglądzie jest tylko wersja polska. Angielska i ukraińska są gotowe.");
   }, true);
-  document.getElementById("pp-of").addEventListener("click", function(){ if (dom.hidden) glowna(""); window.AM.przyklady(); this.remove(); document.getElementById("mapa").scrollIntoView(); if (!document.querySelector("#pp button")) document.getElementById("pp").remove(); });
 })();
 </script>
 <script>@@JS@@</script>

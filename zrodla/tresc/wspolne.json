@@ -13,6 +13,10 @@
     "_opis": "wlaczona: false = strona bez mapy 3D, wracają sekcje Kraków, Obszar działania i zwykła lista ofert (docs/MAPA-3D.md)",
     "wlaczona": true
   },
+  "oferty_przykladowe": {
+    "_opis": "Zmyślone oferty do obejrzenia strony. false albo usunięcie folderu zrodla/przyklady i python zbuduj.py = znikają w całości. Znikają też same, gdy program biura poda pierwszą prawdziwą ofertę",
+    "wlaczone": true
+  },
   "podstrony": {
     "_opis": "false = gotowe, ale schowane do startu biura: nie powstają strony ani odnośniki do nich. Włączenie: true i python zbuduj.py",
     "poradniki": false,

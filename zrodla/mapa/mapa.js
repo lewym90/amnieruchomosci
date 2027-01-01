@@ -317,12 +317,20 @@ export class Mapa {
     for (const k of this.kafle.values()) { if (!k.mb) continue; const d = Math.hypot((k.i + .5) * S - oko.x, (k.j + .5) * S + oko.z), u = d < 3400 ? 1 : d < 5200 ? .62 : d < 8000 ? .34 : .18, n = Math.max(1, Math.floor(k.nb * u)); k.mb.geometry.setDrawRange(0, k.start[n]); k.mb.visible = c.d < 26000; k.mk.visible = d < c.d * 1.5 + 2200 && c.d < 7000; if (k.mk.visible) k.mk.geometry.setDrawRange(0, k.startK[n]); }
     if (this.kur) { const q = this.o.ruch ? ogr((this.czas - this.kurOd) / 1.6, 0, 1) : 1; this.m.kurtyna.uniforms.uMoc.value = gladko(q); this.m.kurtyna.uniforms.uWysK.value = ogr(c.d * .055, 40, 900) * gladko(q); }
     this.lRz.visible = c.d > 9000; this.lGran.visible = c.d > 4500; this.m.gran.uniforms.uKolor.value.w = ogr((c.d - 4500) / 9000, 0, .6);
-    for (const o of this.oferty) { const h = o.wlasna ? this.wys(o.x, o.y) : (o.grunt != null && o.kafel ? o.grunt : this.wysD(o.x, o.y)); o.z = h; if (o.wlasna) o.bryla.position.y = this.wysD(o.x, o.y); const s = o.slup; s.visible = this.pokazOferty; if (o.bryla) o.bryla.visible = this.pokazOferty; const sk = Math.hypot(o.x - oko.x, h - oko.y, -o.y - oko.z); s.position.set(o.x, h, -o.y); s.scale.set(Math.max(2.2, sk * .0042), o.szczyt + Math.max(26, sk * .075), 1); s.updateMatrixWorld(); }
+    for (const o of this.oferty) { const h = o.wlasna ? this.wys(o.x, o.y) : (o.grunt != null && o.kafel ? o.grunt : this.wysD(o.x, o.y)); o.z = h; if (o.wlasna) o.bryla.position.y = this.wysD(o.x, o.y); const s = o.slup; s.visible = this.pokazOferty; if (o.bryla) o.bryla.visible = this.pokazOferty; const sk = Math.hypot(o.x - oko.x, h - oko.y, -o.y - oko.z); s.position.set(o.x, h, -o.y); o.baza = o.szczyt + Math.max(26, sk * .075); s.scale.set(Math.max(2.2, sk * .0042), o.baza * (o.dl || 1), 1); s.updateMatrixWorld(); }
     this.r.render(this.sc, this.kam); this.napisy(); this.o.naRuch && this.o.naRuch(c);
   }
   napisy() {
     const c = this.c, w = this.w, h = this.h, V = new Vector3(), zaj = this.strefy ? this.strefy.slice() : []; const rz = (x, y, z) => { V.set(x, z, -y).project(this.kam); return V.z < 1 && Math.abs(V.x) < 1.05 && Math.abs(V.y) < 1.05 ? [(V.x + 1) / 2 * w, (1 - V.y) / 2 * h] : null; };
-    for (const o of this.oferty) { const s = o.slup.scale.y, p = this.pokazOferty && rz(o.x, o.y, o.z + s * .86); const kry = p && this.strefy && this.strefy.some(b => p[0] > b[0] - 30 && p[0] < b[2] + 30 && p[1] > b[1] && p[1] < b[3] + 40); o.el.style.display = p && !kry ? "" : "none"; if (kry) continue; if (p) { const sz = o.sz || (o.sz = o.el.offsetWidth); o.el.style.transform = `translate(-50%,-100%) translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; o.el.style.zIndex = Math.round(p[1]) + 10; zaj.push([p[0] - sz / 2 - 6, p[1] - 44, p[0] + sz / 2 + 6, p[1] + 4]); } }
+    /* ceny: bliższa stoi niżej, a gdy dwie na siebie wchodzą, dalsza dostaje dłuższy promień i staje nad nią */
+    const ceny = this.oferty.map(o => [o, this.pokazOferty && o.baza && rz(o.x, o.y, o.z + o.baza * .86)]).sort((a, b) => (b[1] ? b[1][1] : 0) - (a[1] ? a[1][1] : 0)), pola = [];
+    for (const [o, p] of ceny) {
+      let dl = 1; const kry = p && this.strefy && this.strefy.some(b => p[0] > b[0] - 30 && p[0] < b[2] + 30 && p[1] > b[1] && p[1] < b[3] + 40); o.el.style.display = p && !kry ? "" : "none";
+      if (p && !kry) { const sz = o.sz || (o.sz = o.el.offsetWidth), y0 = p[1]; for (let k = 0; k < 6; k++) { const b = pola.find(b => p[0] - sz / 2 < b[2] && p[0] + sz / 2 > b[0] && p[1] - 44 < b[3] && p[1] > b[1]); if (!b) break; p[1] = b[1] - 1; }
+        if (p[1] < y0) { const q = rz(o.x, o.y, o.z); if (q) dl = Math.min(4, 1 + (y0 - p[1]) / Math.max(8, q[1] - y0) * .9); }
+        pola.push([p[0] - sz / 2 - 6, p[1] - 40, p[0] + sz / 2 + 6, p[1]]); o.el.style.transform = `translate(-50%,-100%) translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; o.el.style.zIndex = Math.round(y0) + 10; zaj.push([p[0] - sz / 2 - 6, p[1] - 44, p[0] + sz / 2 + 6, y0 + 4]); }
+      if (Math.abs((o.dl || 1) - dl) > .02) { o.dl = dl; this.brudne = true; }
+    }
     const kol = a => zaj.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
     for (const m of this.miejsca) { // r: 0 miasto, 1 miasteczko, 2 dzielnica, 3 gmina, 4 punkt
       let t = m.r === 0 ? c.d > 15000 : m.r === 1 ? c.d > 2200 : m.r === 2 ? c.d > 1500 && c.d < 15500 : m.r === 3 ? c.d > 2200 && c.d < (this.maly ? 26000 : 46000) : c.d < 6500; let p = null;

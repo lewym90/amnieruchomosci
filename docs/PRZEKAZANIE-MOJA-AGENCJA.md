@@ -192,7 +192,7 @@ Oferty nie mają osobnego ekranu w panelu strony. Zarządza się nimi tam, gdzie
 |---|---|
 | `GET /`, `/en/`, `/uk/` | `strona/glowna.html` z kontekstem jak w `zbuduj.py` |
 | `GET /oferty/<numer>-<slug>/` (+ `/en/…`, `/uk/…`) | **nowa** podstrona oferty: treść renderowana na serwerze, JSON-LD, OG z pierwszym zdjęciem. Przy tej okazji wydzielić z `glowna.html` szablon `baza.html` z blokami. Okno oferty na stronie głównej zostaje i dostaje link do podstrony. |
-| `GET /publiczne/oferty.json` | istnieje; dodać pola: `lat`, `lon` (dokładny budynek), opcjonalnie `obrys` i `wysokosc` (mapa 3D, opis w `MAPA-3D.md`), `rynek_kod` (`pierwotny`/`wtorny`), `slug`, `url` (słownik pl/en/uk), opcjonalnie `tytuly` i `opisy` (słowniki pl/en/uk). JS już je obsługuje; bez nich pokazuje polski opis z adnotacją. |
+| `GET /publiczne/oferty.json` | istnieje; dodać pola: `lat`, `lon` (dokładny budynek), opcjonalnie `obrys` i `wysokosc` (mapa 3D, opis w `MAPA-3D.md`), `rynek_kod` (`pierwotny`/`wtorny`), `slug`, `url` (słownik pl/en/uk), opcjonalnie `tytuly` i `opisy` (słowniki pl/en/uk). Okno oferty pokaże też, gdy są: `dzielnica`, `szczegoly` i `sprawdzone` (listy `{n, w}`, w `sprawdzone` także `uwaga: true` przy sprawie do załatwienia), `zdjecia[].opis` i `zdjecia[].rzut` (plan bez przycinania). Napis może być zwykły albo słownikiem pl/en/uk. Wzór: `zrodla/przyklady/oferty.json`. JS już je obsługuje; bez nich pokazuje polski opis z adnotacją. |
 | `POST /publiczne/zapytanie/` | **nowy**, kontrakt w sekcji 7 |
 | `GET /manifest.webmanifest` | JSON jak w `zbuduj.py` |
 | `GET /sw.js` | szablon `strona/sw.js` (musi być w katalogu głównym, inaczej nie obejmie strony) |

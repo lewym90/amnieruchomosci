@@ -37,8 +37,14 @@ Oferta z programu biura trafia na mapę, gdy ma współrzędne (kontrakt w `PRZE
 Mapa pokazuje dokładny budynek (decyzja z 31.12.2026). Umowa pośrednictwa powinna zawierać zgodę właściciela
 na podanie dokładnego położenia. Oferta bez `lat` i `lon` jest tylko na liście.
 
-Podgląd na zmyślonych ofertach: adres strony z dopiskiem `?przyklad` (np. `/?przyklad#mapa`). Dane:
-`mapa/dane/przyklady.json`, wszystkie na pustych Błoniach. Zwykły adres nigdy ich nie pokazuje.
+## Oferty przykładowe (zmyślone) i jak je usunąć
+
+Pięć zmyślonych ofert leży w całości w folderze `zrodla/przyklady/` (`oferty.json` i `zdjecia/`). Budynki stoją
+na miejskich placach i łąkach, gdzie naprawdę nic nie ma, a ulice nie istnieją, więc nie trafiają na niczyją nieruchomość.
+
+Usunięcie: `zrodla/tresc/wspolne.json` → `"oferty_przykladowe": {"wlaczone": false}` i `python zbuduj.py`.
+Na stałe: skasować folder `zrodla/przyklady/` i zbudować stronę. Nic więcej nie zostaje.
+Znikają też same, gdy program biura poda pierwszą prawdziwą ofertę.
 
 ## Źródła danych
 

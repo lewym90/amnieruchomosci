@@ -25,7 +25,7 @@
           {% endfor %}<small>{{ w3.zrodlo|tekst:pola }} {{ t.mapa.uwaga|tekst:pola }}</small>
         </div>
         {% endfor %}<div class="mapa-opis" data-opis="miejsce"><h3></h3><p>{{ t.mapa.miejsce_opis }}</p><a class="more" href="#" hidden>{{ t.mapa.dzielnica_link }}</a></div>
-        <div class="mapa-opis mapa-of" data-opis="oferta" data-zobacz="{{ t.mapa.zobacz_oferte }}" data-przyklad="{{ t.mapa.przyklad }}"></div>
+        <div class="mapa-opis mapa-of" data-opis="oferta" data-zobacz="{{ t.mapa.zobacz_oferte }}"></div>
       </div>
       <div class="mapa-pasek" role="group" aria-label="{{ t.mapa.przyciski.grupa }}">
         <button type="button" data-warstwa="oferty" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.6V19.500h12V9.6M10 19.500v-5.500h4v5.500"/></svg><span>{{ t.mapa.przyciski.oferty }}</span></button>
