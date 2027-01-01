@@ -8,8 +8,8 @@ i bez opłat. Wszystkie pliki leżą na serwerze strony.
 
 W `zrodla/tresc/wspolne.json` ustawić `"mapa": {"wlaczona": false}` i uruchomić `python zbuduj.py`.
 Wracają wtedy sekcje: zwykła lista ofert, „Kraków i okolice” z sześcioma kartami i „Obszar działania”.
-Nic się nie kasuje: `true` włącza mapę z powrotem. Cała strona sprzed mapy jest pod znacznikiem git
-`wersja-bez-mapy` (gałąź).
+Nic się nie kasuje: `true` włącza mapę z powrotem. Cała strona sprzed mapy jest w gałęzi
+`wersja-bez-mapy`.
 
 Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo `false` (tylko bez mapy).
 
