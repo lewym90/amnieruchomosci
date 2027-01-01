@@ -268,6 +268,8 @@ def main():
     if cel_static.exists():
         shutil.rmtree(cel_static)
     shutil.copytree(ZRODLA / "statyczne", cel_static)
+    if not w["podstrony"]["dzielnice"]:
+        shutil.rmtree(cel_static / "strona/dzielnice", ignore_errors=True)
     for k in ("uslugi", "poradniki", "obszar", "en", "uk"):
         shutil.rmtree(KATALOG / k, ignore_errors=True)
 
@@ -312,8 +314,8 @@ def main():
             },
             "raport": {"wiecej": t["raport"]["przycisk_wiecej"], "zwin": t["raport"]["przycisk_zwin"]},
         }
-        poradniki = wczytaj_poradniki(t, j["href"]) if pl else []
-        dzielnice = wczytaj_dzielnice(t, j["href"], static, poradniki) if pl else []
+        poradniki = wczytaj_poradniki(t, j["href"]) if pl and w["podstrony"]["poradniki"] else []
+        dzielnice = wczytaj_dzielnice(t, j["href"], static, poradniki) if pl and w["podstrony"]["dzielnice"] else []
         uslugi = [dict(u, adres=f"{j['href']}uslugi/{u['slug']}/") for u in t["uslugi"]["lista"]]
         wspolny = {
             "jezyk": j["kod"],

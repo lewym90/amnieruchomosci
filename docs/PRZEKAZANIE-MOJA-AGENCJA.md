@@ -23,7 +23,7 @@ panel „Strona www”. Stan na 24.11.2026, zmiany z 31.12.2026 w sekcji 0a.
 
 - **Mapa 3D** z ofertami i warstwami zaraz po wstępie (`docs/MAPA-3D.md`). Wyłącznik: `wspolne.json` → `mapa.wlaczona`.
   Pozycje `uklad` mogą mieć `gdy_mapa`: `true` (tylko z mapą) albo `false` (tylko bez mapy).
-- **Podstrony**: `uslugi/<slug>/` (pl, en, uk), `poradniki/`, `poradniki/<slug>/`, `obszar/`, `obszar/<slug>/` (pl).
+- **Podstrony**: `uslugi/<slug>/` (pl, en, uk), `poradniki/`, `poradniki/<slug>/`, `obszar/`, `obszar/<slug>/` (pl). Poradniki i dzielnice są schowane do startu biura (`podstrony` w `zrodla/tresc/wspolne.json`).
   Szablony w `szablony/strona/podstrony/`, wspólny szkielet `baza.html`. Adresy te same co w programie.
 - **Dzielnice**: `zrodla/dzielnice/pl.json` (opisy i liczby z map) → `obszar.opisy` i karty miejsca w programie.
 - **Treść** zrównana z wersją sprawdzoną w programie: „zestawienie cen”, jedno wynagrodzenie przy sprawach trudnych,

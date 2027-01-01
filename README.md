@@ -4,6 +4,7 @@ Strona biura nieruchomości (Kraków i okolice) w trzech językach: polskim, ang
 
 - Treść: `zrodla/tresc/*.json` (jeden plik na język, dane firmy i układ w `wspolne.json`).
 - Poradniki: `zrodla/poradniki/pl/*.md`, dzielnice: `zrodla/dzielnice/pl.json`.
+- Poradniki i strony dzielnic są gotowe, ale schowane do startu biura: przełączniki `podstrony` w `zrodla/tresc/wspolne.json`.
 - Mapa 3D: [docs/MAPA-3D.md](docs/MAPA-3D.md), wyłącznik w `wspolne.json` → `mapa.wlaczona`.
 - Wygląd: szablony Django w `zrodla/szablony/`, CSS, JS, zdjęcia i czcionki w `zrodla/statyczne/`.
 - Budowanie: `pip install -r zrodla/requirements.txt`, potem `python zbuduj.py`.
