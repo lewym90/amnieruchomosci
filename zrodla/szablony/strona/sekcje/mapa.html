@@ -5,9 +5,11 @@
       <div class="mapa-ster" role="group" aria-label="{{ t.mapa.ster.grupa }}">
         <button type="button" data-ster="przybliz" aria-label="{{ t.mapa.ster.przybliz }}" title="{{ t.mapa.ster.przybliz }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <button type="button" data-ster="oddal" aria-label="{{ t.mapa.ster.oddal }}" title="{{ t.mapa.ster.oddal }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-ster="gora" class="tryb" aria-label="2D, {{ t.mapa.ster.gora }}" title="{{ t.mapa.ster.gora }}" data-gora="{{ t.mapa.ster.gora }}" data-trzy="{{ t.mapa.ster.trzy_d }}">2D</button>
         <button type="button" data-ster="start" aria-label="{{ t.mapa.ster.start }}" title="{{ t.mapa.ster.start }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/></svg></button>
         <button type="button" data-ster="pelny" aria-label="{{ t.mapa.ster.pelny }}" title="{{ t.mapa.ster.pelny }}" data-tak="{{ t.mapa.ster.zamknij_pelny }}" data-nie="{{ t.mapa.ster.pelny }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ot" d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/><path class="zm" d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></svg></button>
       </div>
+      <ul class="legenda mapa-leg" id="mapa-leg" aria-hidden="true"></ul>
       <p class="mapa-podp" id="mapa-podp" aria-hidden="true" data-mysz="{{ t.mapa.podpowiedz_mysz }}" data-palec="{{ t.mapa.podpowiedz_palec }}"></p>
     </div>
     <div class="mapa-glowa wrap">
@@ -24,6 +26,7 @@
           {% endfor %}<small>{{ w3.zrodlo|tekst:pola }} {{ t.mapa.uwaga|tekst:pola }}</small>
         </div>
         {% endfor %}<div class="mapa-opis" data-opis="miejsce"><h3></h3><p>{{ t.mapa.miejsce_opis }}</p><a class="more" href="#" hidden>{{ t.mapa.dzielnica_link }}</a></div>
+        <div class="mapa-opis mapa-pkt" data-opis="punkt"><h3>{{ t.mapa.punkt.tytul }}</h3><dl></dl><p class="stan"></p><div class="pkt-dol"><button type="button" class="btn ghost" data-ster="do-punktu">{{ t.mapa.punkt.przybliz }}</button><small>{{ t.mapa.uwaga|tekst:pola }}</small></div></div>
         <div class="mapa-opis mapa-of" data-opis="oferta" data-zobacz="{{ t.mapa.zobacz_oferte }}"></div>
       </div>
       <div class="mapa-pasek" role="group" aria-label="{{ t.mapa.przyciski.grupa }}">
@@ -31,6 +34,8 @@
         <button type="button" data-warstwa="zabytki" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500L12 4.500l8 5M5.500 9.500h13M7 9.500V17M10.300 9.500V17M13.700 9.500V17M17 9.500V17M5.500 17h13M4.500 19.500h15"/></svg><span>{{ t.mapa.przyciski.zabytki }}</span></button>
         <button type="button" data-warstwa="powodz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 13c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 17.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1"/></svg><span>{{ t.mapa.przyciski.powodz }}</span></button>
         <button type="button" data-warstwa="lotnisko" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.9 0 1.400.9 1.400 2.300v3.700l7.100 4.300v1.900l-7.100-2.200v3.900l2.200 1.600v1.500L12 19.500l-3.600 1V19l2.200-1.600v-3.900l-7.100 2.200v-1.900l7.100-4.300V5.800c0-1.400.5-2.300 1.400-2.300z"/></svg><span>{{ t.mapa.przyciski.lotnisko }}</span></button>
+        <button type="button" data-warstwa="grunt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h5.500l3 4.500 2.500 1.500 2 4 4 1.500"/><path d="M3.500 19.500h17"/><path d="M7 9.500l3 4.500M5 13l2.500 3.500M12.500 14.500l1.500 2"/></svg><span>{{ t.mapa.przyciski.grunt }}</span></button>
+        <button type="button" data-warstwa="linie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 20.500l2.500-17h2l2.500 17M9.300 15l5.900-4.500M14.700 15L8.800 10.500M4.500 10.500h15M6.500 6.500h11M4.500 10.500v2M19.500 10.500v2"/></svg><span>{{ t.mapa.przyciski.linie }}</span></button>
         <button type="button" data-warstwa="miejsca" aria-expanded="false" aria-controls="obszar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-6.500-5.700-6.500-10.500a6.500 6.500 0 0 1 13 0c0 4.800-6.500 10.500-6.500 10.500z"/><circle cx="12" cy="10" r="2.300"/></svg><span>{{ t.mapa.przyciski.miejsca }}</span></button>
       </div>
     </div>

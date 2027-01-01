@@ -295,13 +295,15 @@
   },
   "mapa": {
     "aria": "Three-dimensional map of Kraków and the surrounding area",
-    "lede": "A three-dimensional model of Kraków and four counties. Each button shows one thing we check before you sign an agreement.",
+    "lede": "A three-dimensional model of Kraków and four counties. Each button shows one thing we check before you sign an agreement. Tap any spot to see which zones it lies in.",
     "przyciski": {
       "grupa": "What to show on the map",
       "oferty": "Our listings",
       "zabytki": "Heritage",
       "powodz": "Flood risk",
       "lotnisko": "Airport zone",
+      "grunt": "Landslides and mines",
+      "linie": "Power lines",
       "miejsca": "Where we work"
     },
     "ster": {
@@ -311,10 +313,12 @@
       "start": "Starting view",
       "pelny": "Full screen",
       "zamknij_pelny": "Close full screen",
-      "zamknij": "Close description"
+      "zamknij": "Close description",
+      "gora": "View from above",
+      "trzy_d": "3D view"
     },
-    "podpowiedz_mysz": "Hold Ctrl and scroll to zoom",
-    "podpowiedz_palec": "Swipe sideways to rotate. More in full screen.",
+    "podpowiedz_mysz": "Drag to move. Scroll to zoom, right button to rotate.",
+    "podpowiedz_palec": "One finger moves, two fingers zoom and rotate.",
     "warstwy": [
       {
         "id": "zabytki",
@@ -379,13 +383,50 @@
           }
         ],
         "zrodlo": "Source: resolution no. XXXII/470/09 of the Małopolska Regional Assembly of 25 May 2009."
+      },
+      {
+        "id": "grunt",
+        "tytul": "Landslides and old mine workings",
+        "tekst": [
+          "In violet: landslides and land at risk of ground movement from the national register. There are several hundred in Kraków alone, and most of them lie in the Myślenice and Bochnia counties. Building in such a place may require additional ground surveys.",
+          "In pale blue: the extent of the historic Wieliczka salt mine. In Bochnia the map shows only where the mine is, without the limits of its workings. For a property in that town we check them separately."
+        ],
+        "legenda": [
+          {
+            "znak": "grunt1",
+            "tekst": "landslide"
+          },
+          {
+            "znak": "grunt2",
+            "tekst": "land at risk of ground movement"
+          },
+          {
+            "znak": "grunt3",
+            "tekst": "Wieliczka salt mine"
+          }
+        ],
+        "zrodlo": "Source: Polish Geological Institute, Landslide Protection System (SOPO), downloaded on 1 January 2027. Mine: National Institute of Cultural Heritage (NID), register of monuments, entry A-580, downloaded in December 2026."
+      },
+      {
+        "id": "linie",
+        "tytul": "High-voltage power lines",
+        "tekst": [
+          "In white: 110, 220 and 400 kV lines. Limits on development may apply next to such a line, and a plot may be subject to a transmission easement.",
+          "We check the distance from the line and the entries in section III of the land and mortgage register."
+        ],
+        "legenda": [
+          {
+            "znak": "linia",
+            "tekst": "overhead line of 110 kV or more"
+          }
+        ],
+        "zrodlo": "Source: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), as of December 2026. The pylons are simplified."
       }
     ],
     "uwaga": "The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.",
     "bez_mapy": {
       "tytul": "We also check",
       "karty": [
-        3,
         4,
         5
       ]
@@ -395,7 +436,46 @@
     "zobacz_oferte": "See the listing",
     "blad": "The three-dimensional map does not work in this browser. The descriptions under the buttons are still available.",
     "zrodla_przycisk": "Data sources",
-    "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution). Building shapes are simplified."
+    "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution). Building shapes are simplified.",
+    "etykiety": {
+      "lotnisko": "Kraków-Balice Airport",
+      "wieliczka": "Wieliczka Salt Mine",
+      "bochnia": "Bochnia Salt Mine"
+    },
+    "punkt": {
+      "tytul": "This spot on the maps",
+      "wczytuje": "Checking…",
+      "poza_obszarem": "This spot lies outside the area we have data for.",
+      "nic": "Outside the zones shown on the map.",
+      "przybliz": "Zoom in",
+      "nazwy": {
+        "powodz": "Flood",
+        "grunt": "Landslides",
+        "kopalnia": "Salt mine",
+        "lotnisko": "Airport zone",
+        "zabytki": "Heritage register",
+        "linie": "Power lines"
+      },
+      "stany": {
+        "powodz1": "once in 100 years or more often",
+        "powodz5": "once in 500 years",
+        "wal": "if a levee fails",
+        "osuwisko": "landslide",
+        "zagrozony": "land at risk",
+        "kopalnia": "within the mine’s extent",
+        "A": "zone A",
+        "B": "zone B",
+        "C": "zone C",
+        "budynek": "building in the register",
+        "obok": "listed building next to it",
+        "obszar": "area in the register",
+        "poza": "outside the zone",
+        "poza_rej": "not in the register",
+        "blisko": "outside, boundary about {m} m away",
+        "linia": "{kv} kV, about {m} m away",
+        "daleko": "over 500 m away"
+      }
+    }
   },
   "proces": {
     "tytul": "Nothing is signed at the first meeting",

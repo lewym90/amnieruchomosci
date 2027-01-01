@@ -535,12 +535,12 @@ footer{padding-bottom:0}
 /* =================== mapa 3D (sekcje/mapa.html, zrodla/mapa) =================== */
 .mapa{background:var(--onyx);padding:0 0 clamp(64px,7vw,104px)}
 .mapa-rama{position:relative;height:clamp(600px,calc(100vh - 78px),1600px);height:clamp(600px,calc(100svh - 78px),1600px);overflow:hidden;background:var(--onyx);isolation:isolate;border-bottom:1px solid var(--line)}
-.mapa-pole{position:absolute;inset:0;overflow:hidden;cursor:grab;outline-offset:-4px}
+.mapa-pole{position:absolute;inset:0;overflow:hidden;cursor:grab;outline-offset:-4px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .mapa-pole.m3-trzyma{cursor:grabbing}
-.m3-plotno{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity 1.2s var(--ease)}
+.m3-plotno{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
 .mapa.gotowa .m3-plotno{opacity:1}
 .mapa-plakat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mapa-plakat{transition:opacity 1.4s var(--ease) .3s}
+.mapa-plakat{pointer-events:none;transition:opacity 1.4s var(--ease) .3s}
 .mapa.gotowa .mapa-plakat{opacity:0}
 .mapa-rama::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,11,.8),rgba(10,10,11,.3) 20%,transparent 38%),linear-gradient(0deg,rgba(10,10,11,.8),transparent 24%)}
 .m3-etykiety{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
@@ -589,13 +589,17 @@ html.js .mapa-karta:not(.wid),html.js .mapa-opis:not(.wid){display:none}
 .legenda{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;font-size:.88rem;color:var(--bone)}
 .legenda li{display:flex;align-items:center;gap:11px}
 .legenda i{width:26px;height:13px;flex:none;border:1px solid transparent}
-.zn-zloto{background:#EDBD66}.zn-zloto-pole{background:rgba(237,189,102,.2);border-color:#EDBD66!important}
-.zn-woda1{background:#4F90BB}.zn-woda2{background:#28506F;border-color:#4F90BB!important}.zn-woda3{background:repeating-linear-gradient(135deg,#28506F 0 3px,transparent 3px 7px);border-color:#28506F!important}
-.zn-lot1{background:#C4705A}.zn-lot2{background:#7E493C;border-color:#F28566!important}.zn-lot3{background:#4B2F29;border-color:#F28566!important}
+.legenda i{border-radius:2px}
+.zn-zloto{background:#F0BE68}.zn-zloto-pole{background:rgba(240,190,104,.16);border-color:#FFDB8F!important}
+.zn-woda1{background:linear-gradient(135deg,#1F7896,#0F4259);border-color:#B8F2FF!important}.zn-woda2{background:#123A54;border-color:#5CADD6!important}.zn-woda3{background:repeating-linear-gradient(135deg,#458CAD 0 1.5px,transparent 1.5px 6px);border-color:rgba(87,158,194,.6)!important}
+.zn-lot1{background:repeating-linear-gradient(135deg,#FF9E80 0 1.5px,#A5544A 1.5px 6px);border-color:#FFAD94!important}.zn-lot2{background:#6E3B36;border-color:#FFAD94!important}.zn-lot3{background:#402826;border-color:#FFAD94!important}
+.zn-grunt1{background:repeating-linear-gradient(0deg,#D1B3FF 0 1.5px,#4A3470 1.5px 5px);border-color:#E6D1FF!important}.zn-grunt2{background:repeating-linear-gradient(135deg,#A885E0 0 1.5px,transparent 1.5px 6px);border-color:rgba(179,148,235,.6)!important}.zn-grunt3{background:repeating-linear-gradient(135deg,rgba(199,237,242,.55) 0 1px,transparent 1px 5px),repeating-linear-gradient(45deg,rgba(199,237,242,.55) 0 1px,rgba(199,237,242,.14) 1px 5px);border-color:#E6FFFF!important}
+.zn-linia{height:2px!important;border:0!important;background:#C9E6FF;box-shadow:0 0 6px rgba(168,219,255,.8)}
 .mapa-of{display:grid;gap:4px}
 .mapa-of .zdj{margin:-24px -26px 14px;aspect-ratio:16/8;object-fit:cover;width:calc(100% + 52px);max-width:none}
 .mapa-of .cena{font-variant-numeric:lining-nums;font-family:var(--display);font-size:1.8rem;line-height:1.1;color:var(--gold-l)}
 .mapa-of .przyk{font-size:.9rem;color:var(--gold-l);margin-bottom:4px}
+.of-op{display:grid;gap:4px;justify-items:start}.mapa-karta .of-op p{margin:0}.mapa-karta .of-stan{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.86rem;color:var(--bone-2)}
 .mapa-of .btn{margin-top:14px;justify-self:start;min-height:48px}
 .mapa-miejsca{position:absolute;left:50%;bottom:clamp(20px,3.4vh,40px);z-index:8;transform:translateX(-50%);width:min(var(--wrap) - 2*var(--pad),100% - 2*var(--pad));max-height:calc(100% - 60px);overflow:auto;overscroll-behavior:contain;background:rgba(14,14,16,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(237,232,223,.15);border-top:2px solid var(--gold);padding:clamp(24px,2.6vw,40px);box-shadow:0 40px 90px -30px #000;scroll-margin-top:120px}
 html.js .mapa-miejsca:not(.wid){display:none}
@@ -630,13 +634,13 @@ html.js .mapa-miejsca:not(.wid){display:none}
 .mapa-rama.pelna .mapa-dol{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 body.mapa-pelna{overflow:hidden}
 @media (min-width:1101px){.mapa-dol{grid-template-columns:auto 1fr}.mapa-karta{grid-column:1}.mapa-pasek{grid-column:1/-1}}
-@media (max-width:1100px){.mapa-pasek{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:stretch}.mapa-pasek button{flex-direction:column;justify-content:center;gap:6px;min-height:76px;padding:8px 6px;font-size:.84rem;white-space:normal;line-height:1.2;text-align:center}.mapa-grupy{grid-template-columns:repeat(3,minmax(0,1fr))}.mapa-g:nth-child(1){grid-column:1/3}.tez{grid-template-columns:1fr}}
-@media (max-width:760px){
+@media (max-width:1100px) and (min-height:501px){.mapa-pasek{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:stretch}.mapa-pasek button{flex-direction:column;justify-content:center;gap:6px;min-height:76px;padding:8px 6px;font-size:.84rem;white-space:normal;line-height:1.2;text-align:center}.mapa-grupy{grid-template-columns:repeat(3,minmax(0,1fr))}.mapa-g:nth-child(1){grid-column:1/3}.tez{grid-template-columns:1fr}}
+@media (max-width:760px),(max-height:500px){
   .mapa-rama:not(.pelna){height:auto;overflow:visible;border-bottom:0}
   .mapa-rama:not(.pelna)::before{display:none}
   .mapa-rama:not(.pelna){display:flex;flex-direction:column}
   .mapa-glowa::before{display:none}
-  .mapa-rama:not(.pelna) .mapa-glowa{position:static;padding-top:64px;padding-bottom:30px;order:0}
+  .mapa-rama:not(.pelna) .mapa-glowa{position:static;width:100%;padding-top:64px;padding-bottom:30px;order:0}
   .mapa-rama:not(.pelna).pracuje .mapa-glowa{opacity:1;transform:none}
   .mapa-rama:not(.pelna) .mapa-pole{position:relative;order:1;height:min(62vh,540px);height:min(62svh,540px)}
   .mapa-rama:not(.pelna) .mapa-pole::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--onyx),transparent 14%,transparent 90%,var(--onyx))}
@@ -903,7 +907,7 @@ a.more:hover{border-color:var(--gold-l)}
 
 @media (max-width:620px){.dz-siatka{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.dz-siatka b{font-size:1.2rem;margin-top:10px}}
 
-@media (min-width:761px) and (max-width:900px){.mapa-rama:not(.pelna){height:clamp(600px,calc(100svh - 156px),1300px)}}
+@media (min-width:761px) and (max-width:900px) and (min-height:501px){.mapa-rama:not(.pelna){height:clamp(600px,calc(100svh - 156px),1300px)}}
 @media (max-width:760px){
   .mapa-rama.pelna .mapa-dol{gap:0;padding:0 8px}
   .mapa-rama.pelna .mapa-pasek{order:2;flex-wrap:nowrap;border:1px solid rgba(237,232,223,.15)}
@@ -978,3 +982,34 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 @media (max-height:480px) and (orientation:landscape){.hero h1{font-size:clamp(2rem,5vw,2.8rem)}.hero{padding-top:84px}}
 /* bez skryptów mapa jest zwykłym obrazem */
 html:not(.js) .mapa-karta,html:not(.js) .mapa-ster,html:not(.js) .mapa-pasek,html:not(.js) .mapa-miejsca{display:none}
+
+/* mapa: kolory warstwy na mapie, znacznik miejsca i wynik sprawdzenia */
+.mapa-leg{position:absolute;z-index:6;left:max(var(--pad),calc((100% - var(--wrap))/2 + var(--pad)));top:clamp(48px,7vh,92px);margin:0;padding:12px 16px;background:rgba(14,14,16,.80);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(237,232,223,.14);pointer-events:none;transition:opacity .3s}
+.mapa-leg:not(.wid),.mapa-leg.przy-opisie{display:none}
+.m3-nazwa.rw{font-family:var(--sans,inherit);font-size:.86rem;font-weight:500;letter-spacing:.01em}
+.m3-nazwa.rw-powodz{color:#BFEFFF}.m3-nazwa.rw-lotnisko{color:#FFC3B2}.m3-nazwa.rw-grunt{color:#DDF6F8}
+.m3-znak{position:absolute;left:0;top:0;width:0;height:0;z-index:3000}
+.m3-znak::before{content:"";position:absolute;left:-13px;top:-37px;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--bone);box-shadow:0 8px 22px rgba(0,0,0,.7)}
+.m3-znak::after{content:"";position:absolute;left:-5px;top:-29px;width:10px;height:10px;border-radius:50%;background:var(--onyx)}
+.mapa-ster .tryb{font-weight:600;font-size:.86rem;letter-spacing:.02em}
+.mapa-pkt dl{margin:0}.mapa-pkt dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem;line-height:1.35}
+.mapa-pkt dt{color:var(--ash);flex:none}.mapa-pkt dd{margin:0;text-align:right;color:var(--bone-2)}
+.mapa-pkt .tak dd{color:var(--gold-l);font-weight:600}.mapa-pkt .obok dd{color:var(--bone)}
+.mapa-pkt .stan:empty{display:none}
+.pkt-dol{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:14px}.pkt-dol .btn{min-height:46px;padding:0 18px;flex:none}.mapa-karta .pkt-dol small{border:0;margin:0;padding:0;font-size:.76rem;line-height:1.4}
+.mapa-pasek button{padding:0 clamp(14px,1.25vw,22px);gap:10px}
+@media (min-width:761px) and (max-width:1340px) and (min-height:501px){.mapa-pasek{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:stretch}.mapa-pasek button{flex-direction:column;justify-content:center;gap:6px;min-height:76px;padding:8px 6px;font-size:.84rem;white-space:normal;line-height:1.2;text-align:center}}
+@media (min-width:761px){.tez ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px),(max-height:500px){
+  .mapa-rama:not(.pelna) .mapa-pole{height:min(64vh,600px);height:min(64svh,600px)}
+  .mapa-leg{left:12px;top:14px;padding:9px 12px;gap:5px;max-width:calc(100% - 84px)}.mapa-leg li{font-size:.8rem;gap:9px;line-height:1.25}.mapa-leg i{width:20px;height:11px}.mapa-leg.wid.przy-opisie{display:grid}
+  .mapa-karta.nad-mapa{position:absolute;left:10px;right:10px;bottom:calc(100% + 10px);width:auto;justify-self:stretch;padding:14px 16px;background:rgba(14,14,16,.93);border:1px solid rgba(237,232,223,.16);border-top:2px solid var(--gold);box-shadow:0 18px 50px -12px #000}
+  .mapa-karta.nad-mapa h3{font-size:1.25rem;margin-bottom:8px}.mapa-karta.nad-mapa .mapa-x{right:2px;top:2px}
+  .nad-mapa .mapa-pkt dl div{padding:5px 0;font-size:.86rem}.nad-mapa .pkt-dol{padding-top:10px}.nad-mapa .pkt-dol .btn{min-height:44px;flex:1 1 auto}.nad-mapa .pkt-dol small{display:none}
+  .nad-mapa .mapa-of.wid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:start}.nad-mapa .mapa-of .zdj{margin:0;width:104px;height:104px;aspect-ratio:auto}.nad-mapa .mapa-of .of-op{padding-right:34px;gap:2px}.nad-mapa .mapa-of .cena{font-size:1.45rem}.nad-mapa .mapa-of b{font-size:.92rem;line-height:1.3}.nad-mapa .mapa-of .of-op p{font-size:.82rem;line-height:1.35}.nad-mapa .mapa-of .przyk{font-size:.8rem;margin:0}
+  .nad-mapa .mapa-of .of-stan,.nad-mapa .mapa-of .btn{grid-column:1/-1}.nad-mapa .mapa-of .of-stan{font-size:.82rem}.nad-mapa .mapa-of .btn{margin-top:10px;justify-self:stretch;min-height:46px}
+  .mapa-rama.pelna .mapa-pasek{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border:1px solid rgba(237,232,223,.15);order:0}.mapa-rama.pelna .mapa-pasek button,.mapa-rama.pelna .mapa-pasek button + button{flex:0 0 auto;flex-direction:row;border-bottom:0;min-height:56px;padding:0 16px;gap:9px;white-space:nowrap;font-size:.9rem}.mapa-rama.pelna .mapa-pasek button:focus-visible{outline-offset:-3px}
+  .mapa-rama.pelna .mapa-karta{position:relative;left:auto;right:auto;bottom:auto;order:-1}.mapa-rama.pelna .mapa-karta:not(.nad-mapa){display:none}
+  .mapa-rama.pelna .mapa-dol{gap:10px}
+  .mapa-rama.pelna .mapa-leg{top:calc(20px + env(safe-area-inset-top,0px))}
+}

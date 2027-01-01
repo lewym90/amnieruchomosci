@@ -348,6 +348,8 @@ def main():
                 "skrypt": static("strona/mapa/mapa.js") + "?v=" + wersja,
                 "pracownik": static("strona/mapa/kafel.js") + "?v=" + wersja,
                 "dane": static("strona/mapa/dane/"),
+                "etykiety": t["mapa"]["etykiety"],
+                "punkt": t["mapa"]["punkt"],
             } if z_mapa else None),
         ))  # fmt: skip
 

@@ -295,13 +295,15 @@
   },
   "mapa": {
     "aria": "Trójwymiarowa mapa Krakowa i okolic",
-    "lede": "Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje na mapie jedną rzecz, którą sprawdzamy przed podpisaniem umowy.",
+    "lede": "Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje jedną rzecz, którą sprawdzamy przed podpisaniem umowy. Wystarczy dotknąć dowolnego miejsca, żeby zobaczyć, w jakich strefach leży.",
     "przyciski": {
       "grupa": "Co pokazać na mapie",
       "oferty": "Nasze oferty",
       "zabytki": "Zabytki",
       "powodz": "Ryzyko powodziowe",
       "lotnisko": "Strefa lotniska",
+      "grunt": "Osuwiska i wyrobiska",
+      "linie": "Wysokie napięcie",
       "miejsca": "Gdzie działamy"
     },
     "ster": {
@@ -311,10 +313,12 @@
       "start": "Widok początkowy",
       "pelny": "Pełny ekran",
       "zamknij_pelny": "Zamknij pełny ekran",
-      "zamknij": "Zamknij opis"
+      "zamknij": "Zamknij opis",
+      "gora": "Widok z góry",
+      "trzy_d": "Widok 3D"
     },
-    "podpowiedz_mysz": "Przytrzymaj Ctrl i kręć kółkiem, żeby przybliżyć",
-    "podpowiedz_palec": "Przesuń w bok, żeby obrócić. Więcej na pełnym ekranie.",
+    "podpowiedz_mysz": "Przeciągnij, żeby przesunąć. Kółko przybliża, prawy przycisk obraca.",
+    "podpowiedz_palec": "Jeden palec przesuwa, dwa przybliżają i obracają.",
     "warstwy": [
       {
         "id": "zabytki",
@@ -379,13 +383,50 @@
           }
         ],
         "zrodlo": "Źródło: uchwała nr XXXII/470/09 Sejmiku Województwa Małopolskiego z 25 maja 2009 r."
+      },
+      {
+        "id": "grunt",
+        "tytul": "Osuwiska i dawne wyrobiska",
+        "tekst": [
+          "Na fioletowo: osuwiska i tereny zagrożone ruchami ziemi z państwowej ewidencji. W samym Krakowie jest ich kilkaset, a najwięcej w powiatach myślenickim i bocheńskim. Budowa w takim miejscu może wymagać dodatkowych badań gruntu.",
+          "Na jasno: zasięg zabytkowej kopalni soli w Wieliczce. W Bochni mapa pokazuje tylko położenie kopalni, bez granic wyrobisk. Przy nieruchomości w tym mieście sprawdzamy je osobno."
+        ],
+        "legenda": [
+          {
+            "znak": "grunt1",
+            "tekst": "osuwisko"
+          },
+          {
+            "znak": "grunt2",
+            "tekst": "teren zagrożony ruchami ziemi"
+          },
+          {
+            "znak": "grunt3",
+            "tekst": "kopalnia soli w Wieliczce"
+          }
+        ],
+        "zrodlo": "Źródło: Państwowy Instytut Geologiczny, System Osłony Przeciwosuwiskowej, pobrano 1 stycznia 2027 r. Kopalnia: Narodowy Instytut Dziedzictwa, rejestr zabytków, wpis A-580, pobrano w grudniu 2026 r."
+      },
+      {
+        "id": "linie",
+        "tytul": "Linie wysokiego napięcia",
+        "tekst": [
+          "Na biało: linie o napięciu 110, 220 i 400 kV. Przy takiej linii mogą obowiązywać ograniczenia zabudowy, a na działce bywa ustanowiona służebność przesyłu.",
+          "Sprawdzamy odległość od linii oraz wpisy w dziale III księgi wieczystej."
+        ],
+        "legenda": [
+          {
+            "znak": "linia",
+            "tekst": "linia napowietrzna 110 kV lub wyższa"
+          }
+        ],
+        "zrodlo": "Źródło: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), stan na grudzień 2026 r. Wygląd słupów jest uproszczony."
       }
     ],
     "uwaga": "Mapa jest poglądowa. W Raporcie Weryfikacyjnym podajemy stan z dnia sprawdzenia i źródło.",
     "bez_mapy": {
       "tytul": "Sprawdzamy też",
       "karty": [
-        3,
         4,
         5
       ]
@@ -395,7 +436,46 @@
     "zobacz_oferte": "Zobacz ofertę",
     "blad": "Mapa trójwymiarowa nie działa w tej przeglądarce. Opisy pod przyciskami są dostępne.",
     "zrodla_przycisk": "Źródła danych",
-    "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone."
+    "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone.",
+    "etykiety": {
+      "lotnisko": "Lotnisko Kraków-Balice",
+      "wieliczka": "Kopalnia soli Wieliczka",
+      "bochnia": "Kopalnia soli Bochnia"
+    },
+    "punkt": {
+      "tytul": "To miejsce na mapach",
+      "wczytuje": "Sprawdzam…",
+      "poza_obszarem": "To miejsce leży poza obszarem, dla którego zebraliśmy dane.",
+      "nic": "Poza strefami pokazanymi na mapie.",
+      "przybliz": "Przybliż",
+      "nazwy": {
+        "powodz": "Powódź",
+        "grunt": "Osuwiska",
+        "kopalnia": "Kopalnia soli",
+        "lotnisko": "Strefa lotniska",
+        "zabytki": "Rejestr zabytków",
+        "linie": "Wysokie napięcie"
+      },
+      "stany": {
+        "powodz1": "raz na 100 lat lub częściej",
+        "powodz5": "raz na 500 lat",
+        "wal": "przy przerwaniu wału",
+        "osuwisko": "osuwisko",
+        "zagrozony": "teren zagrożony",
+        "kopalnia": "w zasięgu kopalni",
+        "A": "strefa A",
+        "B": "strefa B",
+        "C": "strefa C",
+        "budynek": "budynek w rejestrze",
+        "obok": "budynek z rejestru tuż obok",
+        "obszar": "obszar w rejestrze",
+        "poza": "poza strefą",
+        "poza_rej": "poza rejestrem",
+        "blisko": "poza strefą, granica ok. {m} m stąd",
+        "linia": "{kv} kV, ok. {m} m stąd",
+        "daleko": "ponad 500 m stąd"
+      }
+    }
   },
   "proces": {
     "tytul": "Na pierwszym spotkaniu niczego nie podpisujemy",

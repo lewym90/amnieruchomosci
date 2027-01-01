@@ -126,44 +126,51 @@ function ulice(D, n, T) {
   }
   return { P: P.koniec(), A: A.koniec(), I: I.koniec() };
 }
-function plamy(D, n, T) {
+/* drzewa: punkty w poszarpanej siatce wewnątrz zieleni; [x, wysokość, z, wielkość w dm + los * 256] */
+function drzewa(r, dziury, rodz, T, W, limit) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
+  const ob = Math.abs(pole2(r)) / 200, gest = rodz === 1 ? 1 : .42, k = Math.max(rodz === 1 ? 105 : 120, Math.sqrt(ob * gest / limit) * 10), P = [r, ...dziury];
+  for (let y = Math.floor(y0 / k) * k; y < y1; y += k) {
+    const X = []; for (const q of P) for (let i = 0, n = q.length, j = n - 2; i < n; j = i, i += 2) { const a = q[i + 1], b = q[j + 1]; if ((a > y) !== (b > y)) X.push((q[j] - q[i]) * (y - a) / (b - a) + q[i]); } X.sort((a, b) => a - b);
+    for (let s = 0; s + 1 < X.length; s += 2) for (let x = Math.ceil(X[s] / k) * k; x < X[s + 1]; x += k) { const h = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453, l = h - Math.floor(h), m = Math.sin(x * 39.346 + y * 11.135) * 24634.6345, l2 = m - Math.floor(m); if (l > gest * 1.02) continue;
+      const px = x + (l2 - .5) * k * .8, py = y + (l / gest - .5) * k * .8; if (Math.abs(px) > H || Math.abs(py) > H) continue; W.push4(px, T.z(px, py), -py, Math.round(Math.min(250, k * (.62 + .5 * l2))) + Math.floor(l2 * 127) * 256); }
+  }
+}
+function plamy(D, n, T, drz) {
   const O = [0, 1].map(() => ({ P: new Bufor(Int16Array, 4000), I: new Bufor(Uint32Array, 6000) })); let p = 0;
   for (let q = 0; q < n; q++) {
-    const rodz = D[p++], nr = D[p++], w = [], dz = []; for (let k = 0; k < nr; k++) { let r; [r, p] = pierscien(D, p); if (r.length < 6) continue; if (k) dz.push(w.length / 2); for (const c of r) w.push(c); }
+    const rodz = D[p++], nr = D[p++], w = [], dz = [], pier = []; for (let k = 0; k < nr; k++) { let r; [r, p] = pierscien(D, p); if (r.length < 6) continue; if (k) dz.push(w.length / 2); for (const c of r) w.push(c); pier.push(r); }
     const o = O[rodz ? 1 : 0], zw = rodz === 0 ? D[p++] : 0, b = o.P.n / 4, t = earcut(w, dz);
     for (let i = 0; i < w.length; i += 2) o.P.push4(w[i], rodz === 0 ? zw + 6 : T.z(w[i], w[i + 1]) + 3, -w[i + 1], rodz);
     for (let i = 0; i < t.length; i += 3) o.I.push3(b + t[i], b + t[i + 1], b + t[i + 2]);
+    if (rodz && drz && pier.length && drz.n < 9000 * 4) drzewa(pier[0], pier.slice(1), rodz, T, drz, Math.max(60, 5200 - drz.n / 8));
   }
   return O.map(o => ({ P: o.P.koniec(), I: o.I.koniec() }));
 }
 self.onmessage = async ev => {
-  const { url, id, punkty, maska } = ev.data;
-  if (maska) return maski(ev.data);
+  const { url, id, punkty, pole } = ev.data;
+  if (pole) return polewarstwy(ev.data);
   try {
     const b = await czytaj(url), g = new Uint32Array(b, 0, 8), N = g[1]; let o = 32; const cz = l => { const a = new Int16Array(b, o, l); o += l * 2; return a; };
     const dt = cz((N + 2) * (N + 2)), db = cz(g[3]), dd = cz(g[4]), dw = cz(g[5]);
-    const T = teren(dt, N), B = budynki(db, g[2], punkty), U = ulice(dd, g[6], T), [W, Z] = plamy(dw, g[7], T);
+    const T = teren(dt, N), B = budynki(db, g[2], punkty), U = ulice(dd, g[6], T), drz = new Bufor(Float32Array, 4000), [W, Z] = plamy(dw, g[7], T, drz), Dr = drz.koniec();
     const h = new Int16Array(N * N); for (let i = 0; i < N * N; i++) h[i] = T.P[i * 4 + 1];
-    const w = { id, T: { P: T.P, No: T.No, I: T.I, mn: T.mn, mx: T.mx }, siatka: { N, h }, B, U, W, Z };
-    const tr = [T.P, T.No, T.I, B.P, B.A, B.I, B.K, B.start, B.startK, B.info, B.obj, U.P, U.A, U.I, W.P, W.I, Z.P, Z.I].map(a => a.buffer);
+    const w = { id, T: { P: T.P, No: T.No, I: T.I, mn: T.mn, mx: T.mx }, siatka: { N, h }, B, U, W, Z, D: Dr };
+    const tr = [T.P, T.No, T.I, B.P, B.A, B.I, B.K, B.start, B.startK, B.info, B.obj, U.P, U.A, U.I, W.P, W.I, Z.P, Z.I, Dr].map(a => a.buffer);
     self.postMessage(w, [...new Set(tr)]);
   } catch (e) { self.postMessage({ id, blad: String(e) }); }
 };
 
-/* Maski warstw: bity z pliku (512 × 512) na dwie tekstury RGBA z lekko zmiękczonym brzegiem. */
-function wygladz(m, bit, cel, kanal, M) {
-  const a = new Uint8Array(M * M); for (let i = 0; i < M * M; i++) a[i] = bit(m[i]) ? 1 : 0;
-  for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
-    let s = 0, n = 0; for (let v = Math.max(0, y - 1); v <= Math.min(M - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(M - 1, x + 1); u++) { s += a[v * M + u]; n++; }
-    cel[((M - 1 - y) * M + x) * 4 + kanal] = s * 255 / n;
-  }
-}
-async function maski({ url, id, M }) {
+/* Pole odległości warstwy: kanały po kolei, różnice w pionie i poziomie (dużo mniejszy plik), na teksturę RGBA. */
+async function polewarstwy({ url, id, pole, w, h }) {
   try {
-    const m = new Uint8Array(await czytaj(url)); let bity = 0; for (const v of m) bity |= v;
-    const A = bity & 15 ? new Uint8Array(M * M * 4) : null, B = bity & 48 ? new Uint8Array(M * M * 4) : null;
-    if (A) [1, 2, 4, 8].forEach((b, k) => { if (bity & b) wygladz(m, v => v & b, A, k, M); });
-    if (B) [16, 32, 48].forEach((b, k) => wygladz(m, v => (v & 48) >= b, B, k, M));
-    self.postMessage({ id, maska: true, A, B }, [A, B].filter(Boolean).map(x => x.buffer));
-  } catch (e) { self.postMessage({ id, maska: true, blad: String(e) }); }
+    const d = new Uint8Array(await czytaj(url)), n = w * h, c = Math.round(d.length / n), A = new Uint8Array(n * 4).fill(1);
+    for (let q = 0; q < c; q++) {
+      const o = d.subarray(q * n, (q + 1) * n);
+      for (let y = 1; y < h; y++) for (let x = 0, a = y * w, b = a - w; x < w; x++) o[a + x] += o[b + x];
+      for (let y = 0; y < h; y++) for (let x = 1, a = y * w; x < w; x++) o[a + x] += o[a + x - 1];
+      for (let i = 0; i < n; i++) A[i * 4 + q] = o[i];
+    }
+    self.postMessage({ id, pole, w, h, A }, [A.buffer]);
+  } catch (e) { self.postMessage({ id, pole, blad: String(e) }); }
 }

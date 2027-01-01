@@ -1,7 +1,8 @@
 # Mapa 3D Krakowa i czterech powiatów
 
-Sekcja `mapa` na stronie głównej: oferty na konkretnych budynkach, trzy warstwy (zabytki, powódź,
-strefa lotniska) i wybór miejsca z panelu „Gdzie działamy”. Własny silnik, bez Google Maps, bez kluczy
+Sekcja `mapa` na stronie głównej: oferty na konkretnych budynkach, pięć warstw (zabytki, powódź,
+strefa lotniska, osuwiska i wyrobiska, wysokie napięcie), sprawdzanie dowolnego punktu i wybór miejsca
+z panelu „Gdzie działamy”. Własny silnik, bez Google Maps, bez kluczy
 i bez opłat. Wszystkie pliki leżą na serwerze strony.
 
 ## Jak wyłączyć mapę (powrót do zwykłych ofert)
@@ -12,6 +13,16 @@ Nic się nie kasuje: `true` włącza mapę z powrotem. Cała strona sprzed mapy 
 `wersja-bez-mapy`.
 
 Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo `false` (tylko bez mapy).
+
+## Sterowanie (1.01.2027)
+
+- **Palcami**: jeden przesuwa, dwa przybliżają i obracają, dwa prowadzone razem w górę lub w dół pochylają.
+  Dwa stuknięcia przybliżają to miejsce, drugie przytrzymane i ruch w pionie to lupa jedną ręką.
+- **Myszką**: przeciąganie przesuwa, kółko przybliża miejsce pod kursorem, prawy przycisk obraca.
+- **Stuknięcie** w dowolne miejsce pokazuje, w jakich strefach leży. Przyciski + i − działają na zaznaczone miejsce.
+- Gdy strona właśnie się przewija, palec i kółko przewijają ją dalej, żeby nikt nie utknął na mapie.
+- Włączenie warstwy nie zabiera z wybranego miejsca. Gdy w kadrze nic z niej nie ma, mapa tylko się oddala do najbliższej strefy.
+- Nic nie może leżeć nad mapą i zabierać dotknięć: obraz startowy `.mapa-plakat` ma `pointer-events: none`.
 
 ## Gdzie co zmienić
 
@@ -54,10 +65,13 @@ Znikają też same, gdy program biura poda pierwszą prawdziwą ofertę.
 | Wysokości budynków | GUGiK BDOT10k przez EUBUCCO (ODbL) | EUBUCCO 0.2 |
 | Rzeźba terenu | Mapterhorn (numeryczny model terenu GUGiK) | 2026 |
 | Powódź: 1%, 0,2%, zniszczenie wału | Wody Polskie, mapy zagrożenia powodziowego (WFS) | wersja 7.09.2022 |
-| Rejestr zabytków | Narodowy Instytut Dziedzictwa | pobrano w grudniu 2026 |
+| Rejestr zabytków, zasięg kopalni soli w Wieliczce (wpis A-580) | Narodowy Instytut Dziedzictwa | pobrano w grudniu 2026 |
+| Osuwiska (12 156) i tereny zagrożone ruchami ziemi (13 346) | Państwowy Instytut Geologiczny, SOPO, usługa pobierania INSPIRE (WFS) | pobrano 1.01.2027 |
+| Linie 110, 220 i 400 kV ze słupami | OpenStreetMap | grudzień 2026 |
 | Obszar ograniczonego użytkowania | uchwała nr XXXII/470/09 Sejmiku Województwa Małopolskiego z 25.05.2009, załącznik ze współrzędnymi | obowiązuje |
 
-Świadomie nie ma: gminnej ewidencji zabytków, granic parków kulturowych, planów miejscowych i dawnych wyrobisk.
+Świadomie nie ma: gminnej ewidencji zabytków, granic parków kulturowych, planów miejscowych i granic wyrobisk w Bochni
+(w rejestrze zabytków nie ma ich obrysu, na mapie jest tylko położenie kopalni).
 Urzędowe dane nie były dostępne w postaci, którą da się pokazać bez błędów. Opisy mówią o tym wprost.
 
 Raz w roku warto odświeżyć dane i daty w podpisach źródeł. Mapa jest poglądowa: w raporcie zawsze sprawdza się
@@ -65,8 +79,9 @@ Raz w roku warto odświeżyć dane i daty w podpisach źródeł. Mapa jest pogl�
 
 ## Technika w skrócie
 
-three.js (budowany do jednego pliku `mapa.js`), kafle 2 × 2 km (`dane/i_j.bin`) i maski warstw (`dane/w_i_j.bin`),
-skompresowane gzipem, wczytywane w miarę potrzeby w osobnym wątku (`kafel.js`). Układ współrzędnych: metry
+three.js (budowany do jednego pliku `mapa.js`), kafle 2 × 2 km (`dane/i_j.bin`) i pola warstw (`dane/<warstwa>_i_j.bin`:
+odległość każdego punktu od granicy strefy, dlatego brzeg jest gładki przy każdym zbliżeniu; `dane/<warstwa>.bin` to widok z daleka),
+skompresowane gzipem, wczytywane w miarę potrzeby w osobnym wątku (`kafel.js`). Skrypty, które robią te dane, leżą w `zrodla/mapa/dane-skrypty/`. Układ współrzędnych: metry
 od Rynku Głównego (odwzorowanie poprzeczne Merkatora, 50,0617° N, 19,9373° E). Gdy przeglądarka nie ma WebGL 2,
 zostaje obraz, a przyciski dalej pokazują opisy. `prefers-reduced-motion` wyłącza obrót i przeloty.
 Strony dzielnic (`obszar/…`) używają obrazów z tej samej mapy i liczb policzonych z tych samych danych.

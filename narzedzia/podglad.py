@@ -48,12 +48,13 @@ for j in {c[1] for c in chce}:
 pliki = {}
 idx = json.loads((D / "indeks.json").read_text(encoding="utf-8"))
 idx["kafle"] = [k for k in idx["kafle"] if (k[0], k[1]) in chce]
-idx["warstwy"] = [k for k in idx["warstwy"] if (k[0], k[1]) in chce]
+POLA = list(idx["pola"])
+idx["pola"] = {w: [k for k in idx["pola"][w] if (k[0], k[1]) in chce] for w in POLA}
 for i, j in chce:
-    for n in (f"{i}_{j}.bin", f"w_{i}_{j}.bin"):
+    for n in (f"{i}_{j}.bin", *(f"{w}_{i}_{j}.bin" for w in POLA)):
         if (D / n).exists():
             pliki[n] = b64(D / n)
-for n in ("teren.bin", "przeglad.bin", "swiatla.webp", "miejsca.json", "obrysy.json"):
+for n in ("teren.bin", "swiatla.webp", "miejsca.json", "obrysy.json", "linie.json", "strefy.json", "nazwy.json", *(f"{w}.bin" for w in POLA)):
     pliki[n] = b64(D / n)
 pliki["indeks.json"] = base64.b64encode(json.dumps(idx, separators=(",", ":")).encode()).decode()
 pliki["przykladowy-raport-weryfikacyjny.pdf"] = b64(S / "dokumenty/przykladowy-raport-weryfikacyjny.pdf")
@@ -97,7 +98,7 @@ DOD = """
   var W0 = window.Worker; window.Worker = function(u){ var w = new W0(u); w.addEventListener("message", function(e){ if (!e.data || !e.data._plik) return; e.stopImmediatePropagation(); var b = BB[e.data._plik], k = b ? b.slice().buffer : null; w.postMessage({ _dane: 1, nr: e.data.nr, k: k }, k ? [k] : []); }); return w; };
   var prac = "const CZEKA={};let NR=0;self.addEventListener('message',e=>{if(!e.data||!e.data._dane)return;e.stopImmediatePropagation();const f=CZEKA[e.data.nr];delete CZEKA[e.data.nr];f(e.data.k?new Response(e.data.k):new Response('',{status:404}))});self.fetch=u=>new Promise(f=>{CZEKA[++NR]=f;self.postMessage({_plik:String(u).split('/').pop(),nr:NR})});" + KOD.pracownik;
   var d = document.getElementById("dane-strony"), D = JSON.parse(d.textContent);
-  D.mapa = { skrypt: URL.createObjectURL(new Blob([KOD.silnik], { type: "text/javascript" })), pracownik: URL.createObjectURL(new Blob([prac], { type: "text/javascript" })), dane: "dane/" }; D.program.oferty = "brak/oferty-brak.json"; if (BB["oferty.json"]) BB["oferty.json"] = new TextEncoder().encode(new TextDecoder().decode(BB["oferty.json"]).replace(/"([\\w-]+\\.webp)"/g, function(m, n){ return JSON.stringify(U[n]); })); d.textContent = JSON.stringify(D);
+  D.mapa = { etykiety: D.mapa.etykiety, punkt: D.mapa.punkt, skrypt: URL.createObjectURL(new Blob([KOD.silnik], { type: "text/javascript" })), pracownik: URL.createObjectURL(new Blob([prac], { type: "text/javascript" })), dane: "dane/" }; D.program.oferty = "brak/oferty-brak.json"; if (BB["oferty.json"]) BB["oferty.json"] = new TextEncoder().encode(new TextDecoder().decode(BB["oferty.json"]).replace(/"([\\w-]+\\.webp)"/g, function(m, n){ return JSON.stringify(U[n]); })); d.textContent = JSON.stringify(D);
   var ST = JSON.parse(document.getElementById("pp-strony").textContent), B = "/amnieruchomosci/", dom = document.getElementById("main"), inna = document.createElement("main"); inna.id = "main2"; inna.hidden = true; dom.after(inna); var gdzie = 0;
   var wypelnij = function(e){ [].forEach.call(e.querySelectorAll("[data-plik]"), function(i){ var n = i.dataset.plik; if (innerWidth < 760 && U[n.replace(".webp", "-m.webp")]) n = n.replace(".webp", "-m.webp"); i.src = U[n]; }); };
   function strona(a){ if (!dom.hidden) gdzie = scrollY; inna.innerHTML = ST[a]; wypelnij(inna); [].forEach.call(inna.querySelectorAll(".spis-wiecej"), function(b){ b.addEventListener("click", function(){ b.parentNode.querySelector("#spis").classList.toggle("exp"); }); }); inna.hidden = false; dom.hidden = true; document.body.classList.add("podstrona"); scrollTo({ top: 0, behavior: "instant" }); }

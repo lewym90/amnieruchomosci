@@ -28,7 +28,7 @@ panel „Strona www”. Stan na 24.11.2026, zmiany z 31.12.2026 w sekcji 0a.
   Zasady są w sekcji „O nas” (`o_nas.html`), etapy sprzedaży na podstronie `uslugi/sprzedaz/#etapy`, lista sprawdzanych rzeczy w spisie raportu.
 - **Wstęp**: ulica kamienic nocą `static/strona/img/ulica.svg` z `narzedzia/ulica.py` (kamienice wymyślone).
 - **Raport na stronie**: prawdziwe strony przykładowego raportu `static/strona/img/raport-strona-{1,4,6,9}.webp`. Po zmianie raportu trzeba je zrobić na nowo z PDF.
-- **Mapa 3D** z ofertami i warstwami zaraz po wstępie (`docs/MAPA-3D.md`). Wyłącznik: `wspolne.json` → `mapa.wlaczona`.
+- **Mapa 3D** z ofertami i pięcioma warstwami zaraz po wstępie (`docs/MAPA-3D.md`), sterowana palcami i myszką. Nowe klucze treści: `mapa.przyciski.grunt`, `mapa.przyciski.linie`, `mapa.punkt`, `mapa.etykiety`, `mapa.ster.gora`, `mapa.ster.trzy_d`. Wyłącznik: `wspolne.json` → `mapa.wlaczona`.
   Pozycje `uklad` mogą mieć `gdy_mapa`: `true` (tylko z mapą) albo `false` (tylko bez mapy).
 - **Podstrony**: `uslugi/<slug>/` (pl, en, uk), `poradniki/`, `poradniki/<slug>/`, `obszar/`, `obszar/<slug>/` (pl). Poradniki i dzielnice są schowane do startu biura (`podstrony` w `zrodla/tresc/wspolne.json`).
   Szablony w `szablony/strona/podstrony/`, wspólny szkielet `baza.html`. Adresy te same co w programie.

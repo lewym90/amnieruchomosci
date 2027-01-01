@@ -238,26 +238,31 @@ document.addEventListener("click", function(e){
 var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
 (function(){
   var rama = document.getElementById("mapa"); if (!rama || !D.mapa) return;
-  var sek = rama.closest(".mapa"), pole = document.getElementById("mapa-pole"), karta = document.getElementById("mapa-karta"), podp = document.getElementById("mapa-podp"), miejsca = document.getElementById("obszar");
-  var M = null, poStarcie = null, stan = "", obrysy = null, tel = window.matchMedia("(max-width: 760px)"), palec = window.matchMedia("(pointer: coarse)").matches;
-  var WIDOK = { zabytki: { x: 150, y: -250, d: 2700, a: -12, p: 40 }, powodz: { x: 2600, y: -1200, d: 11500, a: -14, p: 44 }, lotnisko: { x: -12000, y: 300, d: 18000, a: 0, p: 50 } }, WIDOK_TEL = { zabytki: { x: 100, y: -150, d: 3300, a: -12, p: 48 }, powodz: { x: 3600, y: -900, d: 17500, a: 0, p: 56 }, lotnisko: { x: -8900, y: 900, d: 21000, a: 0, p: 58 } };
+  var sek = rama.closest(".mapa"), pole = document.getElementById("mapa-pole"), karta = document.getElementById("mapa-karta"), podp = document.getElementById("mapa-podp"), leg = document.getElementById("mapa-leg"), miejsca = document.getElementById("obszar");
+  var M = null, poStarcie = null, stan = "", obrysy = null, tel = window.matchMedia("(max-width: 760px), (max-height: 500px)"), palec = window.matchMedia("(pointer: coarse)").matches;
+  var WIDOK = { zabytki: { x: 150, y: -250, d: 2700, a: -12, p: 40 }, powodz: { x: 2600, y: -1200, d: 11500, a: -14, p: 44 }, lotnisko: { x: -12000, y: 300, d: 18000, a: 0, p: 50 }, grunt: { x: 8300, y: -9700, d: 8600, a: 0, p: 50 }, linie: { x: 1500, y: -4200, d: 17000, a: 0, p: 50 } }, WIDOK_TEL = { zabytki: { x: 100, y: -150, d: 3300, a: -12, p: 48 }, powodz: { x: 3600, y: -900, d: 17500, a: 0, p: 56 }, lotnisko: { x: -10600, y: 1500, d: 21000, a: 0, p: 58 }, grunt: { x: 8600, y: -9300, d: 9800, a: 0, p: 56 }, linie: { x: 2500, y: -3500, d: 21000, a: 0, p: 58 } };
+  var WARSTWY = ["zabytki", "powodz", "lotnisko", "grunt", "linie"];
   var START = function(){
     /* są oferty: widok obejmuje je wszystkie; nie ma: Stare Miasto z Wawelem */
     if (M && MAPA.oferty.length){ var P = MAPA.oferty.map(function(o){ return metry(o.lat, o.lon); }), X = P.map(function(q){ return q[0]; }), Y = P.map(function(q){ return q[1]; }), a = Math.min.apply(0, X), b = Math.max.apply(0, X), c = Math.min.apply(0, Y), d = Math.max.apply(0, Y);
       return { x: (a + b) / 2, y: (c + d) / 2, d: Math.min(42000, Math.max(1500, Math.hypot(b - a, d - c) * (tel.matches ? 2.6 : 2))), a: -28, p: 36 }; }
     return tel.matches ? { x: 60, y: -330, d: 2500, a: -28, p: 40 } : { x: 200, y: -180, d: 2350, a: -28, p: 31 }; };
-  function opis(id){ [].forEach.call(karta.querySelectorAll(".mapa-opis"), function(e){ e.classList.toggle("wid", e.dataset.opis === id); }); karta.classList.toggle("wid", !!id); rama.classList.toggle("pracuje", !!id); kadr(); }
+  function opis(id){ [].forEach.call(karta.querySelectorAll(".mapa-opis"), function(e){ e.classList.toggle("wid", e.dataset.opis === id); }); karta.classList.toggle("wid", !!id); karta.dataset.co = id || ""; karta.classList.toggle("nad-mapa", id === "oferta" || id === "punkt"); rama.classList.toggle("pracuje", !!(id || stan)); if (M && id !== "punkt") M.ustawZnak(); legenda(); kadr(); }
+  /* kolory włączonej warstwy na samej mapie; na komputerze tylko wtedy, gdy jej opis jest zamknięty */
+  function legenda(){ var e = stan && karta.querySelector('[data-opis="' + stan + '"] .legenda'); leg.innerHTML = e ? e.innerHTML : ""; leg.classList.toggle("wid", !!e); leg.classList.toggle("przy-opisie", karta.dataset.co === stan); }
   /* opis stoi z lewej strony: kadr przesuwa się w prawo, a nazwy miejsc omijają napisy i przyciski */
   function kadr(){
     if (!M) return; var R = pole.getBoundingClientRect(), L = [], duzy = R.width > 1100;
-    [karta, rama.querySelector(".mapa-pasek"), rama.querySelector(".mapa-ster")].concat(rama.classList.contains("pracuje") || rama.classList.contains("pelna") ? [] : [document.getElementById("h-mapa"), rama.querySelector(".mapa-glowa .lede")]).forEach(function(e){ var q = e.getBoundingClientRect(); if (q.width) L.push([q.left - R.left - 14, q.top - R.top - 10, q.right - R.left + 14, q.bottom - R.top + 10]); });
-    var kr = karta.getBoundingClientRect(); M.ustawKadr(duzy ? Math.min(R.width * .13, 250) : 0, L, rama.classList.contains("pelna") && R.width <= 760 && kr.height ? (R.bottom - kr.top) / 2 : 0);
+    [karta, leg, rama.querySelector(".mapa-pasek"), rama.querySelector(".mapa-ster")].concat(rama.classList.contains("pracuje") || rama.classList.contains("pelna") ? [] : [document.getElementById("h-mapa"), rama.querySelector(".mapa-glowa .lede")]).forEach(function(e){ var q = e.getBoundingClientRect(); if (q.width && q.bottom > R.top && q.top < R.bottom) L.push([q.left - R.left - 14, q.top - R.top - 10, q.right - R.left + 14, q.bottom - R.top + 10]); });
+    var kr = karta.getBoundingClientRect(), nad = kr.height && tel.matches && kr.top < R.bottom - 20; M.ustawKadr(duzy ? Math.min(R.width * .13, 250) : 0, L, nad ? (R.bottom - kr.top) / 2 : !duzy && kr.height && !tel.matches ? (R.bottom - kr.top) * .42 : 0);
   }
   function guzik(id){ return rama.querySelector('[data-warstwa="' + id + '"]'); }
-  function warstwa(id){
-    ["zabytki", "powodz", "lotnisko"].forEach(function(w){ var tak = w === id; guzik(w).setAttribute("aria-pressed", String(tak)); if (M) M.warstwa(w, tak); });
-    stan = id || "";
-    if (id){ opis(id); granica(null); if (M) M.lec((tel.matches ? WIDOK_TEL : WIDOK)[id]); }
+  /* warstwa zostaje w miejscu, które ktoś sam wybrał; gdy w kadrze nic z tej warstwy nie ma, mapa oddala się tylko tyle, żeby było widać najbliższą strefę */
+  function warstwa(id, zostan){
+    WARSTWY.forEach(function(w){ var tak = w === id; guzik(w).setAttribute("aria-pressed", String(tak)); if (M) M.warstwa(w, tak); });
+    stan = id || ""; if (!id) return; opis(id); granica(null); if (!M || zostan) return;
+    var leci = function(){ M.lec((pole.clientWidth < pole.clientHeight * 1.05 ? WIDOK_TEL : WIDOK)[id]); }; if (!M.reczne) return leci();
+    M.blisko(id).then(function(d){ if (stan !== id) return; if (!d) leci(); else if (d > M.v.d * 1.02) M.lec({ d: Math.min(d, 40000), p: Math.max(M.v.p, 46) }); });
   }
   function panel(o, cofnij){ miejsca.classList.toggle("wid", o); rama.classList.toggle("panel", o); guzik("miejsca").setAttribute("aria-expanded", String(o)); if (o) miejsca.querySelector(".mapa-x").focus({ preventScroll: true }); else if (cofnij) guzik("miejsca").focus({ preventScroll: true }); }
   function granica(n){
@@ -280,16 +285,19 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
     var w = b.dataset.warstwa, s = b.dataset.ster;
     if (w === "miejsca") return panel(!miejsca.classList.contains("wid"));
     if (w === "oferty"){ var tak = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(tak)); if (M){ M.pokazOferty = tak; M.brudne = true; M.obudz(); } return; }
-    if (w){ if (stan === w){ warstwa(null); opis(null); } else warstwa(w); return; }
-    if (s === "przybliz" || s === "oddal"){ if (M){ M.przerwij(); M.zoom(s === "przybliz" ? .6 : 1.65); M.ogranicz(); M.obudz(); } }
-    if (s === "start"){ warstwa(null); opis(null); granica(null); if (M){ M.wybierz(null); M.lec(START()); } }
+    if (w){ if (stan === w){ var co = karta.dataset.co; warstwa(null); opis(co === w ? null : co); } else warstwa(w); return; }
+    if (s === "przybliz" || s === "oddal"){ if (M) M.przybliz(s === "przybliz" ? .58 : 1.72); }
+    if (s === "gora" && M){ var g2 = M.zGory(); M.reczne = true; M.lec(g2 ? { p: 44 } : { p: 89, a: 0 }, .9); }
+    if (s === "do-punktu" && M && M.znak) M.lec({ x: M.znak.x, y: M.znak.y, d: Math.min(M.v.d * .5, 900) });
+    if (s === "start"){ warstwa(null); opis(null); granica(null); if (M){ M.wybierz(null); M.reczne = false; M.lec(START()); } }
     if (s === "pelny") pelny(!rama.classList.contains("pelna"));
-    if (s === "zamknij"){ var g = stan && guzik(stan); warstwa(null); opis(null); granica(null); if (M) M.wybierz(null); if (g) g.focus({ preventScroll: true }); }
+    if (s === "zamknij"){ var g = stan && guzik(stan); opis(null); granica(null); if (M) M.wybierz(null); if (g) g.focus({ preventScroll: true }); }
     if (s === "zamknij-miejsca") panel(false, true);
   });
   document.addEventListener("keydown", function(e){ if (e.key !== "Escape") return; if (miejsca.classList.contains("wid")) panel(false, true); else if (rama.classList.contains("pelna")) pelny(false); });
   document.addEventListener("click", function(e){ if (!miejsca.classList.contains("wid")) { var a = e.target.closest('a[href="#obszar"]'); if (a){ e.preventDefault(); rama.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); panel(true); } return; } if (!miejsca.contains(e.target) && !e.target.closest('[data-warstwa="miejsca"]') && !e.target.closest('a[href="#obszar"]')) panel(false); });
-  var pt = 0; function podpowiedz(t){ podp.textContent = t; podp.classList.add("wid"); clearTimeout(pt); pt = setTimeout(function(){ podp.classList.remove("wid"); }, 1700); }
+  var pt = 0; function podpowiedz(t){ podp.textContent = t; podp.classList.add("wid"); clearTimeout(pt); pt = setTimeout(function(){ podp.classList.remove("wid"); }, 3200); }
+  var zg = false; function tryb(g){ var b = rama.querySelector('[data-ster="gora"]'), t = g ? b.dataset.trzy : b.dataset.gora; b.textContent = g ? "3D" : "2D"; b.setAttribute("aria-label", b.textContent + ", " + t); b.title = t; }
 
   /* współrzędne geograficzne → metry od Rynku Głównego (ta sama projekcja co dane mapy) */
   function metry(lat, lon){
@@ -306,28 +314,47 @@ var MAPA = { oferty: [], pokaz: null, ustaw: function(){} };
   }
   MAPA.ustaw = function(L){ MAPA.oferty = L; ofertyNaMape(); if (M && M.auto){ M.lec(START()); M.auto = !RM; } };
   MAPA.zapytanie = zapytanie; window.AM = MAPA; /* używa tego podgląd z narzedzia/podglad.py */
-  MAPA.pokaz = function(id){ if (!M) return; rama.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); warstwa(null); granica(null); M.wybierz(id); };
+  MAPA.pokaz = function(id){ if (!M) return; (tel.matches ? pole : rama).scrollIntoView({ block: tel.matches ? "center" : "start", behavior: RM ? "auto" : "smooth" }); warstwa(null); granica(null); M.wybierz(id); };
   function wybrana(o){
-    if (!o) return; var q = MAPA.oferty.filter(function(x){ return x.id === o.id; })[0], e = karta.querySelector('[data-opis="oferta"]'); if (!q) return; e.textContent = "";
+    if (!o) return; M.reczne = true; var q = MAPA.oferty.filter(function(x){ return x.id === o.id; })[0], e = karta.querySelector('[data-opis="oferta"]'); if (!q) return; e.textContent = "";
     if (q.zdjecie){ var im = el("img", "zdj"); im.src = q.zdjecie; im.alt = ""; e.appendChild(im); }
-    if (q.znak) e.appendChild(el("span", "przyk", q.znak));
-    e.appendChild(el("span", "cena", q.cena)); e.appendChild(el("b", null, q.tytul)); e.appendChild(el("p", null, q.parametry));
+    var op = el("div", "of-op"); if (q.znak) op.appendChild(el("span", "przyk", q.znak)); op.appendChild(el("span", "cena", q.cena)); op.appendChild(el("b", null, q.tytul)); op.appendChild(el("p", null, q.parametry)); e.appendChild(op);
+    var st = el("p", "of-stan"); e.appendChild(st); var W = metry(q.lat, q.lon); M.sprawdz(W[0], W[1]).then(function(w){ var H = wiersze(w).filter(function(r){ return r[2]; }); st.textContent = H.length ? H.map(function(r){ return r[0] + ": " + r[1]; }).join(" · ") : D.mapa.punkt.nic; kadr(); }).catch(function(){ st.remove(); });
     if (q.otworz){ var b = el("button", "btn", e.dataset.zobacz); b.type = "button"; b.addEventListener("click", q.otworz); e.appendChild(b); }
-    ["zabytki", "powodz", "lotnisko"].forEach(function(w){ guzik(w).setAttribute("aria-pressed", "false"); M.warstwa(w, false); }); stan = ""; granica(null); opis("oferta");
+    granica(null); opis("oferta");
+  }
+  /* wynik sprawdzenia punktu w słowach: [nazwa, stan, czy to ważne] */
+  function wiersze(w){
+    var T = D.mapa.punkt, S = T.stany, N = T.nazwy, p = w.pola, o = [], m = function(t, d, k){ return t.replace("{m}", String(Math.max(10, Math.round(d / 10) * 10))).replace("{kv}", String(k || "")); };
+    var strefa = function(d, poza){ return d != null && d > -60 ? [m(S.blisko, -d), 1] : [poza, 0]; }, dod = function(n, r){ o.push([N[n], r[0], r[1]]); };
+    var P = p.powodz || [], G = p.grunt || [], L = p.lotnisko || [], Z = p.zabytki || [];
+    dod("powodz", P[0] > 0 ? [S.powodz1, 2] : P[1] > 0 ? [S.powodz5, 2] : P[2] > 0 ? [S.wal, 2] : strefa(P.length ? Math.max(P[0], P[1], P[2]) : null, S.poza));
+    dod("grunt", G[0] > 0 ? [S.osuwisko, 2] : G[1] > 0 ? [S.zagrozony, 2] : strefa(G.length ? Math.max(G[0], G[1]) : null, S.poza)); if (G[2] > 0) dod("kopalnia", [S.kopalnia, 2]);
+    dod("lotnisko", L[2] > 0 ? [S.A, 2] : L[1] > 0 ? [S.B, 2] : L[0] > 0 ? [S.C, 2] : strefa(L.length ? L[0] : null, S.poza));
+    dod("zabytki", Z[1] > -2 ? [S.budynek, 2] : Z[0] > 0 ? [S.obszar, 2] : Z[1] > -15 ? [S.obok, 1] : [S.poza_rej, 0]);
+    dod("linie", w.linia < 500 ? [m(S.linia, w.linia, w.kv), w.linia < 120 ? 2 : 1] : [S.daleko, 0]); return o;
+  }
+  var nrP = 0;
+  function punkt(x, y){
+    var e = karta.querySelector('[data-opis="punkt"]'), dl = e.querySelector("dl"), st = e.querySelector(".stan"), nr = ++nrP; if (M.wybrana) M.wybierz(null); dl.textContent = ""; st.textContent = D.mapa.punkt.wczytuje; M.reczne = true; M.ustawZnak(x, y); opis("punkt");
+    M.sprawdz(x, y).then(function(w){ if (nr !== nrP) return; st.textContent = w.obszar ? "" : D.mapa.punkt.poza_obszarem; if (w.obszar) wiersze(w).forEach(function(r){ var d = el("div", r[2] > 1 ? "tak" : r[2] ? "obok" : null); d.appendChild(el("dt", null, r[0])); d.appendChild(el("dd", null, r[1])); dl.appendChild(d); }); kadr();
+      var a = M.znak && M.znak.el.getBoundingClientRect(), k = karta.getBoundingClientRect(); if (a && a.bottom > k.top - 10 && a.top < k.bottom && a.left < k.right) M.lec({ x: x, y: y }, .8); });
   }
 
+  /* jedna podpowiedź, gdy mapa jest na ekranie: jak nią ruszać */
+  function zacheta(){ if (!palec){ pole.addEventListener("mouseenter", function(){ if (!M.reczne) podpowiedz(podp.dataset.mysz); }, { once: true }); return; } var o = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })){ o.disconnect(); if (!M.reczne) podpowiedz(podp.dataset.palec); } }, { threshold: .7 }); o.observe(pole); }
   function wczytaj(){
     var gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch (x) {}
     if (!gl || typeof DecompressionStream === "undefined"){ sek.classList.add("bez-3d"); return; }
     var z = gl.getExtension("WEBGL_lose_context"); if (z) z.loseContext();
     import(D.mapa.skrypt).then(function(m){
-      M = new m.Mapa(pole, { dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, naWybor: wybrana, naPodpowiedz: function(){ podpowiedz(podp.dataset.mysz); } });
+      M = new m.Mapa(pole, { dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, teksty: D.mapa.etykiety, naWybor: wybrana, naPunkt: punkt, naCiag: function(){ podp.classList.remove("wid"); }, naRuch: function(){ var g = M.zGory(); if (g !== zg) tryb(zg = g); } });
       window.__mapa = M; M.v = START(); M.c = START(); M.auto = !RM;
       return M.gotowa;
     }).then(function(){
       M.lec(START()); M.auto = !RM; kadr(); window.addEventListener("resize", kadr); ofertyNaMape(); if (stan){ var s = stan; stan = ""; warstwa(s); }
       fetch(D.mapa.dane + "miejsca.json").then(function(r){ return r.json(); }).then(function(L){ M.ustawMiejsca(L); }); if (poStarcie) poStarcie();
-      var t0 = Date.now(); (function czekaj(){ var n = 0; M.kafle.forEach(function(k){ if (k.stan === 2) n++; }); if (n >= (tel.matches ? 5 : 8) || Date.now() - t0 > 9000){ sek.classList.add("gotowa"); if (palec) podpowiedz(podp.dataset.palec); } else setTimeout(czekaj, 120); })();
+      var t0 = Date.now(); (function czekaj(){ var n = 0; M.kafle.forEach(function(k){ if (k.stan === 2) n++; }); if (n >= (tel.matches ? 5 : 8) || Date.now() - t0 > 9000){ sek.classList.add("gotowa"); zacheta(); } else setTimeout(czekaj, 120); })();
     }).catch(function(x){ sek.classList.add("bez-3d"); if (window.console) console.warn("mapa:", x); });
   }
   if ("IntersectionObserver" in window){ var ob = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })){ ob.disconnect(); wczytaj(); } }, { rootMargin: "60% 0px" }); if (document.readyState === "complete") ob.observe(rama); else window.addEventListener("load", function(){ ob.observe(rama); }); }
