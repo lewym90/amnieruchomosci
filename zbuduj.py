@@ -9,8 +9,10 @@ do programu to skopiowanie szablonów i zaimportowanie JSON-ów do bazy (opis
 w docs/PRZEKAZANIE-MOJA-AGENCJA.md). Nie edytuj index.html, en/, uk/ ani static/
 ręcznie: każde budowanie zapisuje je od nowa.
 
-Powstają: strona główna i cztery usługi w trzech językach, a po polsku także poradniki
-(zrodla/poradniki/pl/*.md) i dzielnice Krakowa (zrodla/dzielnice/pl.json).
+Powstają: strona główna, cztery usługi oraz oferty (lista, sprzedaż, wynajem i osobna strona każdej
+oferty) w trzech językach, a po polsku także poradniki (zrodla/poradniki/pl/*.md) i dzielnice Krakowa
+(zrodla/dzielnice/pl.json). Oferty: zrodla/oferty/oferty.json (eksport z programu biura), a dopóki go
+nie ma, zmyślone przykłady z zrodla/przyklady/.
 """
 
 import hashlib
@@ -242,6 +244,18 @@ USLUGI = {
 }  # fmt: skip
 
 
+def wczytaj_oferty(w):
+    """Prawdziwe oferty z programu biura (zrodla/oferty/), a gdy ich nie ma, zmyślone przykłady (zrodla/przyklady/)."""
+    for folder, przyklad in (("oferty", False), ("przyklady", True)):
+        plik = ZRODLA / folder / "oferty.json"
+        if not plik.exists() or (przyklad and not w["oferty_przykladowe"]["wlaczone"]):
+            continue
+        dane = json.loads(plik.read_text(encoding="utf-8"))
+        if dane.get("wlaczona") and dane.get("oferty"):
+            return dict(dane, folder=folder, przyklad=dane["przyklad"] if przyklad else None)
+    return {"oferty": [], "folder": "", "przyklad": None}
+
+
 def main():
     w = wczytaj("wspolne")
     baza = w["strona"]["sciezka_bazowa"]
@@ -261,6 +275,8 @@ def main():
     from django.template.loader import render_to_string
     from django.templatetags.static import static
 
+    import strona_oferty
+
     wersja = wersja_plikow()
 
     # pliki statyczne: zrodla/statyczne/strona → static/strona
@@ -270,10 +286,11 @@ def main():
     shutil.copytree(ZRODLA / "statyczne", cel_static)
     if not w["podstrony"]["dzielnice"]:
         shutil.rmtree(cel_static / "strona/dzielnice", ignore_errors=True)
-    przyklady = w["oferty_przykladowe"]["wlaczone"] and (ZRODLA / "przyklady/oferty.json").exists()
-    if przyklady:
-        shutil.copytree(ZRODLA / "przyklady", cel_static / "strona/przyklady")
-    for k in ("uslugi", "poradniki", "obszar", "en", "uk"):
+    dane_of = wczytaj_oferty(w)
+    if dane_of["folder"]:
+        shutil.copytree(ZRODLA / dane_of["folder"] / "zdjecia", cel_static / "strona" / dane_of["folder"])
+    tresci = {j["kod"]: wczytaj(j["kod"]) for j in w["jezyki"]}
+    for k in ("uslugi", "poradniki", "obszar", "en", "uk", tresci["pl"]["oferty"]["adresy"]["lista"]):
         shutil.rmtree(KATALOG / k, ignore_errors=True)
 
     jezyki = w["jezyki"]
@@ -282,10 +299,10 @@ def main():
         j["href"] = baza + j["sciezka"]
     domena = w["strona"]["adres"][: -len(baza)] if w["strona"]["adres"].endswith(baza) else w["strona"]["adres"].rstrip("/")
 
-    bledy, adresy_stron = [], []
+    bledy, adresy_stron = [], []  # adresy_stron: (adres, data zmiany, zdjęcia)
     z_mapa = w["mapa"]["wlaczona"]
 
-    def zapisz(szablon, sciezka, kontekst):
+    def zapisz(szablon, sciezka, kontekst, zmieniono="", zdjecia=(), w_mapie=True):
         html = render_to_string(szablon, kontekst)
         html = re.sub(r"\n[ \t]*(?=\n)", "", html)
         if "§BRAK§" in html:
@@ -293,10 +310,11 @@ def main():
         cel = KATALOG / sciezka / "index.html"
         cel.parent.mkdir(parents=True, exist_ok=True)
         cel.write_text(html, encoding="utf-8")
-        adresy_stron.append(w["strona"]["adres"] + sciezka)
+        if w_mapie:
+            adresy_stron.append((w["strona"]["adres"] + sciezka, zmieniono, zdjecia))
 
     for j in jezyki:
-        t = wczytaj(j["kod"])
+        t = tresci[j["kod"]]
         pl = j["kod"] == "pl"
         pola = pola_firmy(w, t)
         uklad = [
@@ -306,8 +324,7 @@ def main():
         ]
         dane_js = {
             "jezyk": j["kod"],
-            "program": w["program"],
-            "przyklady": static("strona/przyklady/") if przyklady else "",
+            "program": {"zapytania": w["program"]["zapytania"]},
             "email": w["firma"]["email"],
             "teksty": t["js"],
             "formularz": {
@@ -321,6 +338,28 @@ def main():
         poradniki = wczytaj_poradniki(t, j["href"]) if pl and w["podstrony"]["poradniki"] else []
         dzielnice = wczytaj_dzielnice(t, j["href"], static, poradniki) if pl and w["podstrony"]["dzielnice"] else []
         uslugi = [dict(u, adres=f"{j['href']}uslugi/{u['slug']}/") for u in t["uslugi"]["lista"]]
+
+        # ---- oferty w tym języku
+        O, adr = t["oferty"], t["oferty"]["adresy"]
+        sc_ofert = [strona_oferty.sciezki(o, tresci) for o in dane_of["oferty"]]
+        oferty = [
+            strona_oferty.przygotuj(o, t, j["kod"], j["href"] + sc[j["kod"]], lambda u: static(f"strona/{dane_of['folder']}/{u}"), dane_of["przyklad"])
+            for o, sc in zip(dane_of["oferty"], sc_ofert, strict=True)
+        ]
+        filtry = []
+        for klucz in ("wszystkie", "sprzedaz", "najem"):
+            lista_f = [o for o in oferty if klucz in ("wszystkie", o["tryb"])]
+            if lista_f and (klucz == "wszystkie" or len(lista_f) < len(oferty)):
+                filtry.append({"klucz": klucz, "nazwa": O["filtr"][klucz], "ile": len(lista_f), "lista": lista_f, "adres": f"{j['href']}{adr['lista']}/" + (f"{adr[klucz]}/" if klucz != "wszystkie" else "")})
+        lata = [x for x in (dane_of.get("statystyki") or {}).get("transakcje_w_roku", []) if x["liczba"] > 0][-3:]
+        oferty_liczby = " · ".join(t["js"]["transakcje_rok"].format(liczba=x["liczba"], forma=strona_oferty.odmiana(x["liczba"], t["js"]["transakcje"], j["kod"]), rok=x["rok"]) for x in reversed(lata))
+        dane_mapy = {
+            "skrypt": static("strona/mapa/mapa.js") + "?v=" + wersja,
+            "pracownik": static("strona/mapa/kafel.js") + "?v=" + wersja,
+            "dane": static("strona/mapa/dane/"),
+            "etykiety": t["mapa"]["etykiety"],
+            "punkt": t["mapa"]["punkt"],
+        } if z_mapa else None  # fmt: skip
         wspolny = {
             "jezyk": j["kod"],
             "t": t,
@@ -335,22 +374,22 @@ def main():
             "uslugi": uslugi,
             "poradniki": poradniki,
             "dzielnice": dzielnice,
-            "adresy": {"poradniki": j["href"] + "poradniki/", "obszar": j["href"] + "obszar/"},
+            "adresy": {"poradniki": j["href"] + "poradniki/", "obszar": j["href"] + "obszar/", "oferty": filtry[0]["adres"] if filtry else ""},
             "dom": "",
+            "z_mapa": z_mapa,
+            "oferty": oferty,
+            "filtry": filtry,
+            "oferty_liczby": oferty_liczby,
+            "oferty_tytul": dane_of["przyklad"]["tytul"][j["kod"]] if dane_of["przyklad"] else O["tytul_aktualne"],
+            "oferty_opis": dane_of["przyklad"]["opis"][j["kod"]] if dane_of["przyklad"] else O["opis_aktualne"],
         }
         glowna = {
             "tytul": t["meta"]["tytul"], "opis": t["meta"]["opis"], "og_tytul": t["meta"]["og_tytul"], "og_opis": t["meta"]["og_opis"],
-            "rodzaj": "website", "wersje": jezyki, "jezyki": jezyki,
+            "rodzaj": "website", "wersje": jezyki, "jezyki": jezyki, "obraz": "", "przyklad": False, "klasa": "",
         }  # fmt: skip
         zapisz("strona/glowna.html", j["sciezka"], dict(
             wspolny, strona=glowna, uklad=uklad, adres_kanoniczny=j["adres"], dane_strukturalne=dane_strukturalne(w, t, j["adres"]),
-            dane_js=dict(dane_js, mapa={
-                "skrypt": static("strona/mapa/mapa.js") + "?v=" + wersja,
-                "pracownik": static("strona/mapa/kafel.js") + "?v=" + wersja,
-                "dane": static("strona/mapa/dane/"),
-                "etykiety": t["mapa"]["etykiety"],
-                "punkt": t["mapa"]["punkt"],
-            } if z_mapa else None),
+            dane_js=dict(dane_js, mapa=dane_mapy, oferty=strona_oferty.dla_mapy(oferty)),
         ))  # fmt: skip
 
         # ---- podstrony
@@ -359,12 +398,13 @@ def main():
         p_t = t["podstrony"]
         biuro = {"@type": "RealEstateAgent", "name": w["firma"]["marka"], "url": w["strona"]["adres"]}
 
-        def podstrona(szablon, sciezka, tytul, opis, okruszki, dane, wielojezyczna=False, rodzaj="website", ld=None, **k):
+        def podstrona(szablon, sciezka, tytul, opis, okruszki, dane, wielojezyczna=False, rodzaj="website", ld=None, sciezki=None, strona_plus=None, zapis=None, **k):
             adres = j["adres"] + sciezka
-            inne = [dict(x, href=x["href"] + sciezka, adres=x["adres"] + sciezka) for x in jezyki] if wielojezyczna else [dict(x) for x in jezyki]
+            sciezki = sciezki or {x["kod"]: sciezka for x in jezyki}
+            inne = [dict(x, href=x["href"] + sciezki[x["kod"]], adres=x["adres"] + sciezki[x["kod"]]) for x in jezyki] if wielojezyczna else [dict(x) for x in jezyki]
             if not wielojezyczna:
                 inne[0] = dict(inne[0], href=dom + sciezka, adres=adres)
-            strona = {"tytul": tytul, "opis": opis, "og_tytul": tytul, "og_opis": opis, "rodzaj": rodzaj, "wersje": inne if wielojezyczna else [], "jezyki": inne}
+            strona = {"tytul": tytul, "opis": opis, "og_tytul": tytul, "og_opis": opis, "rodzaj": rodzaj, "wersje": inne if wielojezyczna else [], "jezyki": inne, "obraz": "", "przyklad": False, "klasa": "", **(strona_plus or {})}
             okr = {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": n, "name": o["nazwa"], "item": domena + (o["adres"] or dom + sciezka)}
                 for n, o in enumerate([{"nazwa": p_t["menu"], "adres": dom}] + okruszki, 1)]}
@@ -374,7 +414,32 @@ def main():
             zapisz(szablon, j["sciezka"] + sciezka, dict(
                 wspolny, **koniec, dom=dom, pola=pola_pod, strona=strona, adres_kanoniczny=adres, okruszki=okruszki,
                 dane_strukturalne=json.dumps(graf, ensure_ascii=False).replace("<", "\\u003c"), **dane, **k,
-            ))  # fmt: skip
+            ), **(zapis or {}))  # fmt: skip
+
+        # oferty: lista, sprzedaż, wynajem i osobna strona każdej nieruchomości
+        przyk = bool(dane_of["przyklad"])
+        js_of = lambda lista: dict(dane_js, mapa=dane_mapy, oferty=strona_oferty.dla_mapy(lista))  # noqa: E731
+        zapis_of = {"w_mapie": not (przyk and w["strona"]["indeksowanie"])}
+        for f in filtry:
+            sc = {x["kod"]: "/".join(y for y in (tresci[x["kod"]]["oferty"]["adresy"]["lista"], tresci[x["kod"]]["oferty"]["adresy"].get(f["klucz"], "")) if y) + "/" for x in jezyki}
+            okr = [{"nazwa": O["wszystkie"], "adres": "" if f["klucz"] == "wszystkie" else filtry[0]["adres"]}] + ([{"nazwa": f["nazwa"], "adres": ""}] if f["klucz"] != "wszystkie" else [])
+            podstrona(
+                "strona/podstrony/oferty.html", sc[j["kod"]], *O["meta"][f["klucz"]], okr,
+                {"lista": f["lista"], "wybrany": f["klucz"], "naglowek": O["tytuly"][f["klucz"]], "dane_js": js_of(f["lista"])}, wielojezyczna=True, sciezki=sc,
+                ld={"@type": "ItemList", "numberOfItems": f["ile"], "itemListElement": [{"@type": "ListItem", "position": n, "url": domena + o["adres"], "name": o["tytul"]} for n, o in enumerate(f["lista"], 1)]},
+                strona_plus={"przyklad": przyk, "klasa": "strona-ofert"}, zapis=zapis_of,
+            )  # fmt: skip
+        for o, sc in zip(oferty, sc_ofert, strict=True):
+            f = next((x for x in filtry if x["klucz"] == o["tryb"]), filtry[0])
+            inne_of = ([x for x in oferty if x is not o and x["tryb"] == o["tryb"]] + [x for x in oferty if x["tryb"] != o["tryb"]])[:3]
+            okr = [{"nazwa": O["wszystkie"], "adres": filtry[0]["adres"]}] + ([{"nazwa": f["nazwa"], "adres": f["adres"]}] if f["klucz"] != "wszystkie" else []) + [{"nazwa": o["nazwa"], "adres": ""}]
+            zdj = [domena + x["url"] for x in o["zdjecia"]]
+            podstrona(
+                "strona/podstrony/oferta.html", sc[j["kod"]], o["meta_tytul"], skrot(o["meta_opis"]), okr,
+                {"o": o, "inne": inne_of, "zdjecia_wszystkie": O["zdjecia_wszystkie"].format(n=len(o["zdjecia"])), "dane_js": js_of([o])}, wielojezyczna=True, sciezki=sc,
+                ld=dict(o["ld"], url=j["adres"] + sc[j["kod"]], image=zdj, inLanguage=j["kod"], provider=biuro), strona_plus={"przyklad": przyk, "klasa": "strona-oferty", "obraz": domena + o["podglad"] if o["podglad"] else "", "og_tytul": f"{o['nazwa']}, {o['cena']}".replace("\u00a0", " ")},
+                zapis=dict(zapis_of, zmieniono=o["zmieniono"], zdjecia=zdj),
+            )  # fmt: skip
 
         for u in uslugi:
             pyt, por = USLUGI[u["slug"]]
@@ -403,9 +468,10 @@ def main():
                     ld={"@type": "Service", "name": d["naglowek"], "provider": biuro, "areaServed": {"@type": "Place", "name": d["nazwa"], "containedInPlace": {"@type": "City", "name": "Kraków"}}},
                 )  # fmt: skip
 
-    (KATALOG / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{a}</loc></url>\n" for a in adresy_stron) + "</urlset>\n", encoding="utf-8")  # fmt: skip
+    mapa_strony = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for adres, zmieniono, zdjecia in adresy_stron:
+        mapa_strony.append(f"<url><loc>{adres}</loc>" + (f"<lastmod>{zmieniono}</lastmod>" if zmieniono else "") + "".join(f"<image:image><image:loc>{x}</image:loc></image:image>" for x in zdjecia) + "</url>")
+    (KATALOG / "sitemap.xml").write_text("\n".join(mapa_strony + ["</urlset>", ""]), encoding="utf-8")
     print(f"stron: {len(adresy_stron)}")
 
     t_pl = wczytaj("pl")

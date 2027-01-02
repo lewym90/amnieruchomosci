@@ -2,12 +2,13 @@
   <div class="wrap">
     <div class="band-in">
       <div>
-        <h2 id="h-oferty" data-aktualne="{{ t.oferty.tytul_aktualne }}">{{ t.oferty.tytul_pusty|tekst:pola }}</h2>
-        <p class="oferty-liczby" id="oferty-liczby" hidden></p>
-        <p class="muted" id="oferty-opis" data-aktualne="{{ t.oferty.opis_aktualne }}">{{ t.oferty.opis_pusty|tekst:pola }}</p>
+        <h2 id="h-oferty">{% if oferty %}{{ oferty_tytul }}{% else %}{{ t.oferty.tytul_pusty|tekst:pola }}{% endif %}</h2>
+        {% if oferty_liczby %}<p class="oferty-liczby">{{ oferty_liczby }}</p>{% endif %}
+        <p class="muted">{% if oferty %}{{ oferty_opis }}{% else %}{{ t.oferty.opis_pusty|tekst:pola }}{% endif %}</p>
       </div>
       <a class="btn" href="#zapytanie-szukam">{{ t.oferty.przycisk }}</a>
     </div>
-    <div class="oferty-siatka" id="oferty-lista" hidden></div>
+    {% if oferty %}<div class="oferty-siatka">{% for o in oferty %}{% include "strona/sekcje/_karta_oferty.html" %}{% endfor %}</div>
+    <p class="slot-linki">{% for f in filtry %}<a href="{{ f.adres }}">{% if f.klucz == "wszystkie" %}{{ t.oferty.wszystkie }}{% else %}{{ f.nazwa }}{% endif %}</a>{% endfor %}</p>{% endif %}
   </div>
 </section>

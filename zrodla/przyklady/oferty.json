@@ -310,7 +310,10 @@
       "pl": "Salon",
       "en": "Living room",
       "uk": "Вітальня"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kamienica-1-m.webp"
     },
     {
      "url": "kamienica-2.webp",
@@ -319,7 +322,10 @@
       "pl": "Kuchnia",
       "en": "Kitchen",
       "uk": "Кухня"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kamienica-2-m.webp"
     },
     {
      "url": "kamienica-3.webp",
@@ -328,7 +334,10 @@
       "pl": "Sypialnia",
       "en": "Bedroom",
       "uk": "Спальня"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kamienica-3-m.webp"
     },
     {
      "url": "kamienica-4.webp",
@@ -337,7 +346,10 @@
       "pl": "Łazienka",
       "en": "Bathroom",
       "uk": "Ванна кімната"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kamienica-4-m.webp"
     },
     {
      "url": {
@@ -350,10 +362,18 @@
       "pl": "Rzut",
       "en": "Floor plan",
       "uk": "План"
+     },
+     "szer": 1400,
+     "wys": 1050,
+     "mini": {
+      "pl": "kamienica-rzut-pl-m.webp",
+      "en": "kamienica-rzut-en-m.webp",
+      "uk": "kamienica-rzut-uk-m.webp"
      }
     }
    ],
-   "cena_m2": 21985
+   "cena_m2": 21985,
+   "podglad": "kamienica-podglad.jpg"
   },
   {
    "numer": "PRZYKŁAD-2",
@@ -638,7 +658,10 @@
       "pl": "Salon z kuchnią",
       "en": "Living room with kitchen",
       "uk": "Вітальня з кухнею"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "taras-1-m.webp"
     },
     {
      "url": "taras-2.webp",
@@ -647,7 +670,10 @@
       "pl": "Sypialnia",
       "en": "Bedroom",
       "uk": "Спальня"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "taras-2-m.webp"
     },
     {
      "url": "taras-3.webp",
@@ -656,7 +682,10 @@
       "pl": "Łazienka",
       "en": "Bathroom",
       "uk": "Ванна кімната"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "taras-3-m.webp"
     },
     {
      "url": "taras-4.webp",
@@ -665,7 +694,10 @@
       "pl": "Taras",
       "en": "Terrace",
       "uk": "Тераса"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "taras-4-m.webp"
     },
     {
      "url": {
@@ -678,10 +710,18 @@
       "pl": "Rzut",
       "en": "Floor plan",
       "uk": "План"
+     },
+     "szer": 1400,
+     "wys": 1050,
+     "mini": {
+      "pl": "taras-rzut-pl-m.webp",
+      "en": "taras-rzut-en-m.webp",
+      "uk": "taras-rzut-uk-m.webp"
      }
     }
    ],
-   "cena_m2": 18089
+   "cena_m2": 18089,
+   "podglad": "taras-podglad.jpg"
   },
   {
    "numer": "PRZYKŁAD-3",
@@ -956,7 +996,10 @@
       "pl": "Dom od strony ogrodu",
       "en": "The house from the garden",
       "uk": "Будинок з боку саду"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "dom-1-m.webp"
     },
     {
      "url": "dom-2.webp",
@@ -965,7 +1008,10 @@
       "pl": "Salon z jadalnią",
       "en": "Living and dining room",
       "uk": "Вітальня з їдальнею"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "dom-2-m.webp"
     },
     {
      "url": "dom-3.webp",
@@ -974,7 +1020,10 @@
       "pl": "Kuchnia z wyspą",
       "en": "Kitchen with an island",
       "uk": "Кухня з островом"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "dom-3-m.webp"
     },
     {
      "url": "dom-4.webp",
@@ -983,7 +1032,10 @@
       "pl": "Sypialnia",
       "en": "Bedroom",
       "uk": "Спальня"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "dom-4-m.webp"
     },
     {
      "url": {
@@ -996,6 +1048,13 @@
       "pl": "Rzut parteru",
       "en": "Ground floor plan",
       "uk": "План першого поверху"
+     },
+     "szer": 1400,
+     "wys": 1050,
+     "mini": {
+      "pl": "dom-parter-rzut-pl-m.webp",
+      "en": "dom-parter-rzut-en-m.webp",
+      "uk": "dom-parter-rzut-uk-m.webp"
      }
     },
     {
@@ -1009,10 +1068,18 @@
       "pl": "Rzut piętra",
       "en": "First floor plan",
       "uk": "План другого поверху"
+     },
+     "szer": 1400,
+     "wys": 1050,
+     "mini": {
+      "pl": "dom-pietro-rzut-pl-m.webp",
+      "en": "dom-pietro-rzut-en-m.webp",
+      "uk": "dom-pietro-rzut-uk-m.webp"
      }
     }
    ],
-   "cena_m2": 14592
+   "cena_m2": 14592,
+   "podglad": "dom-podglad.jpg"
   },
   {
    "numer": "PRZYKŁAD-4",
@@ -1252,7 +1319,10 @@
       "pl": "Pokój z aneksem",
       "en": "Main room with kitchenette",
       "uk": "Кімната з кухонною зоною"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kawalerka-1-m.webp"
     },
     {
      "url": "kawalerka-2.webp",
@@ -1261,7 +1331,10 @@
       "pl": "Aneks kuchenny",
       "en": "Kitchenette",
       "uk": "Кухонна зона"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kawalerka-2-m.webp"
     },
     {
      "url": "kawalerka-3.webp",
@@ -1270,7 +1343,10 @@
       "pl": "Biurko przy oknie",
       "en": "Desk by the window",
       "uk": "Стіл біля вікна"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kawalerka-3-m.webp"
     },
     {
      "url": "kawalerka-4.webp",
@@ -1279,7 +1355,10 @@
       "pl": "Łazienka",
       "en": "Bathroom",
       "uk": "Ванна кімната"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "kawalerka-4-m.webp"
     },
     {
      "url": {
@@ -1292,9 +1371,17 @@
       "pl": "Rzut",
       "en": "Floor plan",
       "uk": "План"
+     },
+     "szer": 1400,
+     "wys": 1050,
+     "mini": {
+      "pl": "kawalerka-rzut-pl-m.webp",
+      "en": "kawalerka-rzut-en-m.webp",
+      "uk": "kawalerka-rzut-uk-m.webp"
      }
     }
-   ]
+   ],
+   "podglad": "kawalerka-podglad.jpg"
   },
   {
    "numer": "PRZYKŁAD-5",
@@ -1558,7 +1645,10 @@
       "pl": "Sala z barem",
       "en": "Main room with the bar",
       "uk": "Зал із баром"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "lokal-1-m.webp"
     },
     {
      "url": "lokal-2.webp",
@@ -1567,7 +1657,10 @@
       "pl": "Witryna i stoliki",
       "en": "Shop window and tables",
       "uk": "Вітрина та столики"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "lokal-2-m.webp"
     },
     {
      "url": "lokal-3.webp",
@@ -1576,7 +1669,10 @@
       "pl": "Zaplecze",
       "en": "Back room",
       "uk": "Підсобне приміщення"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "lokal-3-m.webp"
     },
     {
      "url": "lokal-4.webp",
@@ -1585,7 +1681,10 @@
       "pl": "Wejście od ulicy",
       "en": "Street entrance",
       "uk": "Вхід з вулиці"
-     }
+     },
+     "szer": 1152,
+     "wys": 864,
+     "mini": "lokal-4-m.webp"
     },
     {
      "url": {
@@ -1598,10 +1697,18 @@
       "pl": "Rzut",
       "en": "Floor plan",
       "uk": "План"
+     },
+     "szer": 1400,
+     "wys": 1050,
+     "mini": {
+      "pl": "lokal-rzut-pl-m.webp",
+      "en": "lokal-rzut-en-m.webp",
+      "uk": "lokal-rzut-uk-m.webp"
      }
     }
    ],
-   "cena_m2": 18198
+   "cena_m2": 18198,
+   "podglad": "lokal-podglad.jpg"
   }
  ]
 }

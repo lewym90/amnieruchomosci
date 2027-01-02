@@ -295,7 +295,7 @@
   },
   "mapa": {
     "aria": "Trójwymiarowa mapa Krakowa i okolic",
-    "lede": "Trójwymiarowy model Krakowa i czterech powiatów. Każdy przycisk pokazuje jedną rzecz, którą sprawdzamy przed podpisaniem umowy. Wystarczy dotknąć dowolnego miejsca, żeby zobaczyć, w jakich strefach leży.",
+    "lede": "Każdy przycisk pokazuje jedną rzecz, którą sprawdzamy przed podpisaniem umowy. Wystarczy dotknąć dowolnego miejsca, żeby zobaczyć, w jakich strefach leży.",
     "przyciski": {
       "grupa": "Co pokazać na mapie",
       "oferty": "Nasze oferty",
@@ -471,9 +471,9 @@
         "obszar": "obszar w rejestrze",
         "poza": "poza strefą",
         "poza_rej": "poza rejestrem",
-        "blisko": "poza strefą, granica ok. {m} m stąd",
-        "linia": "{kv} kV, ok. {m} m stąd",
-        "daleko": "ponad 500 m stąd"
+        "blisko": "poza strefą, granica ok. {m} m stąd",
+        "linia": "{kv} kV, ok. {m} m stąd",
+        "daleko": "ponad 500 m stąd"
       }
     }
   },
@@ -780,7 +780,62 @@
     "opis_pusty": "Najpierw umowa z właścicielem i weryfikacja, potem publikacja. Szukają Państwo nieruchomości? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
     "tytul_aktualne": "Aktualne oferty",
     "opis_aktualne": "Każda z nich ma podpisaną umowę z właścicielem i przeszła naszą weryfikację. Nic nie pasuje? Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
-    "przycisk": "Podam kryteria poszukiwań"
+    "przycisk": "Podam kryteria poszukiwań",
+    "adresy": {
+      "lista": "oferty",
+      "sprzedaz": "na-sprzedaz",
+      "najem": "do-wynajecia"
+    },
+    "wszystkie_przycisk": "Zobacz wszystkie oferty",
+    "wszystkie": "Wszystkie oferty",
+    "filtr": {
+      "aria": "Rodzaj ofert",
+      "wszystkie": "Wszystkie",
+      "sprzedaz": "Na sprzedaż",
+      "najem": "Do wynajęcia"
+    },
+    "tytuly": {
+      "wszystkie": "Oferty w Krakowie i okolicach",
+      "sprzedaz": "Na sprzedaż w Krakowie i okolicach",
+      "najem": "Do wynajęcia w Krakowie i okolicach"
+    },
+    "meta": {
+      "wszystkie": [
+        "Oferty nieruchomości Kraków i okolice | AM Nieruchomości",
+        "Mieszkania, domy i lokale na sprzedaż i do wynajęcia w Krakowie i okolicach. Zdjęcia, rzuty, ceny i dokładne położenie na mapie 3D."
+      ],
+      "sprzedaz": [
+        "Nieruchomości na sprzedaż Kraków i okolice | AM Nieruchomości",
+        "Mieszkania, domy i lokale na sprzedaż w Krakowie i okolicach. Przed publikacją sprawdzamy dokumenty. Zdjęcia, rzuty, ceny i położenie na mapie 3D."
+      ],
+      "najem": [
+        "Mieszkania do wynajęcia Kraków i okolice | AM Nieruchomości",
+        "Mieszkania i lokale do wynajęcia w Krakowie i okolicach. Zdjęcia, rzuty, pełne koszty i dokładne położenie na mapie 3D."
+      ]
+    },
+    "meta_oferta": "{nazwa}, {okolica}. Cena: {cena}. {opis}",
+    "tryb_w_tytule": {
+      "sprzedaz": "na sprzedaż",
+      "najem": "do wynajęcia"
+    },
+    "mapa": "Mapa",
+    "lista": "Lista",
+    "mapa_aria": "Oferty na mapie 3D",
+    "wybrana": "Wybrana oferta",
+    "zamknij_wybrana": "Zamknij ofertę",
+    "kryteria_tytul": "Nic nie pasuje?",
+    "kryteria_opis": "Wystarczy zostawić kryteria, a odezwiemy się, gdy pojawi się odpowiednia oferta.",
+    "zdjecia_wszystkie": "Wszystkie zdjęcia ({n})",
+    "zdjecia_aria": "Zdjęcia nieruchomości",
+    "zamknij_zdjecia": "Zamknij zdjęcia",
+    "rzut": "Rzut",
+    "rzut_opis": "Układ i wymiary pomieszczeń.",
+    "polozenie": "Położenie",
+    "polozenie_opis": "Budynek z ofertą świeci na jasno. Pod mapą sprawdzenie tego miejsca w danych urzędów.",
+    "inne": "Inne oferty",
+    "zapytanie": "Pytanie o tę ofertę",
+    "zapytanie_opis": "Odpowiemy w ciągu jednego dnia roboczego.",
+    "wyslij": "Wyślij pytanie"
   },
   "kontakt": {
     "kicker": "Kontakt",
@@ -1018,10 +1073,10 @@
           "akapit": "Ta strona nie używa plików cookies, narzędzi analitycznych ani pikseli reklamowych."
         },
         {
-          "akapit": "W pamięci przeglądarki strona zapisuje tylko jedną informację techniczną: że animacja powitalna została już pokazana w tej karcie. Informacja znika po zamknięciu karty. Nie służy do rozpoznawania ani śledzenia odwiedzających."
+          "akapit": "Strona nie zapisuje w przeglądarce żadnych informacji o odwiedzających."
         },
         {
-          "akapit": "Czcionki i zdjęcia strony są pobierane z jej własnego serwera. Lista ofert i zdjęcia ofert są pobierane z serwera programu naszego biura. Link „Okolica na mapie” otwiera serwis OpenStreetMap dopiero po kliknięciu."
+          "akapit": "Czcionki, zdjęcia, oferty oraz mapa są pobierane z własnego serwera strony. Odnośniki do źródeł danych mapy otwierają inne serwisy dopiero po kliknięciu."
         },
         {
           "akapit": "Jeżeli w przyszłości uruchomimy narzędzia analityczne lub reklamowe, zapytamy o zgodę przed ich użyciem i zaktualizujemy tę informację."
@@ -1105,7 +1160,6 @@
   },
   "js": {
     "suwak_wartosc": "Dokumenty odsłonięte w {p}%",
-    "oferta": "Oferta",
     "zdjecie": "zdjęcie {n}",
     "ai_oferta": "Część zdjęć zmodyfikowano z użyciem AI. Opis zmian znajduje się w treści ogłoszenia.",
     "etykiety": {
@@ -1126,8 +1180,6 @@
     "miesiecznie": "zł/mies.",
     "zl": "zł",
     "zl_m2": "zł/m²",
-    "mapa": "Okolica na mapie",
-    "mapa_nota": "Lokalizacja jest przybliżona. Dokładny adres podajemy przy umawianiu oglądania.",
     "opis_po_polsku": "",
     "zapytaj": "Pytam o tę ofertę",
     "zapytanie_oferta": "Pytam o ofertę {numer}: {tytul}.",
@@ -1198,8 +1250,6 @@
     "m2": "m²",
     "blad_telefon": "Numer telefonu wygląda na niepełny. Prosimy go sprawdzić.",
     "blad_email": "Adres e-mail wygląda na niepoprawny. Prosimy go sprawdzić.",
-    "mapa_dokladna": "Na mapie zaznaczony jest dokładny budynek.",
-    "na_mapie": "Pokaż na mapie 3D",
     "opis": "Opis",
     "sprawdzone": "Co sprawdziliśmy przed publikacją",
     "szczegoly": "Szczegóły",

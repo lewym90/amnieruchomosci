@@ -295,7 +295,7 @@
   },
   "mapa": {
     "aria": "Three-dimensional map of Kraków and the surrounding area",
-    "lede": "A three-dimensional model of Kraków and four counties. Each button shows one thing we check before you sign an agreement. Tap any spot to see which zones it lies in.",
+    "lede": "Each button shows one thing we check before you sign an agreement. Tap any spot to see which zones it lies in.",
     "przyciski": {
       "grupa": "What to show on the map",
       "oferty": "Our listings",
@@ -471,9 +471,9 @@
         "obszar": "area in the register",
         "poza": "outside the zone",
         "poza_rej": "not in the register",
-        "blisko": "outside, boundary about {m} m away",
-        "linia": "{kv} kV, about {m} m away",
-        "daleko": "over 500 m away"
+        "blisko": "outside, boundary about {m} m away",
+        "linia": "{kv} kV, about {m} m away",
+        "daleko": "over 500 m away"
       }
     }
   },
@@ -786,7 +786,62 @@
     "opis_pusty": "First an agreement with the owner and the verification, then publication. Looking for a property? Leave your criteria and we will get in touch when a suitable one comes up.",
     "tytul_aktualne": "Current listings",
     "opis_aktualne": "Each of them has a signed agreement with the owner and has passed our verification. Nothing suitable? Leave your criteria and we will get in touch when the right property comes up.",
-    "przycisk": "I’ll leave my criteria"
+    "przycisk": "I’ll leave my criteria",
+    "adresy": {
+      "lista": "listings",
+      "sprzedaz": "for-sale",
+      "najem": "to-let"
+    },
+    "wszystkie_przycisk": "See all listings",
+    "wszystkie": "All listings",
+    "filtr": {
+      "aria": "Type of listing",
+      "wszystkie": "All",
+      "sprzedaz": "For sale",
+      "najem": "To let"
+    },
+    "tytuly": {
+      "wszystkie": "Listings in Kraków and the area",
+      "sprzedaz": "For sale in Kraków and the area",
+      "najem": "To let in Kraków and the area"
+    },
+    "meta": {
+      "wszystkie": [
+        "Property listings in Kraków and the area | AM Nieruchomości",
+        "Flats, houses and commercial units for sale and to let in Kraków and the surrounding area. Photos, floor plans, prices and the exact location on a 3D map."
+      ],
+      "sprzedaz": [
+        "Property for sale in Kraków and the area | AM Nieruchomości",
+        "Flats, houses and commercial units for sale in Kraków and the surrounding area. We check the documents before publishing. Photos, plans, prices, 3D map."
+      ],
+      "najem": [
+        "Flats to let in Kraków and the area | AM Nieruchomości",
+        "Flats and commercial units to let in Kraków and the surrounding area. Photos, floor plans, full costs and the exact location on a 3D map."
+      ]
+    },
+    "meta_oferta": "{nazwa}, {okolica}. Price: {cena}. {opis}",
+    "tryb_w_tytule": {
+      "sprzedaz": "for sale",
+      "najem": "to let"
+    },
+    "mapa": "Map",
+    "lista": "List",
+    "mapa_aria": "Listings on the 3D map",
+    "wybrana": "Selected listing",
+    "zamknij_wybrana": "Close the listing",
+    "kryteria_tytul": "Nothing suitable?",
+    "kryteria_opis": "Leave your criteria and we will get in touch when the right property comes up.",
+    "zdjecia_wszystkie": "All photos ({n})",
+    "zdjecia_aria": "Photos of the property",
+    "zamknij_zdjecia": "Close photos",
+    "rzut": "Floor plan",
+    "rzut_opis": "Layout and room dimensions.",
+    "polozenie": "Location",
+    "polozenie_opis": "The building is lit up on the map. Below it, this spot checked against official data.",
+    "inne": "Other listings",
+    "zapytanie": "Ask about this property",
+    "zapytanie_opis": "We will reply within one working day.",
+    "wyslij": "Send the question"
   },
   "kontakt": {
     "kicker": "Contact",
@@ -1024,10 +1079,10 @@
           "akapit": "This website does not use cookies, analytics tools or advertising pixels."
         },
         {
-          "akapit": "The website stores only one piece of technical information in your browser: that the welcome animation has already been shown in this tab. It disappears when the tab is closed and is not used to recognise or track visitors."
+          "akapit": "The website does not store any information about visitors in the browser."
         },
         {
-          "akapit": "The website’s fonts and images are loaded from its own server. The list of properties and their photos are loaded from the server of our agency’s software. The “Area on the map” link opens OpenStreetMap only when you click it."
+          "akapit": "The fonts, photos, listings and map are loaded from the website’s own server. Links to the map’s data sources open other websites only when you click them."
         },
         {
           "akapit": "If we introduce analytics or advertising tools in the future, we will ask for your consent before using them and update this information."
@@ -1111,7 +1166,6 @@
   },
   "js": {
     "suwak_wartosc": "Documents revealed: {p}%",
-    "oferta": "Listing",
     "zdjecie": "photo {n}",
     "ai_oferta": "Some photos have been modified with AI. The changes are described in the listing text.",
     "etykiety": {
@@ -1132,8 +1186,6 @@
     "miesiecznie": "PLN / month",
     "zl": "PLN",
     "zl_m2": "PLN/m²",
-    "mapa": "Area on the map",
-    "mapa_nota": "The location is approximate. We give the exact address when arranging a viewing.",
     "opis_po_polsku": "The listing description is in Polish.",
     "zapytaj": "Ask about this property",
     "zapytanie_oferta": "I’m asking about listing {numer}: {tytul}.",
@@ -1200,8 +1252,6 @@
     "m2": "m²",
     "blad_telefon": "The phone number looks incomplete. Please check it.",
     "blad_email": "The e-mail address doesn’t look right. Please check it.",
-    "mapa_dokladna": "The map shows the exact building.",
-    "na_mapie": "Show on the 3D map",
     "opis": "Description",
     "sprawdzone": "What we checked before publishing",
     "szczegoly": "Details",

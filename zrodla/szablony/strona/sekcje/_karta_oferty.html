@@ -1,0 +1,4 @@
+<a class="oferta-k" href="{{ o.adres }}" data-id="{{ o.id }}">
+  <div class="fot">{% if o.glowne %}<img src="{{ o.glowne.mini }}" alt="{{ o.glowne.alt }}" width="720" height="540" decoding="async"{% if not zaraz %} loading="lazy"{% endif %}>{% endif %}</div>
+  <div class="tr"><span class="rodz"><span>{{ o.rodzaj }}</span>{% if o.znak %}<b>{{ o.znak }}</b>{% endif %}</span><span class="cena">{{ o.cena }}</span><{% if na_liscie %}h2{% else %}h3{% endif %} class="tyt">{{ o.nazwa }}</{% if na_liscie %}h2{% else %}h3{% endif %}><span class="par">{{ o.krotko }}</span><span class="par gdzie">{{ o.miejsce }}</span></div>
+</a>

@@ -1,0 +1,83 @@
+{% extends "strona/baza.html" %}{% load static strona %}
+{% block tresc %}<article class="oferta">
+  <header class="of-glowa wrap">
+    {% include "strona/podstrony/_okruszki.html" %}
+    <div class="of-tytul">
+      <div><h1>{{ o.nazwa }}{% if o.reszta %}<span class="sr">, </span><span class="h1-r">{{ o.reszta }}</span>{% endif %}</h1><p class="of-gdzie">{{ o.miejsce }}</p></div>
+      <div class="of-cena">{% if o.znak %}<span class="przyk">{{ o.znak }}</span>{% endif %}<p class="cena">{{ o.cena }}</p>{% if o.cena_m2 %}<p class="cena-m">{{ o.cena_m2 }}</p>{% endif %}</div>
+    </div>
+  </header>
+
+  {% if o.zdjecia %}<div class="of-gal" id="of-gal" role="group" aria-label="{{ t.oferty.zdjecia_aria }}">
+    <div class="of-tor" id="of-tor">{% for z in o.zdjecia %}<a href="{{ z.url }}" class="{% if z.rzut %}rzut{% endif %}{% if forloop.first %} glowne{% endif %}" data-opis="{{ z.opis }}"><img src="{{ z.url }}" srcset="{{ z.mini }} 720w, {{ z.url }} {{ z.szer }}w" sizes="{% if forloop.first %}(max-width: 900px) 100vw, 62vw{% else %}(max-width: 900px) 100vw, 31vw{% endif %}" alt="{{ z.alt }}" width="{{ z.szer }}" height="{{ z.wys }}" decoding="async"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></a>{% endfor %}</div>
+    <p class="of-licz" aria-hidden="true"><b>1</b> / {{ o.zdjecia|length }}</p>
+    <button type="button" class="of-wszystkie" id="of-wszystkie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/></svg>{{ zdjecia_wszystkie }}</button>
+  </div>{% endif %}
+
+  <dl class="of-fakty wrap">{% for f in o.fakty %}<div><dt>{{ f.n }}</dt><dd>{{ f.w }}</dd></div>{% endfor %}</dl>
+
+  <div class="of-srodek wrap">
+    <div class="of-tresc">
+      {% if o.uwaga %}<p class="of-uwaga">{{ o.uwaga|tekst:pola }}</p>{% elif o.ai %}<p class="of-uwaga">{{ t.js.ai_oferta }}</p>{% endif %}
+      {% if o.akapity %}<section><h2>{{ t.js.opis }}</h2>{% if o.nota_jezyk %}<p class="uwaga-jezyk">{{ o.nota_jezyk }}</p>{% endif %}{% for a in o.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}</section>{% endif %}
+      {% if o.sprawdzone %}<section><h2>{{ t.js.sprawdzone }}</h2><ul class="of-spr">{% for x in o.sprawdzone %}<li{% if x.uwaga %} class="uw"{% endif %}><b>{{ x.n }}</b><span>{{ x.w|tekst:pola }}</span>{% if x.uwaga %}<i class="sr">{{ t.js.do_zalatwienia }}</i>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+      {% if o.szczegoly %}<section><h2>{{ t.js.szczegoly }}</h2><dl class="of-szcz">{% for x in o.szczegoly %}<div><dt>{{ x.n }}</dt><dd>{{ x.w|tekst:pola }}</dd></div>{% endfor %}</dl></section>{% endif %}
+    </div>
+    <aside class="of-bok"><div class="of-panel">
+      <p class="cena">{{ o.cena }}</p><p class="of-krotko">{{ o.krotko }}</p>
+      <a class="btn" href="#pytanie">{{ t.js.zapytaj }}</a>
+      <button type="button" class="btn ghost" id="of-udostepnij" data-tytul="{{ o.tytul }}">{{ t.js.udostepnij }}</button>
+      <p class="of-nr">{{ t.js.etykiety.numer }}: {{ o.numer }}</p>
+    </div></aside>
+  </div>
+
+  {% if o.rzuty %}<section class="of-rzut jasna" aria-labelledby="h-rzut"><div class="wrap">
+    <div class="of-rzut-g"><h2 id="h-rzut">{{ t.oferty.rzut }}</h2><p>{{ t.oferty.rzut_opis }}</p></div>
+    <div class="of-rzuty ile-{{ o.rzuty|length }}">{% for z in o.rzuty %}<figure><img src="{{ z.url }}" alt="{{ z.alt }}" width="{{ z.szer }}" height="{{ z.wys }}" loading="lazy" decoding="async">{% if o.rzuty|length > 1 %}<figcaption>{{ z.opis }}</figcaption>{% endif %}</figure>{% endfor %}</div>
+  </div></section>{% endif %}
+
+  {% if z_mapa and o.lat %}<section class="of-polozenie" aria-labelledby="h-pol">
+    <div class="wrap of-pol-g"><div><h2 id="h-pol">{{ t.oferty.polozenie }}</h2><p class="of-gdzie">{{ o.miejsce }}</p></div><p>{{ t.oferty.polozenie_opis|tekst:pola }}</p></div>
+    <div class="of-mapka"><div class="mapa-pole" id="mapa-pole" tabindex="0" role="application" aria-label="{{ t.mapa.aria }}">
+      <picture class="mapa-plakat" aria-hidden="true"><source media="(max-width: 900px)" srcset="{% static 'strona/mapa/plakat-pion.webp' %}" width="900" height="900"><img src="{% static 'strona/mapa/plakat.webp' %}" alt="" width="1916" height="920" loading="lazy" decoding="async"></picture>
+      {% include "strona/sekcje/_ster.html" with bez_pelnego=1 %}
+    </div></div>
+    <div class="wrap mapa-pkt" id="of-punkt"><dl></dl><p class="stan"></p><small>{{ t.mapa.uwaga|tekst:pola }} {{ t.mapa.zrodla|tekst:pola }}</small></div>
+  </section>{% endif %}
+
+  <section class="of-pytanie report" id="pytanie" aria-labelledby="h-pyt"><div class="wrap">{% with f=t.kontakt.formularz %}
+    <div><h2 id="h-pyt">{{ t.oferty.zapytanie|tekst:pola }}</h2><p class="lede">{{ t.oferty.zapytanie_opis|tekst:pola }}</p>
+      <div class="of-pyt-o">{% if o.glowne %}<img src="{{ o.glowne.mini }}" alt="" width="720" height="540" loading="lazy" decoding="async">{% endif %}<div><b>{{ o.nazwa }}</b><span>{{ o.miejsce }}</span><span class="cena">{{ o.cena }}</span></div></div></div>
+    <div class="of-form">
+      <form id="f-buy" novalidate data-oferta="{{ o.numer }}">
+        <input type="radio" name="cel" value="szukam" checked hidden><input type="hidden" name="rodzaj" value="{{ o.typ }}"><input type="hidden" name="lokalizacja" value="{{ o.miejsce }}">
+        <label class="field"><span>{{ t.js.pola.wiadomosc }}</span><textarea name="kryteria" maxlength="1200">{{ o.pytanie }}</textarea></label>
+        <label class="field"><span>{{ f.imie }}</span><input name="imie" required autocomplete="given-name" maxlength="80"></label>
+        <div class="grid2">
+          <label class="field"><span>{{ f.telefon }}</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
+          <label class="field"><span>{{ f.email }}</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" spellcheck="false"></label>
+        </div>
+        <p class="hint">{{ f.kontakt_nota }}</p>
+        <label class="hp" aria-hidden="true">Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label>
+        <p class="hint rodo-nota">{{ f.zgoda|tekst:pola }}</p>
+        <p class="err" id="e-buy" role="alert"></p>
+        <button class="btn" type="submit">{{ t.oferty.wyslij }}</button>
+      </form>
+      <div class="done-box" id="d-buy" tabindex="-1"></div>
+    </div>{% endwith %}
+  </div></section>
+
+  {% if inne %}<section class="sec of-inne" aria-labelledby="h-inne"><div class="wrap">
+    <div class="of-inne-g"><h2 id="h-inne">{{ t.oferty.inne }}</h2><a class="more" href="{{ adresy.oferty }}">{{ t.oferty.wszystkie }}</a></div>
+    <div class="oferty-siatka trzy">{% for o in inne %}{% include "strona/sekcje/_karta_oferty.html" %}{% endfor %}</div>
+  </div></section>{% endif %}
+</article>
+<div class="of-belka" id="of-belka"><div><b class="cena">{{ o.cena }}</b><span>{{ o.nazwa }}</span></div><a class="btn" href="#pytanie">{{ t.js.zapytaj }}</a></div>
+<dialog id="dlg-zdjecia" class="dlg-zdjecia" tabindex="-1" autofocus aria-label="{{ t.oferty.zdjecia_aria }}">
+  <div class="zd-tor" id="zd-tor"></div>
+  <p class="zd-pod"><b></b><span></span></p>
+  <button type="button" class="zd-s wst" aria-label="{{ t.js.poprzednie }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="zd-s dal" aria-label="{{ t.js.nastepne }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="zd-s zam" aria-label="{{ t.oferty.zamknij_zdjecia }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="zd-min" id="zd-min"></div>
+</dialog>{% endblock %}

@@ -6,7 +6,6 @@
     "indeksowanie": false
   },
   "program": {
-    "oferty": "https://188-68-247-201.sslip.io/agencja/publiczne/oferty.json",
     "zapytania": ""
   },
   "mapa": {
@@ -14,7 +13,7 @@
     "wlaczona": true
   },
   "oferty_przykladowe": {
-    "_opis": "Zmyślone oferty do obejrzenia strony. false albo usunięcie folderu zrodla/przyklady i python zbuduj.py = znikają w całości. Znikają też same, gdy program biura poda pierwszą prawdziwą ofertę",
+    "_opis": "Zmyślone oferty do obejrzenia strony. false albo usunięcie folderu zrodla/przyklady i python zbuduj.py = znikają w całości, razem ze swoimi stronami. Znikają też same, gdy w zrodla/oferty/oferty.json jest pierwsza prawdziwa oferta",
     "wlaczone": true
   },
   "podstrony": {

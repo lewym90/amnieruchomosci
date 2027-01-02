@@ -33,7 +33,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="/amnieruchomosci/static/strona/fonty/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/amnieruchomosci/static/strona/fonty/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/amnieruchomosci/static/strona/css/strona.css?v=dcac4965e7">
+<link rel="stylesheet" href="/amnieruchomosci/static/strona/css/strona.css?v=3d7e6633b8">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "AM Nieruchomości", "url": "https://lewym90.github.io/amnieruchomosci/en/", "description": "Real estate agency in Kraków and the surrounding area. We check the land register and the documents of every property. Sales, lettings and inheritance cases.", "image": "https://lewym90.github.io/amnieruchomosci/static/strona/img/og.jpg", "logo": "https://lewym90.github.io/amnieruchomosci/static/strona/img/logo.webp", "areaServed": [{"@type": "City", "name": "Kraków"}, {"@type": "AdministrativeArea", "name": "Kraków County"}, {"@type": "AdministrativeArea", "name": "Wieliczka County"}, {"@type": "AdministrativeArea", "name": "Myślenice County"}, {"@type": "AdministrativeArea", "name": "Bochnia County"}], "knowsLanguage": ["pl", "en", "uk"]}</script>
 </head>
@@ -47,7 +47,7 @@
       <li><a href="#uslugi">Services</a></li>
       <li><a href="#raport">Report</a></li>
       <li><a href="#sprawy-trudne">Difficult cases</a></li>
-      <li><a href="#nieruchomosci">Properties</a></li>
+      <li><a href="/amnieruchomosci/en/listings/">Properties</a></li>
       <li><a href="#o-nas">About us</a></li>
       <li><a href="#formalnosci">FAQ</a></li>
       <li class="jezyki" aria-label="Language"><a href="/amnieruchomosci/" hreflang="pl" lang="pl" title="Polski">PL</a><a href="/amnieruchomosci/en/" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/amnieruchomosci/uk/" hreflang="uk" lang="uk" title="Українська">UA</a></li>
@@ -68,74 +68,76 @@
   </div>
 </section>
 <section class="mapa" id="nieruchomosci" aria-labelledby="h-mapa">
+  <div class="mapa-glowa wrap">
+    <h2 id="h-mapa">Here, a listing won’t tell you everything</h2>
+    <p class="lede">Each button shows one thing we check before you sign an agreement. Tap any spot to see which zones it lies in.</p>
+  </div>
   <div class="mapa-rama" id="mapa" data-mapa>
     <div class="mapa-pole" id="mapa-pole" tabindex="0" role="application" aria-label="Three-dimensional map of Kraków and the surrounding area">
-      <picture class="mapa-plakat"><source media="(max-width: 900px)" srcset="/amnieruchomosci/static/strona/mapa/plakat-pion.webp" width="900" height="900"><img src="/amnieruchomosci/static/strona/mapa/plakat.webp" alt="" width="1916" height="920" loading="lazy" decoding="async"></picture>
+      <picture class="mapa-plakat" aria-hidden="true"><source media="(max-width: 900px)" srcset="/amnieruchomosci/static/strona/mapa/plakat-pion.webp" width="900" height="900"><img src="/amnieruchomosci/static/strona/mapa/plakat.webp" alt="" width="1916" height="920" loading="lazy" decoding="async"></picture>
       <div class="mapa-ster" role="group" aria-label="Map controls">
-        <button type="button" data-ster="przybliz" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button type="button" data-ster="oddal" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-        <button type="button" data-ster="gora" class="tryb" aria-label="2D, View from above" title="View from above" data-gora="View from above" data-trzy="3D view">2D</button>
-        <button type="button" data-ster="start" aria-label="Starting view" title="Starting view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/></svg></button>
-        <button type="button" data-ster="pelny" aria-label="Full screen" title="Full screen" data-tak="Close full screen" data-nie="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ot" d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/><path class="zm" d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></svg></button>
-      </div>
+  <button type="button" data-ster="przybliz" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" data-ster="oddal" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <button type="button" data-ster="gora" class="tryb" aria-label="2D, View from above" title="View from above" data-gora="View from above" data-trzy="3D view">2D</button>
+  <button type="button" data-ster="start" aria-label="Starting view" title="Starting view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/></svg></button>
+  <button type="button" data-ster="pelny" aria-label="Full screen" title="Full screen" data-tak="Close full screen" data-nie="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ot" d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/><path class="zm" d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></svg></button>
+</div>
       <ul class="legenda mapa-leg" id="mapa-leg" aria-hidden="true"></ul>
       <p class="mapa-podp" id="mapa-podp" aria-hidden="true" data-mysz="Drag to move. Scroll to zoom, right button to rotate." data-palec="One finger moves, two fingers zoom and rotate."></p>
     </div>
-    <div class="mapa-glowa wrap">
-      <h2 id="h-mapa">Here, a listing won’t tell you everything</h2>
-      <p class="lede">A three-dimensional model of Kraków and four counties. Each button shows one thing we check before you sign an agreement. Tap any spot to see which zones it lies in.</p>
+    <div class="mapa-pasek" role="group" aria-label="What to show on the map">
+      <button type="button" data-warstwa="oferty" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.6V19.500h12V9.6M10 19.500v-5.500h4v5.500"/></svg><span>Our listings</span></button>
+      <button type="button" data-warstwa="zabytki" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500L12 4.500l8 5M5.500 9.500h13M7 9.500V17M10.300 9.500V17M13.700 9.500V17M17 9.500V17M5.500 17h13M4.500 19.500h15"/></svg><span>Heritage</span></button>
+      <button type="button" data-warstwa="powodz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 13c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 17.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1"/></svg><span>Flood risk</span></button>
+      <button type="button" data-warstwa="lotnisko" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.9 0 1.400.9 1.400 2.300v3.700l7.100 4.300v1.900l-7.100-2.200v3.900l2.200 1.600v1.500L12 19.500l-3.600 1V19l2.200-1.600v-3.900l-7.100 2.200v-1.900l7.100-4.300V5.800c0-1.400.5-2.300 1.400-2.300z"/></svg><span>Airport zone</span></button>
+      <button type="button" data-warstwa="grunt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h5.500l3 4.500 2.500 1.500 2 4 4 1.500"/><path d="M3.500 19.500h17"/><path d="M7 9.500l3 4.500M5 13l2.500 3.500M12.500 14.500l1.500 2"/></svg><span>Landslides and mines</span></button>
+      <button type="button" data-warstwa="linie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 20.500l2.500-17h2l2.500 17M9.300 15l5.900-4.500M14.700 15L8.800 10.500M4.500 10.500h15M6.500 6.500h11M4.500 10.500v2M19.500 10.500v2"/></svg><span>Power lines</span></button>
+      <button type="button" data-warstwa="miejsca" aria-expanded="false" aria-controls="obszar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-6.500-5.700-6.500-10.500a6.500 6.500 0 0 1 13 0c0 4.800-6.500 10.500-6.500 10.500z"/><circle cx="12" cy="10" r="2.300"/></svg><span>Where we work</span></button>
     </div>
-    <div class="mapa-dol">
-      <div class="mapa-karta" id="mapa-karta" aria-live="polite">
-        <button type="button" class="mapa-x" data-ster="zamknij" aria-label="Close description"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="mapa-opis" data-opis="zabytki">
-          <h3>Tenement houses and heritage</h3>
-          <ul class="legenda"><li><i class="zn-zloto"></i>building in the register</li><li><i class="zn-zloto-pole"></i>area or complex in the register</li></ul>
-          <p>In gold: buildings and areas entered in the register of historic monuments. Works on such a building may require a permit from the heritage conservator.</p>
-          <p>We also check the municipal list of historic buildings and the rules of the cultural parks: the Old Town, Kazimierz with Stradom, and Nowa Huta. The map does not show these.</p>
-          <small>Source: National Institute of Cultural Heritage (NID), register of monuments, downloaded in December 2026. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
-        </div>
-        <div class="mapa-opis" data-opis="powodz">
-          <h3>Flood risk</h3>
-          <ul class="legenda"><li><i class="zn-woda1"></i>flood once in 100 years or more often</li><li><i class="zn-woda2"></i>flood once in 500 years</li><li><i class="zn-woda3"></i>land at risk if a levee fails</li></ul>
-          <p>In blue: land that may be flooded according to the national flood hazard maps. We check them for the Vistula and its tributaries, including the Wilga, Prądnik, Dłubnia and Serafa. This matters for safety and for the cost of insurance.</p>
-          <small>Source: Polish Waters (Wody Polskie), flood hazard maps, version of 7 September 2022. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
-        </div>
-        <div class="mapa-opis" data-opis="lotnisko">
-          <h3>Balice airport</h3>
-          <ul class="legenda"><li><i class="zn-lot1"></i>zone A</li><li><i class="zn-lot2"></i>zone B</li><li><i class="zn-lot3"></i>zone C</li></ul>
-          <p>In red: the restricted-use area around Kraków-Balice airport, divided into zones A, B and C. It comes with limits on development and requirements for protecting buildings against noise.</p>
-          <p>We check whether the property lies within the area and in which zone.</p>
-          <small>Source: resolution no. XXXII/470/09 of the Małopolska Regional Assembly of 25 May 2009. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
-        </div>
-        <div class="mapa-opis" data-opis="grunt">
-          <h3>Landslides and old mine workings</h3>
-          <ul class="legenda"><li><i class="zn-grunt1"></i>landslide</li><li><i class="zn-grunt2"></i>land at risk of ground movement</li><li><i class="zn-grunt3"></i>Wieliczka salt mine</li></ul>
-          <p>In violet: landslides and land at risk of ground movement from the national register. There are several hundred in Kraków alone, and most of them lie in the Myślenice and Bochnia counties. Building in such a place may require additional ground surveys.</p>
-          <p>In pale blue: the extent of the historic Wieliczka salt mine. In Bochnia the map shows only where the mine is, without the limits of its workings. For a property in that town we check them separately.</p>
-          <small>Source: Polish Geological Institute, Landslide Protection System (SOPO), downloaded on 1 January 2027. Mine: National Institute of Cultural Heritage (NID), register of monuments, entry A-580, downloaded in December 2026. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
-        </div>
-        <div class="mapa-opis" data-opis="linie">
-          <h3>High-voltage power lines</h3>
-          <ul class="legenda"><li><i class="zn-linia"></i>overhead line of 110 kV or more</li></ul>
-          <p>In white: 110, 220 and 400 kV lines. Limits on development may apply next to such a line, and a plot may be subject to a transmission easement.</p>
-          <p>We check the distance from the line and the entries in section III of the land and mortgage register.</p>
-          <small>Source: <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap contributors</a>, as of December 2026. The pylons are simplified. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
-        </div>
-        <div class="mapa-opis" data-opis="miejsce"><h3></h3><p>The gold line marks the boundary.</p><a class="more" href="#" hidden>What we check in this area</a></div>
-        <div class="mapa-opis mapa-pkt" data-opis="punkt"><h3>This spot on the maps</h3><dl></dl><p class="stan"></p><div class="pkt-dol"><button type="button" class="btn ghost" data-ster="do-punktu">Zoom in</button><small>The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small></div></div>
-        <div class="mapa-opis mapa-of" data-opis="oferta" data-zobacz="See the listing"></div>
+    <div class="mapa-karta" id="mapa-karta" aria-live="polite">
+      <button type="button" class="mapa-x" data-ster="zamknij" aria-label="Close description"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="mapa-opis" data-opis="zabytki">
+        <h3>Tenement houses and heritage</h3>
+        <ul class="legenda"><li><i class="zn-zloto"></i>building in the register</li><li><i class="zn-zloto-pole"></i>area or complex in the register</li></ul>
+        <p>In gold: buildings and areas entered in the register of historic monuments. Works on such a building may require a permit from the heritage conservator.</p>
+        <p>We also check the municipal list of historic buildings and the rules of the cultural parks: the Old Town, Kazimierz with Stradom, and Nowa Huta. The map does not show these.</p>
+        <small>Source: National Institute of Cultural Heritage (NID), register of monuments, downloaded in December 2026. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
       </div>
-      <div class="mapa-pasek" role="group" aria-label="What to show on the map">
-        <button type="button" data-warstwa="oferty" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.6V19.500h12V9.6M10 19.500v-5.500h4v5.500"/></svg><span>Our listings</span></button>
-        <button type="button" data-warstwa="zabytki" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500L12 4.500l8 5M5.500 9.500h13M7 9.500V17M10.300 9.500V17M13.700 9.500V17M17 9.500V17M5.500 17h13M4.500 19.500h15"/></svg><span>Heritage</span></button>
-        <button type="button" data-warstwa="powodz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 13c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1M3.500 17.500c1.700-1.500 3.400-1.500 5.100 0s3.400 1.500 5.100 0 3.400-1.500 5.100 0l1.700 1"/></svg><span>Flood risk</span></button>
-        <button type="button" data-warstwa="lotnisko" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.9 0 1.400.9 1.400 2.300v3.700l7.100 4.300v1.900l-7.100-2.200v3.900l2.200 1.600v1.500L12 19.500l-3.600 1V19l2.200-1.600v-3.900l-7.100 2.200v-1.900l7.100-4.300V5.800c0-1.400.5-2.300 1.400-2.300z"/></svg><span>Airport zone</span></button>
-        <button type="button" data-warstwa="grunt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5.500h5.500l3 4.500 2.500 1.500 2 4 4 1.500"/><path d="M3.500 19.500h17"/><path d="M7 9.500l3 4.500M5 13l2.500 3.500M12.500 14.500l1.500 2"/></svg><span>Landslides and mines</span></button>
-        <button type="button" data-warstwa="linie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 20.500l2.500-17h2l2.500 17M9.300 15l5.900-4.500M14.700 15L8.800 10.500M4.500 10.500h15M6.500 6.500h11M4.500 10.500v2M19.500 10.500v2"/></svg><span>Power lines</span></button>
-        <button type="button" data-warstwa="miejsca" aria-expanded="false" aria-controls="obszar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-6.500-5.700-6.500-10.500a6.500 6.500 0 0 1 13 0c0 4.800-6.500 10.500-6.500 10.500z"/><circle cx="12" cy="10" r="2.300"/></svg><span>Where we work</span></button>
+      <div class="mapa-opis" data-opis="powodz">
+        <h3>Flood risk</h3>
+        <ul class="legenda"><li><i class="zn-woda1"></i>flood once in 100 years or more often</li><li><i class="zn-woda2"></i>flood once in 500 years</li><li><i class="zn-woda3"></i>land at risk if a levee fails</li></ul>
+        <p>In blue: land that may be flooded according to the national flood hazard maps. We check them for the Vistula and its tributaries, including the Wilga, Prądnik, Dłubnia and Serafa. This matters for safety and for the cost of insurance.</p>
+        <small>Source: Polish Waters (Wody Polskie), flood hazard maps, version of 7 September 2022. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
       </div>
+      <div class="mapa-opis" data-opis="lotnisko">
+        <h3>Balice airport</h3>
+        <ul class="legenda"><li><i class="zn-lot1"></i>zone A</li><li><i class="zn-lot2"></i>zone B</li><li><i class="zn-lot3"></i>zone C</li></ul>
+        <p>In red: the restricted-use area around Kraków-Balice airport, divided into zones A, B and C. It comes with limits on development and requirements for protecting buildings against noise.</p>
+        <p>We check whether the property lies within the area and in which zone.</p>
+        <small>Source: resolution no. XXXII/470/09 of the Małopolska Regional Assembly of 25 May 2009. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
+      </div>
+      <div class="mapa-opis" data-opis="grunt">
+        <h3>Landslides and old mine workings</h3>
+        <ul class="legenda"><li><i class="zn-grunt1"></i>landslide</li><li><i class="zn-grunt2"></i>land at risk of ground movement</li><li><i class="zn-grunt3"></i>Wieliczka salt mine</li></ul>
+        <p>In violet: landslides and land at risk of ground movement from the national register. There are several hundred in Kraków alone, and most of them lie in the Myślenice and Bochnia counties. Building in such a place may require additional ground surveys.</p>
+        <p>In pale blue: the extent of the historic Wieliczka salt mine. In Bochnia the map shows only where the mine is, without the limits of its workings. For a property in that town we check them separately.</p>
+        <small>Source: Polish Geological Institute, Landslide Protection System (SOPO), downloaded on 1 January 2027. Mine: National Institute of Cultural Heritage (NID), register of monuments, entry A-580, downloaded in December 2026. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
+      </div>
+      <div class="mapa-opis" data-opis="linie">
+        <h3>High-voltage power lines</h3>
+        <ul class="legenda"><li><i class="zn-linia"></i>overhead line of 110 kV or more</li></ul>
+        <p>In white: 110, 220 and 400 kV lines. Limits on development may apply next to such a line, and a plot may be subject to a transmission easement.</p>
+        <p>We check the distance from the line and the entries in section III of the land and mortgage register.</p>
+        <small>Source: <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap contributors</a>, as of December 2026. The pylons are simplified. The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small>
+      </div>
+      <div class="mapa-opis" data-opis="miejsce"><h3></h3><p>The gold line marks the boundary.</p><a class="more" href="#" hidden>What we check in this area</a></div>
     </div>
+    <div class="mapa-slot" id="mapa-slot" aria-live="polite"><div class="slot-tor">
+      <div class="slot-w wid" data-slot="start"><a class="btn-duzy" href="/amnieruchomosci/en/listings/"><span>See all listings</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27M20 4l9 8-9 8"/></svg></a></div>
+      <div class="slot-w slot-of" data-slot="oferta" role="group" aria-label="Selected listing" data-zobacz="See the listing" data-zamknij="Close the listing"></div>
+      <div class="slot-w mapa-pkt" data-slot="punkt"><button type="button" class="mapa-x" data-ster="zamknij-slot" aria-label="Close description"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>This spot on the maps</h3><dl></dl><p class="stan"></p><div class="pkt-dol"><button type="button" class="btn ghost" data-ster="do-punktu">Zoom in</button><small>The map is for guidance only. In the Verification Report we state the position on the day of the check and its source.</small></div></div>
+    </div></div>
+    <p class="slot-linki"><a class="tylko-slot" href="/amnieruchomosci/en/listings/">All listings</a><a href="/amnieruchomosci/en/listings/for-sale/">For sale</a><a href="/amnieruchomosci/en/listings/to-let/">To let</a></p>
     <div class="mapa-miejsca" id="obszar" aria-labelledby="h-obszar">
       <button type="button" class="mapa-x" data-ster="zamknij-miejsca" aria-label="Close description"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="mapa-miejsca-g"><h3 id="h-obszar">Kraków and the four counties around it</h3><p>We work without a fixed office: we meet at the property, at your place or wherever suits you. That way we can go wherever the property is. Outside this area we take on cases by arrangement, especially Verification Reports and difficult cases.</p></div>
@@ -156,17 +158,6 @@
         <li><b>Housing cooperatives</b><p>Many cooperative ownership rights to flats have no land and mortgage register. We establish the legal position with the cooperative and check whether it is worth opening a register before the sale.</p></li>
         <li><b>What may be built next door</b><p>We check whether a local zoning plan covers the area and, if not, which planning decisions have been issued nearby.</p></li>
         </ul>
-    </div>
-    <div class="band" id="oferty">
-      <div class="band-in">
-        <div>
-          <h3 class="jak-h2" id="h-oferty" data-aktualne="Current listings">Every listing appears here only after we have checked the documents</h3>
-          <p class="oferty-liczby" id="oferty-liczby" hidden></p>
-          <p class="muted" id="oferty-opis" data-aktualne="Each of them has a signed agreement with the owner and has passed our verification. Nothing suitable? Leave your criteria and we will get in touch when the right property comes up.">First an agreement with the owner and the verification, then publication. Looking for a property? Leave your criteria and we will get in touch when a suitable one comes up.</p>
-        </div>
-        <a class="btn" href="#zapytanie-szukam">I’ll leave my criteria</a>
-      </div>
-      <div class="oferty-siatka" id="oferty-lista" hidden></div>
     </div>
   </div>
 </section>
@@ -482,7 +473,7 @@
           <li><a href="#uslugi">Services</a></li>
           <li><a href="#raport">Verification Report</a></li>
           <li><a href="#sprawy-trudne">Difficult cases</a></li>
-          <li><a href="#nieruchomosci">Properties</a></li>
+          <li><a href="/amnieruchomosci/en/listings/">Properties</a></li>
           <li><a href="#o-nas">About us</a></li>
           <li><a href="#formalnosci">Rules and FAQ</a></li>
           <li><a href="#kontakt">Contact</a></li>
@@ -506,10 +497,6 @@
     </div>
   </div>
 </footer>
-<dialog id="dlg-oferta" class="dlg-oferta" aria-labelledby="do-t">
-  <div class="dh"><h2 id="do-t">Listing</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
-  <div class="db" id="do-tresc"></div>
-</dialog>
 <dialog id="dlg-rodo" aria-labelledby="dlg-rodo-t">
   <div class="dh"><h2 id="dlg-rodo-t">Information on the processing of personal data</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <div class="db">
@@ -547,8 +534,8 @@
   <div class="dh"><h2 id="dlg-cookies-t">Cookies</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <div class="db">
     <p>This website does not use cookies, analytics tools or advertising pixels.</p>
-    <p>The website stores only one piece of technical information in your browser: that the welcome animation has already been shown in this tab. It disappears when the tab is closed and is not used to recognise or track visitors.</p>
-    <p>The website’s fonts and images are loaded from its own server. The list of properties and their photos are loaded from the server of our agency’s software. The “Area on the map” link opens OpenStreetMap only when you click it.</p>
+    <p>The website does not store any information about visitors in the browser.</p>
+    <p>The fonts, photos, listings and map are loaded from the website’s own server. Links to the map’s data sources open other websites only when you click them.</p>
     <p>If we introduce analytics or advertising tools in the future, we will ask for your consent before using them and update this information.</p>
     </div>
 </dialog>
@@ -582,7 +569,7 @@
     <p>Data processing is described in the <button type="button" class="link" data-open="dlg-rodo">privacy policy</button>. These terms may change for important reasons (changes in law or in the services); we announce changes on the website at least 14 days in advance, and services ordered earlier remain subject to the terms in force on the day of the order. In case of discrepancies, the Polish version prevails.</p>
     </div>
 </dialog>
-<script id="dane-strony" type="application/json">{"jezyk": "en", "program": {"oferty": "https://188-68-247-201.sslip.io/agencja/publiczne/oferty.json", "zapytania": ""}, "przyklady": "/amnieruchomosci/static/strona/przyklady/", "email": "", "teksty": {"suwak_wartosc": "Documents revealed: {p}%", "oferta": "Listing", "zdjecie": "photo {n}", "ai_oferta": "Some photos have been modified with AI. The changes are described in the listing text.", "etykiety": {"rodzaj": "Type", "okolica": "Area", "powierzchnia": "Floor area", "pokoje": "Rooms", "pietro": "Floor", "rok": "Year built", "dzialka": "Plot", "rynek": "Market", "numer": "Listing number", "oplaty": "Additional charges"}, "parter": "ground floor", "pietro": "floor {n}", "z_pieter": "{n} of {m}", "miesiecznie": "PLN / month", "zl": "PLN", "zl_m2": "PLN/m\u00b2", "mapa": "Area on the map", "mapa_nota": "The location is approximate. We give the exact address when arranging a viewing.", "opis_po_polsku": "The listing description is in Polish.", "zapytaj": "Ask about this property", "zapytanie_oferta": "I\u2019m asking about listing {numer}: {tytul}.", "udostepnij": "Share", "skopiowano": "Link copied", "typy": {"mieszkanie": "Flat", "dom": "House", "dzialka": "Plot of land", "lokal_uzytkowy": "Commercial unit", "garaz": "Garage", "inne": "Property"}, "tryby": {"sprzedaz": "for sale", "najem": "to let"}, "rynki": {"pierwotny": "New build", "wtorny": "Resale"}, "pokoje": {"one": "room", "other": "rooms"}, "transakcje": {"one": "transaction completed", "other": "transactions completed"}, "transakcje_rok": "{liczba} {forma} in {rok}", "krok": "Step {n} of 3", "blad_lokalizacja": "Please enter the town or district.", "blad_brak": "Please enter your first name and a phone number or e-mail address.", "blad_wysylki": "The enquiry could not be sent. Please try again or send it from your e-mail program.", "wysylanie": "Sending\u2026", "wyslane_tytul": "Thank you. Your enquiry has arrived.", "wyslane_tekst": "We will reply within one working day.", "poczta_tytul": "Your enquiry is ready to send.", "poczta_tekst": "Just open it in your e-mail program and send it. We will reply within one working day.", "poczta_przycisk": "Open e-mail program", "podglad_tytul": "Enquiry preview", "podglad_tekst": "The form is not yet connected to the agency\u2019s software. This is what the enquiry would look like:", "nowe": "New enquiry", "temat": "Website enquiry: {opis}", "pola": {"sprawa": "Type of case", "rodzaj": "Property", "lokalizacja": "Location", "metraz": "Floor area", "sytuacja": "Legal situation", "wiadomosc": "Message", "imie": "First name", "cel": "Purpose", "kryteria": "Criteria", "telefon": "Phone", "email": "E-mail", "link": "Listing or address", "termin_zadatku": "Deposit due"}, "nie_podano": "not given", "wiecej_pytan": "More questions ({n})", "mniej_pytan": "Fewer questions", "pietra_od_jedynki": false, "m2": "m\u00b2", "blad_telefon": "The phone number looks incomplete. Please check it.", "blad_email": "The e-mail address doesn\u2019t look right. Please check it.", "mapa_dokladna": "The map shows the exact building.", "na_mapie": "Show on the 3D map", "opis": "Description", "sprawdzone": "What we checked before publishing", "szczegoly": "Details", "do_zalatwienia": "Needs attention", "poprzednie": "Previous photo", "nastepne": "Next photo", "powieksz": "Enlarge photo", "pomniejsz": "Close enlarged view"}, "formularz": {"sprawy": {"sprzedaz": "Sale", "najem": "Letting", "sprawa_trudna": "Difficult case"}, "rodzaje": {"mieszkanie": "Flat", "dom": "House", "dzialka": "Plot of land", "lokal_uzytkowy": "Commercial unit"}, "sytuacje": {"uregulowana": "Clear, one owner", "wspolwlasnosc": "Several co-owners", "spadek": "Inheritance, proceedings not completed", "lokator": "Someone is living in the property", "hipoteka": "Mortgage on the property", "nie_wiem": "I don\u2019t know"}, "cele": {"szukam": "I\u2019m looking for a property", "raport": "A report on a property I\u2019ve found"}}, "raport": {"wiecej": "Full contents: 11 sections and sources", "zwin": "Collapse contents"}, "mapa": {"skrypt": "/amnieruchomosci/static/strona/mapa/mapa.js?v=dcac4965e7", "pracownik": "/amnieruchomosci/static/strona/mapa/kafel.js?v=dcac4965e7", "dane": "/amnieruchomosci/static/strona/mapa/dane/", "etykiety": {"lotnisko": "Krak\u00f3w-Balice Airport", "wieliczka": "Wieliczka Salt Mine", "bochnia": "Bochnia Salt Mine"}, "punkt": {"tytul": "This spot on the maps", "wczytuje": "Checking\u2026", "poza_obszarem": "This spot lies outside the area we have data for.", "nic": "Outside the zones shown on the map.", "przybliz": "Zoom in", "nazwy": {"powodz": "Flood", "grunt": "Landslides", "kopalnia": "Salt mine", "lotnisko": "Airport zone", "zabytki": "Heritage register", "linie": "Power lines"}, "stany": {"powodz1": "once in 100 years or more often", "powodz5": "once in 500 years", "wal": "if a levee fails", "osuwisko": "landslide", "zagrozony": "land at risk", "kopalnia": "within the mine\u2019s extent", "A": "zone A", "B": "zone B", "C": "zone C", "budynek": "building in the register", "obok": "listed building next to it", "obszar": "area in the register", "poza": "outside the zone", "poza_rej": "not in the register", "blisko": "outside, boundary about {m} m away", "linia": "{kv} kV, about {m} m away", "daleko": "over 500 m away"}}}}</script>
-<script src="/amnieruchomosci/static/strona/js/strona.js?v=dcac4965e7" defer></script>
+<script id="dane-strony" type="application/json">{"jezyk": "en", "program": {"zapytania": ""}, "email": "", "teksty": {"suwak_wartosc": "Documents revealed: {p}%", "zdjecie": "photo {n}", "ai_oferta": "Some photos have been modified with AI. The changes are described in the listing text.", "etykiety": {"rodzaj": "Type", "okolica": "Area", "powierzchnia": "Floor area", "pokoje": "Rooms", "pietro": "Floor", "rok": "Year built", "dzialka": "Plot", "rynek": "Market", "numer": "Listing number", "oplaty": "Additional charges"}, "parter": "ground floor", "pietro": "floor {n}", "z_pieter": "{n} of {m}", "miesiecznie": "PLN / month", "zl": "PLN", "zl_m2": "PLN/m\u00b2", "opis_po_polsku": "The listing description is in Polish.", "zapytaj": "Ask about this property", "zapytanie_oferta": "I\u2019m asking about listing {numer}: {tytul}.", "udostepnij": "Share", "skopiowano": "Link copied", "typy": {"mieszkanie": "Flat", "dom": "House", "dzialka": "Plot of land", "lokal_uzytkowy": "Commercial unit", "garaz": "Garage", "inne": "Property"}, "tryby": {"sprzedaz": "for sale", "najem": "to let"}, "rynki": {"pierwotny": "New build", "wtorny": "Resale"}, "pokoje": {"one": "room", "other": "rooms"}, "transakcje": {"one": "transaction completed", "other": "transactions completed"}, "transakcje_rok": "{liczba} {forma} in {rok}", "krok": "Step {n} of 3", "blad_lokalizacja": "Please enter the town or district.", "blad_brak": "Please enter your first name and a phone number or e-mail address.", "blad_wysylki": "The enquiry could not be sent. Please try again or send it from your e-mail program.", "wysylanie": "Sending\u2026", "wyslane_tytul": "Thank you. Your enquiry has arrived.", "wyslane_tekst": "We will reply within one working day.", "poczta_tytul": "Your enquiry is ready to send.", "poczta_tekst": "Just open it in your e-mail program and send it. We will reply within one working day.", "poczta_przycisk": "Open e-mail program", "podglad_tytul": "Enquiry preview", "podglad_tekst": "The form is not yet connected to the agency\u2019s software. This is what the enquiry would look like:", "nowe": "New enquiry", "temat": "Website enquiry: {opis}", "pola": {"sprawa": "Type of case", "rodzaj": "Property", "lokalizacja": "Location", "metraz": "Floor area", "sytuacja": "Legal situation", "wiadomosc": "Message", "imie": "First name", "cel": "Purpose", "kryteria": "Criteria", "telefon": "Phone", "email": "E-mail", "link": "Listing or address", "termin_zadatku": "Deposit due"}, "nie_podano": "not given", "wiecej_pytan": "More questions ({n})", "mniej_pytan": "Fewer questions", "pietra_od_jedynki": false, "m2": "m\u00b2", "blad_telefon": "The phone number looks incomplete. Please check it.", "blad_email": "The e-mail address doesn\u2019t look right. Please check it.", "opis": "Description", "sprawdzone": "What we checked before publishing", "szczegoly": "Details", "do_zalatwienia": "Needs attention", "poprzednie": "Previous photo", "nastepne": "Next photo", "powieksz": "Enlarge photo", "pomniejsz": "Close enlarged view"}, "formularz": {"sprawy": {"sprzedaz": "Sale", "najem": "Letting", "sprawa_trudna": "Difficult case"}, "rodzaje": {"mieszkanie": "Flat", "dom": "House", "dzialka": "Plot of land", "lokal_uzytkowy": "Commercial unit"}, "sytuacje": {"uregulowana": "Clear, one owner", "wspolwlasnosc": "Several co-owners", "spadek": "Inheritance, proceedings not completed", "lokator": "Someone is living in the property", "hipoteka": "Mortgage on the property", "nie_wiem": "I don\u2019t know"}, "cele": {"szukam": "I\u2019m looking for a property", "raport": "A report on a property I\u2019ve found"}}, "raport": {"wiecej": "Full contents: 11 sections and sources", "zwin": "Collapse contents"}, "mapa": {"skrypt": "/amnieruchomosci/static/strona/mapa/mapa.js?v=3d7e6633b8", "pracownik": "/amnieruchomosci/static/strona/mapa/kafel.js?v=3d7e6633b8", "dane": "/amnieruchomosci/static/strona/mapa/dane/", "etykiety": {"lotnisko": "Krak\u00f3w-Balice Airport", "wieliczka": "Wieliczka Salt Mine", "bochnia": "Bochnia Salt Mine"}, "punkt": {"tytul": "This spot on the maps", "wczytuje": "Checking\u2026", "poza_obszarem": "This spot lies outside the area we have data for.", "nic": "Outside the zones shown on the map.", "przybliz": "Zoom in", "nazwy": {"powodz": "Flood", "grunt": "Landslides", "kopalnia": "Salt mine", "lotnisko": "Airport zone", "zabytki": "Heritage register", "linie": "Power lines"}, "stany": {"powodz1": "once in 100 years or more often", "powodz5": "once in 500 years", "wal": "if a levee fails", "osuwisko": "landslide", "zagrozony": "land at risk", "kopalnia": "within the mine\u2019s extent", "A": "zone A", "B": "zone B", "C": "zone C", "budynek": "building in the register", "obok": "listed building next to it", "obszar": "area in the register", "poza": "outside the zone", "poza_rej": "not in the register", "blisko": "outside, boundary about {m}\u00a0m away", "linia": "{kv}\u00a0kV, about {m}\u00a0m away", "daleko": "over 500\u00a0m away"}}}, "oferty": [{"id": "PRZYK\u0141AD-1", "lat": 50.063471, "lon": 19.933515, "obrys": [[-11.69, -10.23], [14.06, -6.61], [11.69, 10.23], [-14.06, 6.61]], "wysokosc": 19, "etykieta": "1,790,000\u00a0PLN", "opis": "Flat in a\u00a0historic townhouse, 3\u00a0rooms, 81.42\u00a0m\u00b2, 1,790,000\u00a0PLN", "tytul": "Flat in a\u00a0historic townhouse", "krotko": "81.42\u00a0m\u00b2 \u00b7 3\u00a0rooms \u00b7 floor 2 of 4", "miejsce": "ul.\u00a0Szklanej Latarni 14, Stare Miasto, Krak\u00f3w", "znak": "Example", "zdjecie": "/amnieruchomosci/static/strona/przyklady/kamienica-1-m.webp", "adres": "/amnieruchomosci/en/listings/flat-3-rooms-stare-miasto-krakow-przyklad-1/"}, {"id": "PRZYK\u0141AD-2", "lat": 50.043422, "lon": 19.943875, "obrys": [[-20.22, -0.3], [15.3, -13.23], [20.22, 0.3], [6.69, 5.23], [10.38, 15.38], [-11.6, 23.38]], "wysokosc": 18, "etykieta": "1,060,000\u00a0PLN", "opis": "Flat with a\u00a0terrace, 2\u00a0rooms, 58.60\u00a0m\u00b2, 1,060,000\u00a0PLN", "tytul": "Flat with a\u00a0terrace", "krotko": "58.60\u00a0m\u00b2 \u00b7 2\u00a0rooms \u00b7 floor 4 of 5", "miejsce": "ul.\u00a0Srebrnego Kompasu 5, Podg\u00f3rze, Krak\u00f3w", "znak": "Example", "zdjecie": "/amnieruchomosci/static/strona/przyklady/taras-1-m.webp", "adres": "/amnieruchomosci/en/listings/flat-2-rooms-podgorze-krakow-przyklad-2/"}, {"id": "PRZYK\u0141AD-3", "lat": 50.050299, "lon": 19.918535, "obrys": [[-4.6, -5.27], [6.35, -2.94], [4.6, 5.27], [-6.35, 2.94]], "wysokosc": 7.5, "etykieta": "2,150,000\u00a0PLN", "opis": "House with a\u00a0garden, 5\u00a0rooms, 147.34\u00a0m\u00b2, 2,150,000\u00a0PLN", "tytul": "House with a\u00a0garden", "krotko": "147.34\u00a0m\u00b2 \u00b7 5\u00a0rooms", "miejsce": "ul.\u00a0Papierowych \u017burawi 21, D\u0119bniki, Krak\u00f3w", "znak": "Example", "zdjecie": "/amnieruchomosci/static/strona/przyklady/dom-1-m.webp", "adres": "/amnieruchomosci/en/listings/house-5-rooms-debniki-krakow-przyklad-3/"}, {"id": "PRZYK\u0141AD-4", "lat": 50.067561, "lon": 19.924366, "obrys": [[-19.47, -3.48], [18.32, -7.46], [19.47, 3.48], [-18.32, 7.46]], "wysokosc": 15, "etykieta": "2,800\u00a0PLN / month", "opis": "Studio flat to let, 31.65\u00a0m\u00b2, 2,800\u00a0PLN / month", "tytul": "Studio flat to let", "krotko": "31.65\u00a0m\u00b2 \u00b7 1\u00a0room \u00b7 floor 3 of 4", "miejsce": "ul.\u00a0Cichego Zegara 8, Krowodrza, Krak\u00f3w", "znak": "Example", "zdjecie": "/amnieruchomosci/static/strona/przyklady/kawalerka-1-m.webp", "adres": "/amnieruchomosci/en/listings/flat-krowodrza-krakow-przyklad-4/"}, {"id": "PRZYK\u0141AD-5", "lat": 50.048745, "lon": 19.944225, "obrys": [[-9.92, -8.46], [11.87, -5.4], [9.92, 8.46], [-11.87, 5.4]], "wysokosc": 16, "etykieta": "1,390,000\u00a0PLN", "opis": "Ground-floor commercial unit, 76.38\u00a0m\u00b2, 1,390,000\u00a0PLN", "tytul": "Ground-floor commercial unit", "krotko": "76.38\u00a0m\u00b2 \u00b7 ground floor of 4", "miejsce": "ul.\u00a0Siedmiu Komin\u00f3w 3, Kazimierz, Krak\u00f3w", "znak": "Example", "zdjecie": "/amnieruchomosci/static/strona/przyklady/lokal-1-m.webp", "adres": "/amnieruchomosci/en/listings/commercial-unit-kazimierz-krakow-przyklad-5/"}]}</script>
+<script src="/amnieruchomosci/static/strona/js/strona.js?v=3d7e6633b8" defer></script>
 </body>
 </html>

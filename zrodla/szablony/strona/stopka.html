@@ -8,7 +8,7 @@
       </div>
       <div>
         <ul>
-          {% for l in t.nawigacja.linki %}<li><a href="{% cel l dom %}">{{ l.stopka }}</a></li>
+          {% for l in t.nawigacja.linki %}<li><a href="{% cel l dom adresy.oferty %}">{{ l.stopka }}</a></li>
           {% endfor %}{% if poradniki %}<li><a href="{{ adresy.poradniki }}">{{ t.podstrony.poradniki }}</a></li>{% endif %}{% if dzielnice %}<li><a href="{{ adresy.obszar }}">{{ t.obszar.kicker }}</a></li>{% endif %}<li><a href="{{ dom }}#kontakt">{{ t.stopka.kontakt }}</a></li>
         </ul>
       </div>

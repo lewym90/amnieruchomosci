@@ -24,6 +24,19 @@ Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo
 - Włączenie warstwy nie zabiera z wybranego miejsca. Gdy w kadrze nic z niej nie ma, mapa tylko się oddala do najbliższej strefy.
 - Nic nie może leżeć nad mapą i zabierać dotknięć: obraz startowy `.mapa-plakat` ma `pointer-events: none`.
 
+## Złota godzina (2.01.2027)
+
+Decyzja autora: światło złotej godziny w kolorach marki (wersja „1. Złoto”) i jeden duży przycisk pod mapą. Na mapie są tylko
+ceny, nazwy miejsc i małe przyciski. Napis stoi nad nią, a przyciski warstw, opisy i wybrana oferta pod nią.
+
+- Słońce: 252°, 13° nad horyzontem (`SLONCE` w `mapa.js`), siła i kolor w `swiatla()`, barwy miasta w `BARWY` (od czerni przez złoto do kości słoniowej).
+- Przy pierwszym pokazaniu miasto budzi się z nocy (`zaswiec()`, 3,4 s). Obraz startowy jest przyciemniony w CSS, żeby przejście było płynne.
+- Włączona warstwa gasi miasto do szarości (`uPrzyg`), wybrana oferta gasi otoczenie (`uSnop`) i dostaje złoty krąg na ziemi.
+- Cienie i zaciemnienie podwórek to dwie mapy głębi liczone tylko wtedy, gdy kamera wyjedzie poza ich zasięg albo dojdą budynki (`cienie()`),
+  na telefonie 2048 px, na komputerze 4096 px. Gdy klatki trwają ponad 27 ms, `jakosc()` najpierw zmniejsza liczbę próbek światła, potem rozdzielczość, na końcu wyłącza cienie.
+- `obejmij()` dobiera widok startowy tak, żeby zmieściły się w nim wszystkie oferty ze swoimi cenami.
+- Ten sam silnik działa na stronie głównej, na stronie „Oferty” i na stronie każdej oferty (`strona.js`, `silnik()`).
+
 ## Gdzie co zmienić
 
 | Co | Gdzie |
@@ -31,15 +44,15 @@ Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo
 | Teksty, legendy, źródła | `zrodla/tresc/*.json` → `mapa` |
 | Układ sekcji | `zrodla/szablony/strona/sekcje/mapa.html` |
 | Wygląd przycisków, kart i nazw | `strona.css`, część „mapa 3D” |
-| Widoki startowe i widoki warstw | `strona.js`, `WIDOK`, `WIDOK_TEL`, `START` |
-| Kolory budynków, dróg, wody, warstw | `zrodla/mapa/mapa.js`, shadery na górze pliku |
+| Widoki startowe i widoki warstw | `strona.js`, `widokOfert`, `WIDOK`, `WIDOK_TEL` |
+| Światło, kolory miasta i warstw | `zrodla/mapa/mapa.js`, shadery na górze pliku |
 | Obraz widoczny przed wczytaniem | `zrodla/statyczne/strona/mapa/plakat*.webp` |
 
 Po zmianie w `zrodla/mapa/*.js`: `cd zrodla/mapa && npm install && npm run build`, potem `python zbuduj.py`.
 
 ## Oferty na mapie
 
-Oferta z programu biura trafia na mapę, gdy ma współrzędne (kontrakt w `PRZEKAZANIE-MOJA-AGENCJA.md`):
+Oferta trafia na mapę, gdy ma współrzędne (kontrakt w `PRZEKAZANIE-MOJA-AGENCJA.md`):
 
 - `lat`, `lon`: punkt w środku budynku (WGS 84, 6 miejsc po przecinku). Mapa podświetla budynek, w którym leży punkt.
 - `obrys` (opcjonalnie): lista `[x, y]` w metrach od punktu, x na wschód, y na północ. Dla budynku, którego
@@ -54,8 +67,9 @@ Pięć zmyślonych ofert leży w całości w folderze `zrodla/przyklady/` (`ofer
 na miejskich placach i łąkach, gdzie naprawdę nic nie ma, a ulice nie istnieją, więc nie trafiają na niczyją nieruchomość.
 
 Usunięcie: `zrodla/tresc/wspolne.json` → `"oferty_przykladowe": {"wlaczone": false}` i `python zbuduj.py`.
-Na stałe: skasować folder `zrodla/przyklady/` i zbudować stronę. Nic więcej nie zostaje.
-Znikają też same, gdy program biura poda pierwszą prawdziwą ofertę.
+Na stałe: skasować folder `zrodla/przyklady/` i zbudować stronę. Znikają ceny na mapie, strona „Oferty” i strony wszystkich pięciu nieruchomości,
+a pod mapą wraca zaproszenie do zostawienia kryteriów. Znikają też same, gdy w `zrodla/oferty/oferty.json` jest pierwsza prawdziwa oferta.
+Strony przykładów mają na stałe `noindex`, także po włączeniu strony w Google.
 
 ## Źródła danych
 

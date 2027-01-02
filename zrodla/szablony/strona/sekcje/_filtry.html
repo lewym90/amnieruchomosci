@@ -1,0 +1,1 @@
+<nav class="of-filtry" aria-label="{{ t.oferty.filtr.aria }}">{% for f in filtry %}<a href="{{ f.adres }}"{% if f.klucz == wybrany %} aria-current="page"{% endif %}>{{ f.nazwa }}<small>{{ f.ile }}</small></a>{% endfor %}</nav>

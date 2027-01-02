@@ -21,6 +21,13 @@ panel „Strona www”. Stan na 24.11.2026, zmiany z 31.12.2026 w sekcji 0a.
 
 ## 0a. Co się zmieniło 31.12.2026 (gałąź `premium-2027`)
 
+- **Oferty mają własne strony (2.01.2027)**. Okna oferty na stronie głównej już nie ma, kafelków pod mapą też. Pod mapą jest jeden duży przycisk
+  „Zobacz wszystkie oferty”, a po stuknięciu w cenę w tym samym miejscu pojawia się wybrana oferta z wejściem na jej stronę.
+  Adresy: `oferty/`, `oferty/na-sprzedaz/`, `oferty/do-wynajecia/`, `oferty/<slug>/` (po angielsku `en/listings/…`, po ukraińsku `uk/propozytsii/…`, człony w `oferty.adresy`).
+  Filtr pojawia się tylko wtedy, gdy rozdziela oferty. Napisy, adresy i dane dla Google liczy `zrodla/strona_oferty.py` (w programie: `apps/strona/oferty.py`),
+  szablony: `podstrony/oferty.html`, `podstrony/oferta.html`, `sekcje/_karta_oferty.html`, `sekcje/_ster.html`.
+  Skrypt nie pobiera już ofert z programu: wszystko jest w gotowym HTML, bo tylko to widzi Google. Klucz `program.oferty` zniknął.
+- **Przejścia**: zdjęcie klikniętej oferty rośnie do zdjęcia na jej stronie i wraca do karty (View Transitions, `strona.js`, część „przejścia między stronami”). Na podstronach nie wolno tego wyłączać nagłówkami ani ramką.
 - **Strona bez ozdobników (1.01.2027)**. Nie ma już: przesuwanego paska haseł, numerów i napisów nad tytułami sekcji, kafli „zasad”,
   cytatu, ekranu powitalnego, efektów przy przewijaniu, naklejek na zdjęciach. Nie wracać do nich przy przenoszeniu do programu.
   Zniknęły klucze treści `pasek`, `motto`, `zasady`, `hero.obszar`, `hero.lista*`, `raport.zdjecie_*`, `raport.klauzula` i większość `kicker`.
@@ -198,13 +205,14 @@ Oferty nie mają osobnego ekranu w panelu strony. Zarządza się nimi tam, gdzie
 | Adres | Co |
 |---|---|
 | `GET /`, `/en/`, `/uk/` | `strona/glowna.html` z kontekstem jak w `zbuduj.py` |
-| `GET /oferty/<numer>-<slug>/` (+ `/en/…`, `/uk/…`) | **nowa** podstrona oferty: treść renderowana na serwerze, JSON-LD, OG z pierwszym zdjęciem. Przy tej okazji wydzielić z `glowna.html` szablon `baza.html` z blokami. Okno oferty na stronie głównej zostaje i dostaje link do podstrony. |
-| `GET /publiczne/oferty.json` | istnieje; dodać pola: `lat`, `lon` (dokładny budynek), opcjonalnie `obrys` i `wysokosc` (mapa 3D, opis w `MAPA-3D.md`), `rynek_kod` (`pierwotny`/`wtorny`), `slug`, `url` (słownik pl/en/uk), opcjonalnie `tytuly` i `opisy` (słowniki pl/en/uk). Okno oferty pokaże też, gdy są: `dzielnica`, `szczegoly` i `sprawdzone` (listy `{n, w}`, w `sprawdzone` także `uwaga: true` przy sprawie do załatwienia), `zdjecia[].opis` i `zdjecia[].rzut` (plan bez przycinania). Napis może być zwykły albo słownikiem pl/en/uk. Wzór: `zrodla/przyklady/oferty.json`. JS już je obsługuje; bez nich pokazuje polski opis z adnotacją. |
+| `GET /oferty/`, `/oferty/na-sprzedaz/`, `/oferty/do-wynajecia/` (+ `/en/listings/…`, `/uk/propozytsii/…`) | `podstrony/oferty.html` z kontekstem jak w `zbuduj.py` (część „oferty”). |
+| `GET /oferty/<slug>/` (+ języki) | `podstrony/oferta.html`. Slug z `strona_oferty.sciezki()` kończy się numerem oferty, więc program szuka po numerze, a gdy reszta adresu się zmieniła, przekierowuje 301 na aktualny. Oferta sprzedana lub wycofana: 410. |
+| `GET /publiczne/oferty.json` | istnieje; dodać pola: `lat`, `lon` (dokładny budynek), opcjonalnie `obrys` i `wysokosc` (mapa 3D, opis w `MAPA-3D.md`), `rynek_kod` (`pierwotny`/`wtorny`), `slug`, `url` (słownik pl/en/uk), opcjonalnie `tytuly` i `opisy` (słowniki pl/en/uk). `podglad` (jpg 1200 × 630 do podglądu linku), `zdjecia[].mini` (720 px do kart), `zdjecia[].szer` i `wys`, `zmieniono` (data ostatniej zmiany, trafia do mapy strony). Strona oferty pokaże też, gdy są: `dzielnica`, `szczegoly` i `sprawdzone` (listy `{n, w}`, w `sprawdzone` także `uwaga: true` przy sprawie do załatwienia), `zdjecia[].opis` i `zdjecia[].rzut` (plan bez przycinania). Napis może być zwykły albo słownikiem pl/en/uk. Wzór: `zrodla/przyklady/oferty.json`. `strona_oferty.py` już je obsługuje, bez nich pokazuje polski opis z adnotacją. Ten sam plik zapisany jako `zrodla/oferty/oferty.json` (zdjęcia w `zrodla/oferty/zdjecia/`) buduje prawdziwe oferty w wersji statycznej. |
 | `POST /publiczne/zapytanie/` | **nowy**, kontrakt w sekcji 7 |
 | `GET /manifest.webmanifest` | JSON jak w `zbuduj.py` |
 | `GET /sw.js` | szablon `strona/sw.js` (musi być w katalogu głównym, inaczej nie obejmie strony) |
 | `GET /robots.txt` | `Disallow: /`, dopóki `UstawieniaStrony.publiczna` jest wyłączone; potem `Allow` i `Sitemap` |
-| `GET /sitemap.xml` | trzy wersje strony głównej i podstrony ofert, z `hreflang` |
+| `GET /sitemap.xml` | wszystkie strony, przy ofertach także zdjęcia i data zmiany (`lastmod` tylko prawdziwa) |
 
 Dopóki strona nie jest publiczna: znacznik `noindex` w szablonie (już jest, sterowany
 przez `w.strona.indeksowanie`) i nagłówek `X-Robots-Tag: noindex` na każdej odpowiedzi.
@@ -373,7 +381,7 @@ Miejsca do zmiany (stan repozytorium z 24.11.2026):
 
 - Wersję statyczną buduje się poleceniem `python zbuduj.py` w repozytorium strony
   (wymaga `pip install -r zrodla/requirements.txt`). Treść zmienia się w `zrodla/tresc/*.json`.
-- Strona pobiera oferty z `program.oferty` (dziś serwer testowy, `wlaczona: false`).
+- Oferty: `zrodla/oferty/oferty.json` (eksport z programu w kształcie z sekcji 6), a dopóki go nie ma, zmyślone przykłady z `zrodla/przyklady/`.
 - Formularz: `program.zapytania` jest pusty, więc strona przygotowuje e-mail (gdy jest
   adres biura) albo pokazuje podgląd zapytania (gdy nie ma). Po wdrożeniu sekcji 7
   wystarczy wpisać adres w `wspolne.json` i przebudować.

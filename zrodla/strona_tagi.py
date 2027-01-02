@@ -69,8 +69,10 @@ def tekst(wartosc, pola=None):
 
 
 @register.simple_tag
-def cel(link, dom=""):
-    """Adres pozycji menu: podstrona usługi („usluga”) albo miejsce na stronie głównej („cel”)."""
+def cel(link, dom="", oferty=""):
+    """Adres pozycji menu: miejsce na stronie głównej („cel”), a „Nieruchomości” prowadzą do strony z ofertami, gdy jakieś są."""
+    if link["cel"] == "nieruchomosci" and oferty:
+        return oferty
     return f"{dom}#{link['cel']}"
 
 

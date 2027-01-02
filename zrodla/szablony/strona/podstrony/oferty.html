@@ -1,0 +1,20 @@
+{% extends "strona/baza.html" %}{% load static strona %}
+{% block tresc %}<div class="of-strona{% if not z_mapa %} bez-mapy{% endif %}" id="of-strona">
+  <div class="of-lista">
+    {% include "strona/podstrony/_okruszki.html" %}
+    <h1>{{ naglowek|tekst:pola }}</h1>
+    {% if oferty_liczby %}<p class="oferty-liczby">{{ oferty_liczby }}</p>{% endif %}
+    <p class="of-lede">{{ oferty_opis|tekst:pola }}</p>
+    {% include "strona/sekcje/_filtry.html" %}
+    <div class="of-karty">{% for o in lista %}{% include "strona/sekcje/_karta_oferty.html" with zaraz=forloop.first na_liscie=1 %}{% endfor %}</div>
+    <div class="of-kryteria"><h2>{{ t.oferty.kryteria_tytul }}</h2><p>{{ t.oferty.kryteria_opis|tekst:pola }}</p><a class="btn ghost" href="{{ dom }}#zapytanie-szukam">{{ t.oferty.przycisk }}</a></div>
+  </div>
+  {% if z_mapa %}<div class="of-mapa" id="of-mapa" role="region" aria-label="{{ t.oferty.mapa_aria }}">
+    <div class="mapa-pole" id="mapa-pole" tabindex="0" role="application" aria-label="{{ t.mapa.aria }}">
+      <picture class="mapa-plakat" aria-hidden="true"><img src="{% static 'strona/mapa/plakat-pion.webp' %}" alt="" width="900" height="900" loading="lazy" decoding="async"></picture>
+      {% include "strona/sekcje/_ster.html" with bez_pelnego=1 %}
+    </div>
+    <div class="mapa-slot" id="mapa-slot" aria-live="polite"><div class="slot-tor"><div class="slot-w" data-slot="start"></div><div class="slot-w slot-of" data-slot="oferta" role="group" aria-label="{{ t.oferty.wybrana }}" data-zobacz="{{ t.mapa.zobacz_oferte }}" data-zamknij="{{ t.oferty.zamknij_wybrana }}"></div></div></div>
+  </div>
+  <button type="button" class="of-przelacz" id="of-przelacz" aria-controls="of-mapa" aria-pressed="false" data-mapa="{{ t.oferty.mapa }}" data-lista="{{ t.oferty.lista }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-m" d="M12 20.500s-6.500-5.700-6.500-10.500a6.500 6.500 0 0 1 13 0c0 4.800-6.500 10.500-6.500 10.500zM12 12.300a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600z"/><path class="p-l" d="M4 6.500h16M4 12h16M4 17.500h16"/></svg><span>{{ t.oferty.mapa }}</span></button>{% endif %}
+</div>{% endblock %}

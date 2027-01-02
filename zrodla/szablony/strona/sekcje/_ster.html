@@ -1,0 +1,7 @@
+<div class="mapa-ster" role="group" aria-label="{{ t.mapa.ster.grupa }}">
+  <button type="button" data-ster="przybliz" aria-label="{{ t.mapa.ster.przybliz }}" title="{{ t.mapa.ster.przybliz }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" data-ster="oddal" aria-label="{{ t.mapa.ster.oddal }}" title="{{ t.mapa.ster.oddal }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <button type="button" data-ster="gora" class="tryb" aria-label="2D, {{ t.mapa.ster.gora }}" title="{{ t.mapa.ster.gora }}" data-gora="{{ t.mapa.ster.gora }}" data-trzy="{{ t.mapa.ster.trzy_d }}">2D</button>
+  <button type="button" data-ster="start" aria-label="{{ t.mapa.ster.start }}" title="{{ t.mapa.ster.start }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/></svg></button>
+  {% if not bez_pelnego %}<button type="button" data-ster="pelny" aria-label="{{ t.mapa.ster.pelny }}" title="{{ t.mapa.ster.pelny }}" data-tak="{{ t.mapa.ster.zamknij_pelny }}" data-nie="{{ t.mapa.ster.pelny }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ot" d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/><path class="zm" d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></svg></button>{% endif %}
+</div>
