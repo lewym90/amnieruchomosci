@@ -26,10 +26,10 @@ Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo
 
 ## Złota godzina (2.01.2027)
 
-Decyzja autora: światło złotej godziny w kolorach marki (wersja „1. Złoto”) i jeden duży przycisk pod mapą. Na mapie są tylko
+Decyzja autora: zwykła złota godzina w naturalnych kolorach, bez przebarwiania na czerń i złoto, oraz jeden duży przycisk pod mapą. Na mapie są tylko
 ceny, nazwy miejsc i małe przyciski. Napis stoi nad nią, a przyciski warstw, opisy i wybrana oferta pod nią.
 
-- Słońce: 252°, 13° nad horyzontem (`SLONCE` w `mapa.js`), siła i kolor w `swiatla()`, barwy miasta w `BARWY` (od czerni przez złoto do kości słoniowej).
+- Słońce: 252°, 13° nad horyzontem (`SLONCE` w `mapa.js`), siła i kolor w `swiatla()`. Domy, ziemia, zieleń i woda mają naturalne kolory zapisane przy swoich shaderach. Złote są tylko budynki z ofertami (`uOf`).
 - Przy pierwszym pokazaniu miasto budzi się z nocy (`zaswiec()`, 3,4 s). Obraz startowy jest przyciemniony w CSS, żeby przejście było płynne.
 - Włączona warstwa gasi miasto do szarości (`uPrzyg`), wybrana oferta gasi otoczenie (`uSnop`) i dostaje złoty krąg na ziemi.
 - Cienie i zaciemnienie podwórek to dwie mapy głębi liczone tylko wtedy, gdy kamera wyjedzie poza ich zasięg albo dojdą budynki (`cienie()`),

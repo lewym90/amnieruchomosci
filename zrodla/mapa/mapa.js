@@ -34,9 +34,8 @@ uniform highp sampler2DShadow uCien; uniform sampler2D uGora; uniform mat4 uMC, 
 float skraj(vec2 c){ vec2 e = abs(c - .5); return smoothstep(.5, .43, max(e.x, e.y)); }
 float cien(vec3 w){ if (uProb.x == 0) return .8; vec3 c = (uMC * vec4(w, 1.)).xyz * .5 + .5; float k = skraj(c.xy); if (k <= 0.) return .82; float s = 0., r = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.28, n = float(uProb.x); for (int i = 0; i < uProb.x; i++) { float a = float(i) * 2.399 + r, l = sqrt((float(i) + .5) / n) * 2.; s += texture(uCien, vec3(c.xy + vec2(cos(a), sin(a)) * l * uTex.x, c.z - .0001)); } return mix(.82, s / n, k); }
 float zakam(vec3 w, float prom){ if (uProb.y == 0) return .86; vec3 c = (uMG * vec4(w, 1.)).xyz * .5 + .5; float k = skraj(c.xy); if (k <= 0.) return .86; float s = 0., sk = max(prom * .5 * uMG[0][0], uTex.y * 1.5), r = fract(sin(dot(gl_FragCoord.xy, vec2(39.346, 11.135))) * 24634.63) * 6.28, n = float(uProb.y); for (int i = 0; i < uProb.y; i++) { float a = float(i) * 2.399 + r, l = sqrt((float(i) + .5) / n), h = texture(uGora, c.xy + vec2(cos(a), sin(a)) * l * sk).r; s += clamp((c.z - h) * uTex.w, 0., 1.) * (1. - l * .55); } return mix(.86, 1. - clamp(s / n * 1.55, 0., .86), k); }
-/* naświetlenie filmowe, a potem barwa marki: od czerni przez brąz i złoto #C6A15B do kości słoniowej. uPrzyg: miasto gaśnie, gdy świeci warstwa */
-const vec3 BARWY[5] = vec3[5](vec3(.031,.027,.024), vec3(.169,.122,.071), vec3(.553,.408,.196), vec3(.875,.725,.435), vec3(1.,.949,.831));
-vec3 filmowo(vec3 x){ x *= .92; vec3 y = clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); float l = pow(clamp(dot(y, vec3(.30,.56,.14)), 0., 1.), .92); vec3 r = l < .2 ? mix(BARWY[0], BARWY[1], l / .2) : l < .48 ? mix(BARWY[1], BARWY[2], (l - .2) / .28) : l < .76 ? mix(BARWY[2], BARWY[3], (l - .48) / .28) : mix(BARWY[3], BARWY[4], (l - .76) / .24); y = mix(y, r, .94); return mix(y, vec3(dot(y, vec3(.33))) * vec3(.40,.385,.37) + vec3(.010,.010,.012), uPrzyg); }
+/* naświetlenie filmowe; kolory są naturalne, robi je samo światło. uPrzyg: miasto gaśnie, gdy świeci warstwa */
+vec3 filmowo(vec3 x){ x *= .92; vec3 y = clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); return mix(y, vec3(dot(y, vec3(.33))) * vec3(.40,.385,.37) + vec3(.010,.010,.012), uPrzyg); }
 vec3 dzien(vec3 alb, vec3 n, vec3 w, float prom){ float nl = max(0., dot(n, uSl)), sh = nl > 0. ? cien(w + n * (prom < 12. ? uTex.z : .6)) : 0., ao = zakam(w + vec3(0., .6, 0.), prom); return alb * (uSk * nl * sh + uNi * (.50 + .50 * n.y) * ao + uSk * .10 * max(0., dot(n, normalize(vec3(-uSl.x, .25, -uSl.z)))) * ao); }
 
 vec3 mgla(vec3 c, vec3 w){ float d = distance(uOko, w); float f = 1. - exp(-pow(d / uMgla, 1.7)); c *= 1. - uSnop.w * smoothstep(uSnop.z * .55, uSnop.z * 2.6, distance(vec2(w.x, -w.z), uSnop.xy)); return mix(c, uTlo, clamp(f, 0., 1.)); }
@@ -100,7 +99,7 @@ void main(){
   if (uOgolny > .5 && kz.x >= 0. && kz.y >= 0. && kz.x < uZaj.z && kz.y < uZaj.w && texelFetch(uPokr, ivec2(floor(kz)), 0).r > .5) discard;
   vec3 n = normalize(vN); float g = max(0., dot(n, normalize(vec3(-.45, .62, -.55)))), dk = distance(uOko, vW), po = uOgolny > .5 ? 0. : pokrycie(p);
   float bl = smoothstep(3600., 700., dk), sw = swiatlo(p), dal = smoothstep(8000., 24000., uOdl);
-  vec3 a = vec3(.232,.206,.180) * mix(.70, .92, dal) * (.9 + .25 * szum(p * .02)) * (1. + bl * .3 * (szum(p * .2) - .5)), c = dzien(a, n, vW, 15.);
+  vec3 a = vec3(.232,.206,.180) * (.9 + .25 * szum(p * .02)) * (1. + bl * .3 * (szum(p * .2) - .5)), c = dzien(a, n, vW, 15.);
   c += vec3(1.,.70,.36) * (pow(sw, 1.3) * uLam * .44 + pow(sw, 1.15) * mix(0., .62, max(dal, .30 * smoothstep(5000., 15000., dk)) * mix(1., .9, po)));
   float h = vW.y / 10., fw = fwidth(h), lin = 1. - smoothstep(0., 1.2, abs(fract(h - .5) - .5) / max(fw, 1e-4)); lin *= smoothstep(.55, .12, fw) * smoothstep(3200., 6500., uOdl);
   c = filmowo(c) + vec3(.72,.55,.30) * lin * .06 * (1. - uPrzyg * .6);
@@ -117,7 +116,7 @@ void main(){
   vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); if (dot(n, uOko - vW) < 0.) n = -n;
   float dach = smoothstep(.35, .7, n.y), ks = max(0., dot(n, normalize(vec3(-.45,.62,-.55)))), cie = max(0., dot(n, normalize(vec3(.70,.18,.45))));
   float wys = vI.z * 102., d = distance(uOko, vW); vec2 p = vec2(vW.x, -vW.z);
-  float dol = vI.x * wys; vec3 a = mix(vec3(.660,.590,.505), vec3(.416,.370,.326), dach) * (.86 + .28 * vI.y), t2 = normalize(vec3(-n.z, 0., n.x) + 1e-4); a *= 1. + .16 * smoothstep(22., 90., wys);
+  float dol = vI.x * wys; vec3 a = mix(vec3(.660,.590,.505), vec3(.520,.462,.408), dach) * (.86 + .28 * vI.y), t2 = normalize(vec3(-n.z, 0., n.x) + 1e-4); a *= 1. + .16 * smoothstep(22., 90., wys);
   float u = dot(vW.xz, t2.xz) / 2.7, v = (dol - .9) / 3.1; vec2 k = floor(vec2(u, v)), f = fract(vec2(u, v)); float fx = max(fwidth(u), fwidth(v)), m = (1. - dach) * step(5., wys) * smoothstep(.26, .26 + fx, f.x) * smoothstep(.74 + fx, .74, f.x) * smoothstep(.20, .20 + fx, f.y) * smoothstep(.78 + fx, .78, f.y) * smoothstep(.6, .2, fx) * step(0., v) * step(dol + 2.2, wys), r = los(vec3(k, floor(vI.y * 255.)));
   a = mix(a, a * .34, m * .8); vec3 c = dzien(a, n, vW, 11.); c *= mix(.72, 1., smoothstep(0., 7., dol + dach * 9.)); c += mix(vec3(1.,.62,.26), vec3(1.,.80,.50), fract(r * 37.)) * m * step(1. - .42 * min(uLam, 1.), r) * min(uLam * 1.35, 1.2); c += vec3(1.,.60,.26) * exp(-dol / 4.5) * (1. - dach) * uLam * .16 * swiatlo(p); c = filmowo(c);
   if (uWar.x + uWar.z + uWar.w > .003) { vec4 l = warstwy(p, -1e5); float bl = smoothstep(9000., 2200., uOdl), wo = mix(.62, max(.20, .94 * smoothstep(6., .4, dol)), bl), in_ = mix(.60, .46, bl), mo = mix(in_, wo, step(.5, uWar.x)); c = mix(c, l.rgb * (.42 + .70 * ks + .42 * cie + .18 * dach) * 1.35, l.a * mo); }
@@ -149,7 +148,7 @@ void main(){ vec2 p = vW.xz, q = vec2(p.x, -p.y); float d = distance(uOko, vW); 
   float f = sin(p.x * .045 + p.y * .031 + t) + sin(p.x * -.028 + p.y * .062 - t * 1.3) + sin((p.x + p.y) * .11 + t * 1.7) * .5; f *= smoothstep(6000., 600., d);
   float b = pow(1. - max(0., v.y), 3.), m = szum(p * vec2(.02, .09) + t * .5) * smoothstep(3200., 500., d);
   vec3 n = normalize(vec3(f * .020 + (m - .3) * .05, 1., f * .016)), h = normalize(v + uSl); float fr = pow(1. - max(0., dot(n, v)), 4.), sh = cien(vW);
-  vec3 c = mix(vec3(.030,.040,.046), uNi * 1.15 + uSk * .10, clamp(.10 + fr, 0., 1.)) * .36 + uSk * (pow(max(0., dot(n, h)), 90.) * .55 * sh + pow(max(0., f * .28), 5.) * .020 * sh + m * m * .010) + vec3(1.,.66,.32) * swiatlo(q) * uLam * (.10 + .2 * m); c = filmowo(c * mix(.75, 1., sh));
+  vec3 c = mix(vec3(.030,.046,.056), uNi * 1.15 + uSk * .10, clamp(.10 + fr, 0., 1.)) + uSk * (pow(max(0., dot(n, h)), 90.) * .9 * sh + pow(max(0., f * .28), 5.) * .022 * sh) + vec3(1.,.66,.32) * swiatlo(q) * uLam * (.30 + .5 * m); c = filmowo(c * mix(.75, 1., sh));
   vec4 l = warstwy(q, -1e5); c = mix(c, l.rgb * (.86 + .10 * f), l.a * .74); o = vec4(mgla(c, vW), pokrycie(q)); }`;
 const F_ZIEL = WSP + MGLA + WARSTWY + `in vec3 vW; out vec4 o; void main(){ vec2 q = vec2(vW.x, -vW.z); float d = distance(uOko, vW), bl = smoothstep(5200., 900., d); vec3 c = filmowo(dzien(vec3(.120,.138,.080) * (.8 + .4 * szum(q * .05)) * (1. + bl * .4 * (szum(q * .09) - .5)), vec3(0., 1., 0.), vW, 14.)); vec4 l = warstwy(q, vW.y); c = mix(c, l.rgb, l.a * .94); o = vec4(mgla(c, vW) + krag(q), pokrycie(q)); }`;
 /* drzewa: niskie bryły rozrzucone po parkach i lasach, tylko z bliska */
@@ -163,7 +162,7 @@ void main(){ vec4 a = projectionMatrix * viewMatrix * vec4(aP, 1.), b = projecti
 const F_WST = WSP + MGLA + `uniform vec4 uBarwa; uniform float uFalaL; in vec3 vW; in float vS; in float vT; out vec4 o; void main(){ float d = distance(uOko, vW), e = 1. - smoothstep(.35, 1., abs(vS)), i = pow(.5 + .5 * sin(vT * .006 - uCzas * 1.5), 10.); float a = uBarwa.a * e * exp(-pow(d / (uMgla * 1.15), 2.)) * step(distance(vec2(vW.x, -vW.z), uSrodek), uFalaL); if (a < .01) discard; o = vec4(uBarwa.rgb + vec3(.30,.26,.14) * i, a); }`;
 const V_OF = WSP + `uniform mat4 modelMatrix, viewMatrix, projectionMatrix; in vec4 position; in vec4 aA; out vec3 vW; out float vH; void main(){ vec4 w = modelMatrix * vec4(position.xyz, 1.); vW = w.xyz; vH = aA.x; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const F_OF = WSP + `in vec3 vW; in float vH; out vec4 o; uniform float uWybrana;
-/* budynek z ofertą: jasny jak kość słoniowa, z ciepłym światłem w oknach i złotym gzymsem; wybrany lekko oddycha */
+/* budynek z ofertą: złoty, żeby było go widać wśród naturalnych beżów, z ciepłym światłem w oknach; wybrany lekko oddycha */
 void main(){ vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); if (dot(n, uOko - vW) < 0.) n = -n; vec3 tt = normalize(vec3(-n.z, 0., n.x) + 1e-4); float dach = step(.6, n.y), u = dot(vW.xz, tt.xz) / 2.7, v = vW.y / 3.1; vec2 f = fract(vec2(u, v)); float fx = max(fwidth(u), fwidth(v)), okno = (1. - dach) * smoothstep(.27, .27 + fx, f.x) * smoothstep(.73 + fx, .73, f.x) * smoothstep(.20, .20 + fx, f.y) * smoothstep(.80 + fx, .80, f.y) * smoothstep(.6, .2, fx), t = .5 + .5 * sin(uCzas * 1.5);
   vec3 c = mix(vec3(.50,.385,.235), uOf, clamp(.18 + .80 * max(0., dot(n, uSl)) + .62 * dach, 0., 1.)) * (1. + uWybrana * (.05 + .05 * t)); c = mix(c, mix(vec3(.98,.70,.34), vec3(1.,.86,.58), fract(sin(dot(floor(vec2(u, v)), vec2(12.9, 78.2))) * 437.5)), okno * .94); c = mix(c, vec3(.86,.66,.34), (1. - dach) * smoothstep(.955, .965, vH)); o = vec4(min(c, vec3(1.)), 1.); }`;
 const V_SL = WSP + `uniform mat4 modelMatrix, viewMatrix, projectionMatrix; in vec3 position; in vec2 uv; out vec2 vU; void main(){ vU = uv; vec4 w = modelMatrix * vec4(0., position.y, 0., 1.); vec3 pr = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0])); w.xyz += pr * position.x; gl_Position = projectionMatrix * viewMatrix * w; }`;
@@ -178,7 +177,7 @@ const F_KUR = WSP + `in vec3 vW; in float vT; out vec4 o; uniform float uMoc; un
 const V_NIEBO = `in vec2 position; out vec2 vP; void main(){ vP = position; gl_Position = vec4(position, 1., 1.); }`;
 const F_NIEBO = `precision highp float; uniform mat4 uOdwr; uniform vec3 uOko, uTlo, uSl, uSk, uNi; in vec2 vP; out vec4 o;
 float los(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void main(){ vec4 a = uOdwr * vec4(vP, 1., 1.); vec3 v = normalize(a.xyz / a.w - uOko); float e = v.y; vec3 c = mix(uTlo, uNi * vec3(.42,.36,.30), smoothstep(0., .5, e)) + uSk * vec3(.16,.13,.10) * pow(max(0., dot(v, normalize(vec3(uSl.x, .05, uSl.z)))), 6.) * .5 + vec3(.052,.034,.014) * exp(-abs(e) * 16.); o = vec4(c + (los(gl_FragCoord.xy) - .5) / 255., 1.); }`;
+void main(){ vec4 a = uOdwr * vec4(vP, 1., 1.); vec3 v = normalize(a.xyz / a.w - uOko); float e = v.y; vec3 c = mix(uTlo, uNi * .62, smoothstep(0., .5, e)) + uSk * .16 * pow(max(0., dot(v, normalize(vec3(uSl.x, .05, uSl.z)))), 6.); o = vec4(c + (los(gl_FragCoord.xy) - .5) / 255., 1.); }`;
 
 /* ---------- silnik ---------- */
 export class Mapa {
@@ -194,10 +193,10 @@ export class Mapa {
     const tlo = new Color(0x0a0a0b); r.setClearColor(tlo, 1); r.outputColorSpace = "srgb-linear"; // kolory w shaderach podane wprost
     const pusta = new DataTexture(new Uint8Array(4), 1, 1); pusta.needsUpdate = true; this.pusta = pusta;
     this.u = {
-      uOko: { value: new Vector3() }, uTlo: { value: new Vector3(tlo.r, tlo.g, tlo.b).set(.066, .052, .036) }, uMgla: { value: 20000 }, uOdl: { value: 5000 }, uCzas: { value: 0 }, uPx: { value: .001 },
+      uOko: { value: new Vector3() }, uTlo: { value: new Vector3(tlo.r, tlo.g, tlo.b).set(.190, .138, .108) }, uMgla: { value: 20000 }, uOdl: { value: 5000 }, uCzas: { value: 0 }, uPx: { value: .001 },
       uWar: { value: new Vector4() }, uFala: { value: new Vector4() }, uSrodek: { value: new Vector2() }, uSwiatla: { value: pusta }, uObszar: { value: new Vector4(0, 0, 1, 1) },
       uM0: { value: pusta }, uM1: { value: pusta }, uM2: { value: pusta }, uM3: { value: pusta }, uK: { value: [0, 1, 2, 3].map(() => new Vector4(0, 0, 0, 0)) }, uRz: { value: new Vector4(64, 64, 64, 64) }, uRosnie: { value: 1 }, uOkna: { value: 1 }, uKreska: { value: 1 },
-      uZaj: { value: new Vector4(0, 0, 1, 1) }, uPokr: { value: pusta }, uOgolny: { value: 0 }, uSl: { value: SLONCE.clone() }, uSk: { value: new Vector3() }, uNi: { value: new Vector3() }, uLam: { value: 1 }, uPrzyg: { value: 0 }, uSnop: { value: new Vector4(0, 0, 100, 0) }, uOf: { value: new Vector3(1.10, 1.06, .97) }, uPuste: { value: Array.from({ length: 8 }, () => new Vector3(0, 0, -1)) }, uCien: { value: null }, uGora: { value: pusta }, uMC: { value: new Matrix4() }, uMG: { value: new Matrix4() }, uProb: { value: [0, 0] }, uTex: { value: new Vector4(1 / 2048, 1 / 2048, 2, 90) }, uBarwa: { value: new Vector4() }, uFalaL: { value: 1e6 }, uEkran: { value: new Vector2(1, 1) }, uWybrana: { value: 0 }, uKolor: { value: new Vector4(1, 1, 1, 1) },
+      uZaj: { value: new Vector4(0, 0, 1, 1) }, uPokr: { value: pusta }, uOgolny: { value: 0 }, uSl: { value: SLONCE.clone() }, uSk: { value: new Vector3() }, uNi: { value: new Vector3() }, uLam: { value: 1 }, uPrzyg: { value: 0 }, uSnop: { value: new Vector4(0, 0, 100, 0) }, uOf: { value: new Vector3(.97, .74, .36) }, uPuste: { value: Array.from({ length: 8 }, () => new Vector3(0, 0, -1)) }, uCien: { value: null }, uGora: { value: pusta }, uMC: { value: new Matrix4() }, uMG: { value: new Matrix4() }, uProb: { value: [0, 0] }, uTex: { value: new Vector4(1 / 2048, 1 / 2048, 2, 90) }, uBarwa: { value: new Vector4() }, uFalaL: { value: 1e6 }, uEkran: { value: new Vector2(1, 1) }, uWybrana: { value: 0 }, uKolor: { value: new Vector4(1, 1, 1, 1) },
     };
     const mat = (v, f, o = {}) => { const { u, ...z } = o; return new RawShaderMaterial({ glslVersion: GLSL3, vertexShader: v, fragmentShader: f, uniforms: Object.assign({}, this.u, u || {}), ...z }); };
     this.m = {
@@ -519,7 +518,7 @@ export class Mapa {
   /* wschód złotej godziny: miasto budzi się z nocy. Bez ruchu (prefers-reduced-motion) od razu pełne światło */
   zaswiec() { if (this.switOd == null) this.switOd = this.o.ruch ? this.czas : -1e3; this.brudne = true; this.obudz(); }
   swiatla(dt) {
-    const u = this.u, q = this.switOd == null ? 0 : ogr((this.czas - this.switOd) / 3.4, 0, 1), e = gladko(q); u.uSk.value.set(4.3, 3.3, 2.1).multiplyScalar(.05 + .95 * e); u.uNi.value.set(.27, .26, .26).multiplyScalar(.5 + .5 * e); u.uLam.value = mieszaj(1.25, .25, e); u.uTlo.value.set(mieszaj(.039, .066, e), mieszaj(.037, .052, e), mieszaj(.036, .036, e));
+    const u = this.u, q = this.switOd == null ? 0 : ogr((this.czas - this.switOd) / 3.4, 0, 1), e = gladko(q); u.uSk.value.set(3.15, 1.86, .90).multiplyScalar(.05 + .95 * e); u.uNi.value.set(.235, .290, .420).multiplyScalar(.5 + .5 * e); u.uLam.value = mieszaj(1.25, .10, e); u.uTlo.value.set(mieszaj(.039, .190, e), mieszaj(.040, .138, e), mieszaj(.046, .108, e));
     const c = this.c, w = Object.values(this.cele).some(Boolean), o = this.wybrana && this.pokazOferty && this.oferty.find(x => x.id === this.wybrana), k = this.o.ruch ? 1 - Math.exp(-dt * 4) : 1, S4 = u.uSnop.value, cp = w ? .9 : 0, cs = o && !w ? .62 * (1 - gladko(ogr((c.d - 900) / 1500, 0, 1))) : 0; let zm = q > 0 && q < 1;
     if (o) { S4.x = o.x; S4.y = o.y; S4.z = 90; } for (const [a, b, f] of [[u.uPrzyg.value, cp, x => { u.uPrzyg.value = x; }], [S4.w, cs, x => { S4.w = x; }]]) if (Math.abs(b - a) > .004) { f(a + (b - a) * k); zm = true; } else f(b); return zm;
   }
@@ -539,7 +538,7 @@ export class Mapa {
     for (const m of this.nazwyW.concat(this.miejsca)) { // r: 0 miasto, 1 miasteczko, 2 dzielnica, 3 gmina, 4 punkt
       let t = m.w ? this.cele[m.w] && c.d > 700 && c.d < 30000 : m.r === 0 ? c.d > 15000 : m.r === 1 ? c.d > 2200 : m.r === 2 ? c.d > 1500 && c.d < 15500 : m.r === 3 ? c.d > 2200 && c.d < (this.maly ? 26000 : 46000) : c.d < 6500; let p = null;
       if (t) { p = rz(m.x, m.y, this.wys(m.x, m.y) + (m.r === 4 ? 70 : 30)); if (p) { const dl = Math.hypot(m.x - this.kam.position.x, m.y + this.kam.position.z); if (dl > this.u.uMgla.value * 1.15) p = null; } }
-      if (p) { const sz = m.sz || (m.sz = m.el.offsetWidth), wy = m.r < 2 ? 22 : 17, b = [p[0] - sz / 2 - 8, p[1] - wy, p[0] + sz / 2 + 8, p[1] + 6]; if (b[1] < 0 || kol(b)) p = null; else zaj.push(b); }
+      if (p) { const sz = m.sz || (m.sz = m.el.offsetWidth), wy = m.r < 2 ? 22 : 17, b = [p[0] - sz / 2 - 8, p[1] - wy, p[0] + sz / 2 + 8, p[1] + 6]; if (b[0] < 0 || b[2] > w || b[1] < 0 || b[3] > h || kol(b)) p = null; else zaj.push(b); }
       if (p) m.el.style.transform = `translate(-50%,-100%) translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; const a = p ? 1 : 0; if (a !== m.a) { m.a = a; m.el.classList.toggle("wid", !!a); }
     }
   }

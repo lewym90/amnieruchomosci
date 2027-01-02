@@ -464,10 +464,10 @@ html.js .mapa-plakat img{filter:brightness(.2) saturate(.7)}html.js .bez-3d .map
 .gotowa .mapa-plakat{opacity:0}
 .m3-etykiety{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .m3-nazwa,.m3-oferta{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
-.m3-nazwa{opacity:0;transition:opacity .35s;font-family:var(--display);font-weight:500;color:#FFF8E9;font-size:1.06rem;line-height:1;text-shadow:0 0 2px #0b0908,0 0 5px #0b0908,0 0 11px #0b0908,0 0 18px #0b0908}
+.m3-nazwa{opacity:0;transition:opacity .35s;font-family:var(--display);font-weight:500;color:#FFFBF2;font-size:1.14rem;line-height:1;text-shadow:0 0 1px #0b0908,0 0 2px #0b0908,0 0 3px #0b0908,0 0 5px #0b0908,0 0 7px #0b0908,0 0 11px #0b0908,0 0 16px #0b0908,0 0 24px #0b0908}
 .m3-nazwa.wid{opacity:1}
 /* nazwy rodzajów: r0 miasto, r1 miasteczko, r3 gmina, r4 znane miejsce (klasy nadaje silnik) */
-.m3-nazwa.r0{font-size:1.7rem}.m3-nazwa.r1{font-size:1.2rem}.m3-nazwa.r3{color:#EFE6D4}.m3-nazwa.r4{font-style:italic}
+.m3-nazwa.r0{font-size:1.7rem}.m3-nazwa.r1{font-size:1.2rem}.m3-nazwa.r3{color:#FFF6E4}.m3-nazwa.r4{font-style:italic}
 .m3-nazwa.rw{font-family:var(--text);font-size:.86rem;font-weight:500}
 .m3-nazwa.rw-powodz{color:#BFEFFF}.m3-nazwa.rw-lotnisko{color:#FFC3B2}.m3-nazwa.rw-grunt{color:#DDF6F8}
 .m3-oferta{pointer-events:auto;cursor:pointer;border:0;padding:0 0 9px;background:none;min-height:46px;display:flex;align-items:flex-end}
@@ -622,7 +622,7 @@ body.mapa-pelna{overflow:hidden}
   .mapa-miejsca-g{grid-template-columns:1fr;padding-right:36px}.mapa-grupy{grid-template-columns:1fr;gap:24px}.mapa-g:nth-child(1){grid-column:auto}.mapa-g ul{columns:2;column-gap:18px}.mapa-g button{min-height:44px;padding:6px 0;width:100%}
   .mapa-podp{white-space:normal;width:78%;text-align:center}
   .tez ul{grid-template-columns:1fr;gap:22px}
-  .m3-nazwa{font-size:.98rem}
+  .m3-nazwa{font-size:1.02rem}
 }
 @media (max-height:500px) and (orientation:landscape){.mapa-rama:not(.pelna) .mapa-pole{height:calc(100svh - 84px)}.mapa-rama.pelna .slot-foto{min-height:96px}.mapa-ster{top:10px;right:10px;grid-auto-flow:column}.mapa-ster button + button{border-top:0;border-left:1px solid rgba(237,220,186,.14)}.mapa-rama.pelna .mapa-pasek button{min-height:50px}}
 @media (prefers-reduced-motion:reduce){.mapa-opis,.mapa-miejsca.wid,.slot-w.wjazd,.slot-foto img,.m3-znak::before{animation:none}.m3-plotno,.mapa-plakat,.mapa-slot,.mapa-karta{transition:none}}
