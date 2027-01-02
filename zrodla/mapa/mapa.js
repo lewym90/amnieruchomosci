@@ -48,7 +48,7 @@ float szum(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); 
 const ZIEMIA = `
 vec3 zb(vec2 uv){ vec2 s = vec2(textureSize(uZiem, 0)), q = uv * s - .5, f = fract(q), i = floor(q), f2 = f * f, f3 = f2 * f; vec2 w0 = (1. - f) * (1. - f) * (1. - f) / 6., w1 = (4. - 6. * f2 + 3. * f3) / 6., w3 = f3 / 6., w2 = 1. - w0 - w1 - w3, g0 = w0 + w1, g1 = w2 + w3, a = (i - .5 + w1 / g0) / s, b = (i + 1.5 + w3 / g1) / s; return g0.y * (g0.x * texture(uZiem, a).rgb + g1.x * texture(uZiem, vec2(b.x, a.y)).rgb) + g1.y * (g0.x * texture(uZiem, vec2(a.x, b.y)).rgb + g1.x * texture(uZiem, b).rgb); }
 vec3 podloze(vec2 p, float dk, float og){
-  float bl = smoothstep(4600., 900., dk), s1 = szum(p * .045), s2 = szum(p * .29); vec2 q = p + bl * (vec2(szum(p * .10), szum(p * .10 + 71.)) - .5) * 9.; vec3 z = bl > .01 ? zb(q * uKZ.zw + uKZ.xy) : texture(uZiem, p * uKZ.zw + uKZ.xy).rgb;
+  float bl = smoothstep(4600., 900., dk), w = smoothstep(4500., 12000., dk), s1 = mix(szum(p * .045), szum(p * .0065 + 9.), w), s2 = szum(p * .29); vec2 q = p + bl * (vec2(szum(p * .10), szum(p * .10 + 71.)) - .5) * 9.; vec3 z = bl > .01 ? zb(q * uKZ.zw + uKZ.xy) : texture(uZiem, p * uKZ.zw + uKZ.xy).rgb;
   float v = smoothstep(.24, .60, z.x + bl * (s2 - .5) * .18), las = smoothstep(.445, .365, z.y), rola = smoothstep(.49, .62, z.z) * smoothstep(.42, .60, z.y);
   vec3 t = mix(mix(uC[1], uC[2], las), uC[3], rola) * clamp(z.y / .43, .62, 1.45) * (.84 + .32 * s1) * (1. + bl * .42 * (s2 - .5)), m = uC[0] * clamp(z.y / .60, .55, 1.30) * (1. + bl * .12 * (s2 - .5)); vec3 a = mix(m, t, v);
   return mix(a, uC[10] * 1.4, og * smoothstep(.20, .08, z.x) * smoothstep(.42, .34, z.y)); }
