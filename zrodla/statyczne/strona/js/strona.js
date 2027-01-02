@@ -349,8 +349,8 @@ try { var qm = new URLSearchParams(location.search).get("mapa"); if (qm === "0")
 if (STYL) document.documentElement.dataset.mapa = STYL[0];
 function proby(pole, M){
   var b = document.createElement("div"), op = document.createElement("span"); b.className = "mapa-proby"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Wygląd mapy");
-  PROBY.forEach(function(q, i){ var g = document.createElement("button"); g.type = "button"; g.textContent = i + 1; g.setAttribute("aria-label", (i + 1) + ". " + q[1]); g.addEventListener("click", function(){ ustaw(i); }); b.appendChild(g); }); b.appendChild(op);
-  function ustaw(i){ STYL = PROBY[i]; try { sessionStorage.setItem("am-mapa", i + 1); } catch (x) {} document.documentElement.dataset.mapa = STYL[0]; M.ustawStyl(STYL[0]); op.textContent = STYL[1]; [].forEach.call(b.querySelectorAll("button"), function(g, k){ g.setAttribute("aria-pressed", String(k === i)); }); }
+  PROBY.forEach(function(q, i){ if (i === 1 || i === 2) return; var g = document.createElement("button"); g.type = "button"; g.textContent = i + 1; g.dataset.nr = i; g.setAttribute("aria-label", (i + 1) + ". " + q[1]); g.addEventListener("click", function(){ ustaw(i); }); b.appendChild(g); }); b.appendChild(op);
+  function ustaw(i){ STYL = PROBY[i]; try { sessionStorage.setItem("am-mapa", i + 1); } catch (x) {} document.documentElement.dataset.mapa = STYL[0]; M.ustawStyl(STYL[0]); op.textContent = STYL[1]; [].forEach.call(b.querySelectorAll("button"), function(g){ g.setAttribute("aria-pressed", String(+g.dataset.nr === i)); }); }
   if (!document.getElementById("mapa")) return; pole.appendChild(b); ["pointerdown", "click", "touchstart", "wheel"].forEach(function(n){ b.addEventListener(n, function(e){ e.stopPropagation(); }, { passive: true }); }); ustaw(PROBY.indexOf(STYL));
 }
 function silnik(pole, opcje){
