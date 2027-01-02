@@ -1,0 +1,53 @@
+{% extends "strona/baza.html" %}{% load strona %}
+{% block tresc %}{% with c=t.ceny f=t.kontakt.formularz %}<article class="ceny">
+  <header class="pod-h"><div class="wrap">
+    {% include "strona/podstrony/_okruszki.html" %}
+    <div class="pod-g">
+      <div><h1>{{ c.tytul|tekst:pola }}</h1><p class="pod-p">{{ c.podtytul|tekst:pola }}</p></div>
+      <form class="formcard" id="f-ceny" novalidate>
+        <label class="field"><span>{{ c.adres }}</span><input name="adres" required autocomplete="street-address" maxlength="160" placeholder="{{ c.adres_przyklad }}" aria-describedby="e-ceny"></label>
+        <div class="grid2">
+          <label class="field"><span>{{ c.metraz }}</span><input name="metraz" required inputmode="decimal" autocomplete="off" maxlength="6" placeholder="{{ c.metraz_przyklad }}" aria-describedby="e-ceny"></label>
+          <label class="field"><span>{{ c.miejscowosc }}</span><input name="miejscowosc" autocomplete="address-level2" maxlength="80" value="{{ c.miejscowosc_domyslna }}"></label>
+        </div>
+        <p class="err" id="e-ceny" role="alert"></p>
+        <button class="btn" type="submit">{{ c.przycisk }}</button>
+      </form>
+    </div>
+  </div></header>
+
+  <section class="sec jasna ceny-wynik" id="ceny-wynik" aria-labelledby="h-wynik" hidden><div class="wrap">
+    <p class="ceny-przyklad" id="ceny-przyklad" hidden></p>
+    <h2 id="h-wynik" tabindex="-1"><span id="ceny-tytul"></span><b id="ceny-zakres"></b></h2>
+    <div class="ceny-g">
+      <div id="ceny-zdania"></div>
+      <figure id="ceny-wykres" hidden><div class="ceny-pole" role="img"></div><div class="ceny-os" aria-hidden="true"><span></span><span></span></div><figcaption></figcaption></figure>
+    </div>
+    <div class="cta-row"><button class="btn" type="button" id="ceny-dalej">{{ c.przycisk_kontakt }}</button></div>
+  </div></section>
+
+  <section class="sec report" id="ceny-kontakt" aria-labelledby="h-ceny-kontakt" hidden><div class="wrap contact">
+    <div><h2 id="h-ceny-kontakt">{{ c.kontakt_tytul|tekst:pola }}</h2><p class="lede odstep">{{ c.kontakt_lede|tekst:pola }}</p></div>
+    <div class="formcard">
+      <form id="f-ceny-kontakt" novalidate>
+        <label class="field"><span>{{ f.imie }}</span><input name="imie" required autocomplete="given-name" maxlength="80"></label>
+        <div class="grid2">
+          <label class="field"><span>{{ f.telefon }}</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
+          <label class="field"><span>{{ f.email }}</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" spellcheck="false"></label>
+        </div>
+        <p class="hint">{{ f.kontakt_nota }}</p>
+        <label class="hp" aria-hidden="true">Strona www<input name="strona_www" tabindex="-1" autocomplete="off"></label>
+        <label class="ceny-zgoda"><input type="checkbox" name="zgoda_kontakt" value="1"><span>{{ c.zgoda_kontakt }} <small>{{ c.zgoda_nota }}</small></span></label>
+        <p class="hint rodo-nota">{{ f.zgoda|tekst:pola }}</p>
+        <p class="err" id="e-ceny-kontakt" role="alert"></p>
+        <button class="btn" type="submit">{{ c.wyslij }}</button>
+      </form>
+      <div class="done-box" id="d-ceny" tabindex="-1"></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap ceny-info">
+    <div><h2>{{ c.skad_tytul|tekst:pola }}</h2><dl>{% for s in c.skad %}<div><dt>{{ s.tytul }}</dt><dd>{{ s.tekst|tekst:pola }}</dd></div>{% endfor %}</dl></div>
+    <div><h2>{{ c.braki_tytul|tekst:pola }}</h2><p>{{ c.braki_lede|tekst:pola }}</p><ul class="nots">{% for b in c.braki %}<li>{{ b|tekst:pola }}</li>{% endfor %}</ul></div>
+  </div></section>
+</article>{% endwith %}{% endblock %}

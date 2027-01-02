@@ -1301,5 +1301,75 @@
     "obszar_ceny_zrodlo": "Calculated from open-market sales of whole flats, without any data on the parties. This is a summary of completed transactions, not a valuation report: the price of a specific flat depends on its condition, floor and much more.",
     "okruszki": "Breadcrumb",
     "usluga_tytul": "{usluga} in Kraków and area | AM Nieruchomości"
+  },
+  "ceny": {
+    "adres_strony": "flat-prices",
+    "menu": "Prices of flats nearby",
+    "meta_tytul": "What did flats nearby sell for? Transaction prices in Kraków",
+    "meta_opis": "Enter a street and a floor area to see what similar flats nearby sold for. Data from completed transactions, no phone number needed.",
+    "tytul": "What did flats nearby sell for?",
+    "podtytul": "We show prices from completed transactions, not from listings. You see the result at once, without giving a phone number.",
+    "adres": "Street and building number",
+    "adres_przyklad": "e.g. Kobierzyńska 42",
+    "metraz": "Floor area in m²",
+    "metraz_przyklad": "e.g. 50",
+    "miejscowosc": "Town",
+    "miejscowosc_domyslna": "Kraków",
+    "przycisk": "Show prices",
+    "skad_tytul": "Where these prices come from",
+    "skad": [
+      {
+        "tytul": "From notarial deeds",
+        "tekst": "The prices come from the public Register of Property Prices, which records the amounts stated in notarial deeds."
+      },
+      {
+        "tytul": "Only comparable sales",
+        "tekst": "We count open-market sales of whole flats with a floor area close to yours."
+      },
+      {
+        "tytul": "Honest about gaps",
+        "tekst": "If there were too few transactions nearby, we say so instead of giving an accidental figure."
+      }
+    ],
+    "braki_tytul": "What this range does not tell you",
+    "braki_lede": "Two flats in the same building can sell for very different amounts. The range does not take into account:",
+    "braki": [
+      "the condition of the flat and its last renovation",
+      "the floor, the view and the noise",
+      "the legal situation, for example an unsettled land and mortgage register"
+    ],
+    "kontakt_tytul": "A closer comparison for your flat",
+    "kontakt_lede": "We will select the transactions most similar to your flat and explain what raises and what lowers the price in this area. No obligation.",
+    "zgoda_kontakt": "I would also like to receive information about prices in the area and about the agency’s services, by phone and e-mail. I can withdraw this consent at any time.",
+    "zgoda_nota": "This box is optional. If you leave it unticked, we will only answer this enquiry.",
+    "wyslij": "Request the comparison",
+    "js": {
+      "blad_adres": "Please enter the street.",
+      "blad_metraz": "Please enter a floor area between 12 and 250 m².",
+      "szukam": "Checking…",
+      "wynik_tytul": "Similar flats nearby sold for",
+      "wynik_dla": "{adres} · {metraz} m²",
+      "zakres": "PLN {od}–{do}",
+      "wynik_m2": "Usually PLN {od}–{do} per m². Half of the transactions fall within this range.",
+      "wynik_podstawa": {
+        "one": "Based on {n} transaction from {okres}, within {promien} m of the address.",
+        "other": "Based on {n} transactions from {okres}, within {promien} m of the address."
+      },
+      "wynik_ulica": "This building number does not appear in the transactions, so we measure from the middle of the street.",
+      "wykres": "One dot is one sale. The gold band covers the middle half of prices per m².",
+      "wykres_aria": "Prices of {n} sales: from PLN {min} to {max} per m², half of them between {od} and {do}.",
+      "zl_m2": "PLN {x}/m²",
+      "zastrzezenie": "This is a summary of prices of similar flats, not a valuation or a formal appraisal.",
+      "przyklad": "Example: the figures are made up. Real prices will appear once the agency’s software is connected.",
+      "brak_danych": "Prices are temporarily unavailable. You can leave your contact details and we will check them and reply.",
+      "nie_znaleziono": "We found no transactions on this street. Please check the spelling or enter a neighbouring street.",
+      "za_malo": "There were too few similar transactions within {promien} m to give a fair range. We can look into it more closely.",
+      "temat": "prices of flats nearby",
+      "pole_przedzial": "Range shown",
+      "pole_zgoda": "Consent to information about services",
+      "tak": "yes",
+      "nie": "no"
+    },
+    "przycisk_kontakt": "I want a closer comparison"
   }
 }

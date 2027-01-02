@@ -6,7 +6,8 @@
     "indeksowanie": false
   },
   "program": {
-    "zapytania": ""
+    "zapytania": "",
+    "ceny": ""
   },
   "mapa": {
     "_opis": "wlaczona: false = strona bez mapy 3D, wracają sekcje Kraków, Obszar działania i zwykła lista ofert (docs/MAPA-3D.md)",
@@ -19,7 +20,8 @@
   "podstrony": {
     "_opis": "false = gotowe, ale schowane do startu biura: nie powstają strony ani odnośniki do nich. Włączenie: true i python zbuduj.py",
     "poradniki": false,
-    "dzielnice": false
+    "dzielnice": false,
+    "ceny": false
   },
   "firma": {
     "marka": "AM Nieruchomości",

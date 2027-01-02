@@ -1323,5 +1323,75 @@
     "dz_strefy": "{ile}, strefy: {strefy}",
     "dz_strefa": "{ile}, strefa {strefy}",
     "usluga_tytul": "{usluga}: Kraków i okolice | AM Nieruchomości"
+  },
+  "ceny": {
+    "adres_strony": "ceny-mieszkan",
+    "menu": "Ceny mieszkań obok",
+    "meta_tytul": "Za ile sprzedały się mieszkania obok? Ceny z transakcji, Kraków",
+    "meta_opis": "Ulica i metraż wystarczą, żeby zobaczyć przedział cen podobnych mieszkań w okolicy. Dane z zawartych transakcji, bez podawania telefonu.",
+    "tytul": "Za ile sprzedały się mieszkania obok?",
+    "podtytul": "Pokazujemy ceny z zawartych transakcji, a nie z ogłoszeń. Wynik widać od razu, bez podawania telefonu.",
+    "adres": "Ulica i numer budynku",
+    "adres_przyklad": "np. Kobierzyńska 42",
+    "metraz": "Powierzchnia w m²",
+    "metraz_przyklad": "np. 50",
+    "miejscowosc": "Miejscowość",
+    "miejscowosc_domyslna": "Kraków",
+    "przycisk": "Pokaż ceny",
+    "skad_tytul": "Skąd mamy te ceny",
+    "skad": [
+      {
+        "tytul": "Z aktów notarialnych",
+        "tekst": "Ceny pochodzą z państwowego Rejestru Cen Nieruchomości. Trafiają do niego kwoty zapisane w aktach notarialnych."
+      },
+      {
+        "tytul": "Tylko porównywalne",
+        "tekst": "Liczymy sprzedaże całych mieszkań na wolnym rynku, o powierzchni zbliżonej do podanej."
+      },
+      {
+        "tytul": "Uczciwie o brakach",
+        "tekst": "Gdy w pobliżu było za mało transakcji, mówimy o tym wprost i nie podajemy przypadkowej kwoty."
+      }
+    ],
+    "braki_tytul": "Czego ten przedział nie mówi",
+    "braki_lede": "Dwa mieszkania w jednym bloku potrafią sprzedać się za zupełnie inne kwoty. Przedział nie uwzględnia:",
+    "braki": [
+      "stanu mieszkania oraz ostatniego remontu",
+      "piętra, widoku i hałasu",
+      "stanu prawnego, na przykład nieuregulowanej księgi wieczystej"
+    ],
+    "kontakt_tytul": "Dokładniejsze zestawienie dla Państwa mieszkania",
+    "kontakt_lede": "Dobierzemy transakcje najbardziej podobne do Państwa mieszkania. Omówimy też, co w tej okolicy podnosi cenę, a co ją obniża. Bez zobowiązań.",
+    "zgoda_kontakt": "Chcę też dostawać informacje o cenach w okolicy oraz o usługach biura, telefonicznie i e-mailem. Zgodę mogę wycofać w każdej chwili.",
+    "zgoda_nota": "To pole jest dobrowolne. Bez zaznaczenia odpowiemy tylko na to zapytanie.",
+    "wyslij": "Proszę o zestawienie",
+    "js": {
+      "blad_adres": "Proszę wpisać ulicę.",
+      "blad_metraz": "Proszę wpisać powierzchnię od 12 do 250 m².",
+      "szukam": "Sprawdzamy…",
+      "wynik_tytul": "Podobne mieszkania w okolicy sprzedały się za",
+      "wynik_dla": "{adres} · {metraz} m²",
+      "zakres": "{od}–{do} zł",
+      "wynik_m2": "Zwykle {od}–{do} zł za m². W tym przedziale mieści się połowa transakcji.",
+      "wynik_podstawa": {
+        "one": "Na podstawie {n} transakcji z okresu {okres}, w promieniu {promien} m od podanego adresu.",
+        "other": "Na podstawie {n} transakcji z okresu {okres}, w promieniu {promien} m od podanego adresu."
+      },
+      "wynik_ulica": "Tego numeru nie ma w transakcjach, więc liczymy od środka ulicy.",
+      "wykres": "Jedna kropka to jedna sprzedaż. Złoty pas obejmuje środkową połowę cen za m².",
+      "wykres_aria": "Ceny {n} sprzedaży: od {min} do {max} zł za m², połowa między {od} a {do} zł.",
+      "zl_m2": "{x} zł/m²",
+      "zastrzezenie": "To zestawienie cen podobnych mieszkań, a nie wycena ani operat szacunkowy.",
+      "przyklad": "Przykład: liczby są zmyślone. Prawdziwe ceny pojawią się po podłączeniu programu biura.",
+      "brak_danych": "Ceny są chwilowo niedostępne. Mogą Państwo zostawić kontakt, a my je sprawdzimy i odpowiemy.",
+      "nie_znaleziono": "Nie znaleźliśmy transakcji przy tej ulicy. Proszę sprawdzić pisownię albo wpisać sąsiednią ulicę.",
+      "za_malo": "W promieniu {promien} m było za mało podobnych transakcji, żeby podać uczciwy przedział. Możemy sprawdzić to dokładniej.",
+      "temat": "ceny mieszkań obok",
+      "pole_przedzial": "Pokazany przedział",
+      "pole_zgoda": "Zgoda na informacje o usługach",
+      "tak": "tak",
+      "nie": "nie"
+    },
+    "przycisk_kontakt": "Chcę dokładniejsze zestawienie"
   }
 }

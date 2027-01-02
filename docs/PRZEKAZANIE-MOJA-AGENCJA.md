@@ -219,6 +219,23 @@ przez `w.strona.indeksowanie`) i nagłówek `X-Robots-Tag: noindex` na każdej o
 
 ---
 
+## 6a. Strona „Ceny mieszkań obok”
+
+Gotowa, ale schowana: `podstrony.ceny` w `wspolne.json` (domyślnie false). Adresy: `ceny-mieszkan/`, `en/flat-prices/`, `uk/tsiny-kvartyr/`.
+Dopóki `program.ceny` jest puste, strona liczy na zmyślonych cenach z `zrodla/ceny/przyklad.json` i mówi o tym nad wynikiem.
+Przy `strona.indeksowanie: true` budowanie ze zmyślonymi cenami kończy się błędem.
+
+Po ustawieniu `program.ceny` strona wysyła `POST` z JSON `{"adres": "…", "miejscowosc": "Kraków", "metraz": 50.5}` (adres nigdy w samym linku).
+Odpowiedź ma kształt pliku `przyklad.json`, bez pola `przyklad`:
+
+- `stan`: `ok`, `za_malo` (z `promien`), `nie_znaleziono`, `brak_danych`,
+- przy `ok`: `m2_od`, `m2_do`, `ile`, `promien`, `okres` (tekst), `dokladnie`, `punkty` (ceny za m² użytych transakcji, bez adresów).
+
+Liczy to istniejące `apps/strona/rynek.py` (`ceny_obok`); trzeba tylko oddać `punkty` z listy transakcji. Potrzebny limit zapytań z jednego adresu IP.
+Prośba o kontakt idzie na zwykły adres zapytań z `cel: "ceny_okolicy"`, `zgoda_kontakt` (bool) i `zgoda_kontakt_tekst`; zgodę zapisuje `podmioty/zgody.py`.
+
+---
+
 ## 7. Formularz zapytań
 
 Strona wysyła dziś (gdy `program.zapytania` jest ustawione) dokładnie to:

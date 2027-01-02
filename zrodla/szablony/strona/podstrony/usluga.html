@@ -4,7 +4,7 @@
     {% include "strona/podstrony/_okruszki.html" %}
     <div class="pod-g">
       <div><h1>{{ u.tytul }}</h1><p class="pod-p">{{ u.podtytul|tekst:pola }}</p></div>
-      <div class="pod-t">{% for a in u.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}<div class="cta-row"><a class="btn" href="{{ dom }}#zapytanie-{{ u.zapytanie }}">{{ u.przycisk }}</a>{% if u.slug == "raport-weryfikacyjny" %}{% include "strona/sekcje/_przyklad_raportu.html" %}{% endif %}</div></div>
+      <div class="pod-t">{% for a in u.akapity %}<p>{{ a|tekst:pola }}</p>{% endfor %}<div class="cta-row"><a class="btn" href="{{ dom }}#zapytanie-{{ u.zapytanie }}">{{ u.przycisk }}</a>{% if u.slug == "raport-weryfikacyjny" %}{% include "strona/sekcje/_przyklad_raportu.html" %}{% elif u.slug == "sprzedaz" and adresy.ceny %}<a class="btn ghost" href="{{ adresy.ceny }}">{{ t.ceny.menu }}</a>{% endif %}</div></div>
     </div>
     <dl class="pod-m"><div><dt>{{ t.uslugi.dla_kogo }}</dt><dd>{{ u.dla_kogo|tekst:pola }}</dd></div><div><dt>{{ t.uslugi.wynagrodzenie }}</dt><dd>{{ u.wynagrodzenie|tekst:pola }}</dd></div></dl>
   </div></header>

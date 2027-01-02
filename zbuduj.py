@@ -290,7 +290,7 @@ def main():
     if dane_of["folder"]:
         shutil.copytree(ZRODLA / dane_of["folder"] / "zdjecia", cel_static / "strona" / dane_of["folder"])
     tresci = {j["kod"]: wczytaj(j["kod"]) for j in w["jezyki"]}
-    for k in ("uslugi", "poradniki", "obszar", "en", "uk", tresci["pl"]["oferty"]["adresy"]["lista"]):
+    for k in ("uslugi", "poradniki", "obszar", "en", "uk", tresci["pl"]["oferty"]["adresy"]["lista"], tresci["pl"]["ceny"]["adres_strony"]):
         shutil.rmtree(KATALOG / k, ignore_errors=True)
 
     jezyki = w["jezyki"]
@@ -374,7 +374,7 @@ def main():
             "uslugi": uslugi,
             "poradniki": poradniki,
             "dzielnice": dzielnice,
-            "adresy": {"poradniki": j["href"] + "poradniki/", "obszar": j["href"] + "obszar/", "oferty": filtry[0]["adres"] if filtry else ""},
+            "adresy": {"poradniki": j["href"] + "poradniki/", "obszar": j["href"] + "obszar/", "oferty": filtry[0]["adres"] if filtry else "", "ceny": f"{j['href']}{t['ceny']['adres_strony']}/" if w["podstrony"]["ceny"] else ""},
             "dom": "",
             "z_mapa": z_mapa,
             "oferty": oferty,
@@ -449,6 +449,18 @@ def main():
                 {"u": u, "pytania": [t["faq"]["pytania"][n] for n in pyt], "zwiazane": [p for s in por for p in poradniki if p["slug"] == s]},
                 wielojezyczna=True,
                 ld={"@type": "Service", "name": u["tytul"], "description": u["podtytul"], "provider": biuro, "areaServed": {"@type": "City", "name": "Kraków"}},
+            )  # fmt: skip
+        if w["podstrony"]["ceny"]:
+            # bez adresu programu strona liczy na zmyślonych cenach i mówi o tym nad wynikiem
+            c, na_zywo = t["ceny"], w["program"]["ceny"]
+            przyklad_cen = None if na_zywo else json.loads((ZRODLA / "ceny/przyklad.json").read_text(encoding="utf-8"))
+            if przyklad_cen and w["strona"]["indeksowanie"]:
+                bledy.append("ceny: strona jest publiczna, a ceny są zmyślone. Trzeba podać program.ceny albo wyłączyć podstrony.ceny")
+            podstrona(
+                "strona/podstrony/ceny.html", c["adres_strony"] + "/", c["meta_tytul"], c["meta_opis"], [{"nazwa": c["menu"], "adres": ""}],
+                {"dane_js": dict(dane_js, ceny={"adres": na_zywo, "przyklad": przyklad_cen, "zgoda": c["zgoda_kontakt"], "teksty": c["js"]})},
+                wielojezyczna=True, sciezki={x["kod"]: tresci[x["kod"]]["ceny"]["adres_strony"] + "/" for x in jezyki},
+                strona_plus={"przyklad": bool(przyklad_cen), "klasa": "strona-ceny"},
             )  # fmt: skip
         if poradniki:
             lista = {"nazwa": p_t["poradniki"], "adres": dom + "poradniki/"}

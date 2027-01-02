@@ -96,7 +96,7 @@ document.addEventListener("click", function(e){
 
 /* ---------- formularze ---------- */
 var CZAS_START = Date.now();
-var fs = document.getElementById("f-sell"), fb = document.getElementById("f-buy");
+var fs = document.getElementById("f-sell"), fb = document.getElementById("f-buy"), fc = document.getElementById("f-ceny-kontakt"), CENY = null;
 var cur = 1, fsteps = fs ? [].slice.call(fs.querySelectorAll(".fstep")) : [], bars = fs ? [].slice.call(fs.querySelectorAll(".stepper i")) : [];
 function go(n){
   cur = n; fsteps.forEach(function(s){ s.classList.toggle("cur", +s.dataset.step === n); });
@@ -126,6 +126,7 @@ function sprawdz(form, err){
   err.textContent = ""; return true;
 }
 function daneZapytania(form){
+  if (form === fc) return daneCen(form);
   var E = form.elements, F = D.formularz, sprzedaz = form === fs;
   var dane = {
     rodzaj: sprzedaz ? "sprzedaz_najem" : "kupno",
@@ -169,7 +170,7 @@ function daneZapytania(form){
 }
 function el(tag, cls, tekst){ var e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
 function pokazWynik(form, tryb, z){
-  var d = document.getElementById(form === fs ? "d-sell" : "d-buy");
+  var d = document.getElementById(form === fs ? "d-sell" : form === fc ? "d-ceny" : "d-buy");
   d.textContent = "";
   var tytul = { wyslane: T.wyslane_tytul, poczta: T.poczta_tytul, podglad: T.podglad_tytul }[tryb];
   var opis = { wyslane: T.wyslane_tekst, poczta: T.poczta_tekst, podglad: T.podglad_tekst }[tryb];
@@ -209,6 +210,78 @@ if (fb && fb.dataset.oferta) ofertaZapytanie = fb.dataset.oferta;
 if (fb){ fb.addEventListener("change", function(e){ if (e.target.name === "cel") polaRaportu(); }); polaRaportu(); }
 if (fs) fs.addEventListener("submit", function(e){ e.preventDefault(); wyslij(fs, document.getElementById("e3")); });
 if (fb) fb.addEventListener("submit", function(e){ e.preventDefault(); wyslij(fb, document.getElementById("e-buy")); });
+
+/* ---------- ceny mieszkań obok ----------
+   D.ceny.adres = program biura (POST, kształt w docs/PRZEKAZANIE-MOJA-AGENCJA.md); pusty = zmyślony przykład. */
+var NF = new Intl.NumberFormat(JEZYK === "en" ? "en-GB" : JEZYK, { maximumFractionDigits: 0, useGrouping: true });
+function kwota(x){ return NF.format(x).replace(/ /g, "\u00a0"); }
+function daneCen(form){
+  var E = form.elements, C = D.ceny.teksty, zg = E.zgoda_kontakt.checked, q = CENY || {};
+  var dane = {
+    rodzaj: "sprzedaz_najem", sprawa: "sprzedaz", cel: "ceny_okolicy", nieruchomosc: "mieszkanie", jezyk: JEZYK,
+    imie: E.imie.value.trim(), telefon: E.telefon.value.trim(), email: E.email.value.trim(),
+    lokalizacja: q.adres + ", " + q.miejscowosc, metraz: String(q.metraz), wiadomosc: q.zakres ? C.pole_przedzial + ": " + q.zakres : "",
+    zgoda_kontakt: zg, zgoda_kontakt_tekst: zg ? D.ceny.zgoda : "",
+    strona_www: E.strona_www.value, czas_wypelniania_ms: Date.now() - CZAS_START, zrodlo: location.href.split("#")[0], temat: fmt(T.temat, { opis: C.temat })
+  };
+  var linie = [[T.pola.lokalizacja, dane.lokalizacja], [T.pola.metraz, dane.metraz.replace(".", JEZYK === "en" ? "." : ",") + " " + T.m2]];
+  if (q.zakres) linie.push([C.pole_przedzial, q.zakres]);
+  linie.push([T.pola.imie, dane.imie]);
+  if (dane.telefon) linie.push([T.pola.telefon, dane.telefon]);
+  if (dane.email) linie.push([T.pola.email, dane.email]);
+  linie.push([C.pole_zgoda, zg ? C.tak : C.nie]);
+  return { dane: dane, tekst: linie.map(function(l){ return l.join(": "); }).join("\n") };
+}
+(function(){
+  var f = document.getElementById("f-ceny"); if (!f || !D.ceny) return;
+  var C = D.ceny.teksty, E = f.elements, err = document.getElementById("e-ceny"), sek = document.getElementById("ceny-wynik"), kon = document.getElementById("ceny-kontakt"), nr = 0;
+  var g = function(id){ return document.getElementById(id); };
+  function wykres(w){
+    var fig = g("ceny-wykres"), P = (w.punkty || []).slice().sort(function(a, b){ return a - b; }); fig.hidden = P.length < 6; if (fig.hidden) return;
+    var pole = fig.querySelector(".ceny-pole"), a = P[0], b = P[P.length - 1], x = function(v){ return 3 + 94 * (v - a) / ((b - a) || 1); }; pole.textContent = "";
+    var pas = el("u"); pas.style.left = x(w.m2_od) + "%"; pas.style.width = (x(w.m2_do) - x(w.m2_od)) + "%"; pole.appendChild(pas);
+    /* kropki blisko siebie stają jedna nad drugą; gdy jest ich dużo, rzędy się zagęszczają */
+    var odstep = 1400 / Math.max(280, pole.clientWidth), rzedy = [];
+    var K = P.map(function(v){ var q = x(v), r = 0; while (rzedy[r] != null && q - rzedy[r] < odstep) r++; rzedy[r] = q; return [q, r]; }), krok = Math.min(16, 96 / Math.max(1, rzedy.length - 1));
+    pole.style.height = Math.max(64, rzedy.length * krok + 26) + "px";
+    K.forEach(function(k){ var i = el("i"); i.style.left = k[0] + "%"; i.style.bottom = (6 + k[1] * krok) + "px"; pole.appendChild(i); });
+    pole.setAttribute("aria-label", fmt(C.wykres_aria, { n: P.length, min: kwota(a), max: kwota(b), od: kwota(w.m2_od), do: kwota(w.m2_do) }));
+    var os = fig.querySelectorAll(".ceny-os span"); os[0].textContent = fmt(C.zl_m2, { x: kwota(a) }); os[1].textContent = fmt(C.zl_m2, { x: kwota(b) }); fig.querySelector("figcaption").textContent = C.wykres;
+  }
+  function pokaz(w, q){
+    var ok = w.stan === "ok", zd = g("ceny-zdania"), M = String(q.metraz).replace(".", JEZYK === "en" ? "." : ","); zd.textContent = ""; kon.hidden = true; CENY = q;
+    if (fc.hidden){ fc.hidden = false; var d = g("d-ceny"); d.classList.remove("show"); d.textContent = ""; }
+    g("ceny-przyklad").hidden = !w.przyklad; g("ceny-przyklad").textContent = w.przyklad ? C.przyklad : "";
+    g("ceny-tytul").textContent = ok ? C.wynik_tytul : fmt(C.wynik_dla, { adres: q.adres, metraz: M });
+    sek.hidden = false;
+    if (ok){
+      var z = function(v){ return kwota(Math.round(v * q.metraz / 10000) * 10000); }, od = z(w.m2_od), ddo = z(w.m2_do);
+      q.zakres = g("ceny-zakres").textContent = fmt(C.zakres, { od: od, do: ddo }).replace(" zł", "\u00a0zł").replace(" зл", "\u00a0зл");
+      [fmt(C.wynik_dla, { adres: q.adres, metraz: M }), fmt(C.wynik_m2, { od: kwota(w.m2_od), do: kwota(w.m2_do) }), fmt(odm(w.ile, C.wynik_podstawa), { n: w.ile, okres: w.okres, promien: kwota(w.promien) }) + (w.dokladnie ? "" : " " + C.wynik_ulica), C.zastrzezenie].forEach(function(s){ zd.appendChild(el("p", null, s)); });
+      wykres(w);
+    } else {
+      g("ceny-zakres").textContent = ""; g("ceny-wykres").hidden = true;
+      zd.appendChild(el("p", null, fmt(C[w.stan] || C.brak_danych, { promien: kwota(w.promien || 1500) })));
+    }
+    g("ceny-dalej").hidden = w.stan === "nie_znaleziono"; g("h-wynik").focus({ preventScroll: true });
+    sek.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+  }
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var m = E.metraz.value.trim().replace(/\s*m(2|²)?$/i, "").replace(",", "."), M = /^\d{1,3}(\.\d{1,2})?$/.test(m) ? +m : 0, okA = req(E.adres), okM = M >= 12 && M <= 250;
+    E.metraz.setAttribute("aria-invalid", String(!okM)); err.textContent = !okA ? C.blad_adres : !okM ? C.blad_metraz : "";
+    if (!okA || !okM){ (okA ? E.metraz : E.adres).focus(); return; }
+    var q = { adres: E.adres.value.trim(), miejscowosc: E.miejscowosc.value.trim() || E.miejscowosc.defaultValue, metraz: M }, moje = ++nr;
+    if (!D.ceny.adres){ pokaz(D.ceny.przyklad, q); return; }
+    var p = f.querySelector('[type="submit"]'), napis = p.dataset.napis || (p.dataset.napis = p.textContent); p.setAttribute("aria-busy", "true"); p.textContent = C.szukam;
+    fetch(D.ceny.adres, { method: "POST", mode: "cors", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function(){ return { stan: "brak_danych" }; })
+      .then(function(w){ if (moje !== nr) return; p.removeAttribute("aria-busy"); p.textContent = napis; pokaz(w, q); });
+  });
+  g("ceny-dalej").addEventListener("click", function(){ kon.hidden = false; kon.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); (fc.hidden ? g("d-ceny") : fc.elements.imie).focus({ preventScroll: true }); });
+  fc.addEventListener("submit", function(e){ e.preventDefault(); wyslij(fc, g("e-ceny-kontakt")); });
+})();
 
 /* ---------- okna ---------- */
 document.addEventListener("click", function(e){
