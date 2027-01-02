@@ -1353,7 +1353,7 @@
       "wynik_dla": "{adres} · {metraz} m²",
       "zakres": "PLN {od}–{do}",
       "wynik_ulica": "This building number does not appear in the transactions, so we measure from the middle of the street.",
-      "przyklad": "Example: the amounts are made up and the map always shows the area of Kobierzyńska Street.",
+      "przyklad": "Example: the amounts are made up and the picture always shows the area of Kobierzyńska Street.",
       "brak_danych": "Prices are temporarily unavailable. You can leave your contact details and we will check them and reply.",
       "nie_znaleziono": "We found no transactions on this street. Please check the spelling or enter a neighbouring street.",
       "za_malo": "There were too few similar transactions within {promien} m to give a fair range. We can look into it more closely.",
@@ -1363,8 +1363,6 @@
       "tak": "yes",
       "nie": "no",
       "cena_na_mapie": "PLN {x}k",
-      "szczegoly": "{m2} m², PLN {cena}, PLN {zlm2} per m²",
-      "sprzedane": "Sold: {kiedy}",
       "fakty": {
         "transakcje": {
           "one": "transaction",
@@ -1372,15 +1370,17 @@
           "many": "transactions",
           "other": "transactions"
         },
-        "okres": "{okres}",
+        "okres": "Period {okres}",
         "promien": "{x} m",
-        "promien_opis": "around the address",
+        "promien_opis": "Radius from the address",
         "m2": "PLN {od}–{do}",
-        "m2_opis": "per m² in half of the sales"
-      }
+        "m2_opis": "Price per m², half of the sales"
+      },
+      "mapa_aria": "Area within {promien} m of {adres}. Prices of flats sold: {ceny}."
     },
     "przycisk_kontakt": "I want a closer comparison",
-    "mapa_opis": "Each amount is one flat sold. Tap it to see the details.",
-    "zastrzezenie": "This is a summary of prices of similar flats, not a valuation or a formal appraisal."
+    "mapa_opis": "In gold: buildings where similar flats were sold.",
+    "zastrzezenie": "This is a summary of prices of similar flats, not a valuation or a formal appraisal.",
+    "mapa_zrodlo": "© OpenStreetMap contributors"
   }
 }

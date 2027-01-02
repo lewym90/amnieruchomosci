@@ -1,6 +1,6 @@
-{% extends "strona/baza.html" %}{% load static strona %}
+{% extends "strona/baza.html" %}{% load strona %}
 {% block tresc %}{% with c=t.ceny f=t.kontakt.formularz %}<article class="ceny">
-  <header class="pod-h"><picture class="ceny-tlo" aria-hidden="true"><source media="(max-width: 760px)" srcset="{% static 'strona/img/ceny-noc-pion.webp' %}"><img src="{% static 'strona/img/ceny-noc.webp' %}" alt="" width="1916" height="1010" fetchpriority="high"></picture><div class="wrap">
+  <header class="pod-h"><div class="wrap">
     {% include "strona/podstrony/_okruszki.html" %}
     <div class="pod-g">
       <div><h1>{{ c.tytul|tekst:pola }}</h1><p class="pod-p">{{ c.podtytul|tekst:pola }}</p></div>
@@ -16,22 +16,22 @@
     </div>
   </div></header>
 
-  <section class="ceny-wynik" id="ceny-wynik" aria-labelledby="h-wynik" hidden>
-    <div class="wrap ceny-kwota">
-      <h2 id="h-wynik" tabindex="-1"><span id="ceny-tytul"></span><b id="ceny-zakres"></b></h2>
-      <p id="ceny-dla"></p>
+  <section class="ceny-wynik" id="ceny-wynik" aria-labelledby="h-wynik" hidden><div class="ceny-scena">
+    <div class="ceny-gora">
+      <h2 id="h-wynik" tabindex="-1"><span class="ceny-tytul" id="ceny-tytul"></span><b id="ceny-zakres"></b></h2>
+      <p class="ceny-dla" id="ceny-dla"></p>
       <p class="ceny-przyklad" id="ceny-przyklad" hidden></p>
     </div>
-    <div id="ceny-pelny">
-      {% if z_mapa %}<div class="ceny-mapa"><div class="mapa-pole" id="mapa-pole" tabindex="0" role="application" aria-label="{{ t.mapa.aria }}">
-        <picture class="mapa-plakat" aria-hidden="true"><source media="(max-width: 760px)" srcset="{% static 'strona/img/ceny-noc-pion.webp' %}"><img src="{% static 'strona/img/ceny-noc.webp' %}" alt="" width="1916" height="1010" loading="lazy" decoding="async"></picture>
-        {% include "strona/sekcje/_ster.html" with bez_pelnego=1 %}
-      </div></div>
-      <p class="wrap ceny-wybor" id="ceny-wybor" aria-live="polite" data-start="{{ c.mapa_opis }}">{{ c.mapa_opis }}</p>{% endif %}
-      <dl class="wrap ceny-fakty" id="ceny-fakty"></dl>
+    {% if z_mapa %}<figure class="ceny-okolica" id="ceny-okolica">
+      <div class="ceny-pole" id="ceny-pole" role="img"><i class="ceny-krag" aria-hidden="true"></i></div>
+      <figcaption>{{ c.mapa_opis|tekst:pola }} <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">{{ c.mapa_zrodlo }}</a></figcaption>
+    </figure>{% endif %}
+    <div class="ceny-dol">
+      <dl id="ceny-fakty"></dl>
+      <button class="btn" type="button" id="ceny-dalej">{{ c.przycisk_kontakt }}</button>
+      <p class="ceny-zastrz">{{ c.zastrzezenie|tekst:pola }}</p>
     </div>
-    <div class="wrap ceny-dol"><p>{{ c.zastrzezenie|tekst:pola }}</p><button class="btn" type="button" id="ceny-dalej">{{ c.przycisk_kontakt }}</button></div>
-  </section>
+  </div></section>
 
   <section class="sec report" id="ceny-kontakt" aria-labelledby="h-ceny-kontakt" hidden><div class="wrap contact">
     <div><h2 id="h-ceny-kontakt">{{ c.kontakt_tytul|tekst:pola }}</h2><p class="lede odstep">{{ c.kontakt_lede|tekst:pola }}</p></div>

@@ -236,74 +236,107 @@ function daneCen(form){
   var f = document.getElementById("f-ceny"); if (!f || !D.ceny) return;
   var C = D.ceny.teksty, E = f.elements, err = document.getElementById("e-ceny"), sek = document.getElementById("ceny-wynik"), kon = document.getElementById("ceny-kontakt"), nr = 0;
   var g = function(id){ return document.getElementById(id); };
-  /* kwota dolicza do wyniku razem z przelotem nad miastem */
+  /* kwota dolicza do wyniku razem ze światłem rozchodzącym się po okolicy */
+  function zakres(od, ddo){ return fmt(C.zakres, { od: kwota(od), do: kwota(ddo) }).replace(/ (?=(zł|зл)$)/, "\u00a0").replace("PLN ", "PLN\u00a0"); }
+  function wpisz(e, s){ var c = s.split("–"); e.textContent = ""; e.appendChild(el("span", null, c[0] + "–")); e.appendChild(el("span", null, c[1])); }
   function licz(e, od, ddo){
-    var koniec = fmt(C.zakres, { od: kwota(od), do: kwota(ddo) }).replace(/ (?=(zł|зл)$)|(PLN) /g, function(m, a, b){ return (b || "") + "\u00a0"; }), t0 = 0, moje = nr; e.textContent = koniec; if (RM) return koniec;
-    e.setAttribute("aria-label", koniec); var krok = function(t){ if (moje !== nr) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1500), q = 1 - Math.pow(1 - k, 4), z = function(v){ return kwota(Math.round(v * (.72 + .28 * q) / 1000) * 1000); }; e.textContent = k < 1 ? koniec.replace(kwota(od), z(od)).replace(kwota(ddo), z(ddo)) : koniec; if (k < 1) requestAnimationFrame(krok); }; requestAnimationFrame(krok); return koniec;
+    var koniec = zakres(od, ddo), moje = nr, t0 = 0; e.setAttribute("aria-label", koniec); wpisz(e, koniec); if (RM) return;
+    requestAnimationFrame(function krok(t){ if (moje !== nr) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 2300), q = .7 + .3 * (1 - Math.pow(1 - k, 3)), z = function(v){ return Math.round(v * q / 1000) * 1000; }; wpisz(e, k < 1 ? zakres(z(od), z(ddo)) : koniec); if (k < 1) requestAnimationFrame(krok); });
   }
   function fakty(w){
     var F = C.fakty, dl = g("ceny-fakty"); dl.textContent = "";
-    [[String(w.ile), odm(w.ile, F.transakcje) + "\n" + fmt(F.okres, { okres: w.okres })], [fmt(F.promien, { x: kwota(w.promien) }), F.promien_opis], [fmt(F.m2, { od: kwota(w.m2_od), do: kwota(w.m2_do) }), F.m2_opis]].forEach(function(x){ var d = el("div"), t = el("dt"); x[1].split("\n").forEach(function(s, i){ if (i) t.appendChild(el("br")); t.appendChild(document.createTextNode(s)); }); d.appendChild(t); d.appendChild(el("dd", null, x[0])); dl.appendChild(d); });
+    [[fmt(F.okres, { okres: w.okres }), w.ile + "\u00a0" + odm(w.ile, F.transakcje)], [F.promien_opis, fmt(F.promien, { x: kwota(w.promien) })], [F.m2_opis, fmt(F.m2, { od: kwota(w.m2_od), do: kwota(w.m2_do) })]].forEach(function(x){ var d = el("div"); d.appendChild(el("dt", null, x[0])); d.appendChild(el("dd", null, x[1])); dl.appendChild(d); });
   }
-  /* mapa 3D nocą: świecą tylko budynki ze sprzedanymi mieszkaniami i złoty krąg wokół adresu */
-  var M = null, rusza = null, skala = 0, pole = g("mapa-pole"), wyb = g("ceny-wybor"), teraz = null;
-  function miesiac(k){ var d = k.split("-"); return new Intl.DateTimeFormat(JEZYK === "en" ? "en-GB" : JEZYK, { month: "long", year: "numeric" }).format(new Date(+d[0], +d[1] - 1, 15)); }
-  function ulamek(x){ return new Intl.NumberFormat(JEZYK === "en" ? "en-GB" : JEZYK, { maximumFractionDigits: 1 }).format(x); }
-  function wybrane(o){
-    if (M) przerzedz(true); wyb.textContent = ""; var t = o && teraz.transakcje[+o.id]; if (!t){ wyb.textContent = wyb.dataset.start; return; }
-    wyb.appendChild(el("b", null, fmt(C.szczegoly, { m2: ulamek(t.m2), cena: kwota(Math.round(t.m2 * t.cena_m2 / 1000) * 1000), zlm2: kwota(t.cena_m2) }))); wyb.appendChild(document.createTextNode(fmt(C.sprzedane, { kiedy: miesiac(t.kiedy) })));
+
+  /* Okolica: gotowy obraz zbudowany silnikiem mapy, ale to nie jest mapa. Nic się w nim nie przesuwa ani nie przybliża:
+     jest adres, krąg i ceny. Układa się za stroną, a po kliknięciu światło rozchodzi się od adresu i zapala budynki jeden po drugim. */
+  var pole = g("ceny-pole"), M = null, silnikP = null, teraz = null, srodek = null, KON = null, gra = null, CZAS = 2700;
+  function rzut(x, y, z){ var v = [x, z, -y, 1]; [M.kam.matrixWorldInverse.elements, M.kam.projectionMatrix.elements].forEach(function(m){ v = [0, 1, 2, 3].map(function(r){ return m[r] * v[0] + m[r + 4] * v[1] + m[r + 8] * v[2] + m[r + 12] * v[3]; }); }); return [(v[0] / v[3] + 1) / 2 * M.w, (1 - v[1] / v[3]) / 2 * M.h]; }
+  function elipsa(k){ var r = teraz.promien * k, h = M.wysD(srodek[0], srodek[1]), a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (var i = 0; i < 60; i++){ var q = i * Math.PI / 30, p = rzut(srodek[0] + Math.cos(q) * r, srodek[1] + Math.sin(q) * r, h); a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); } return { cx: (a + b) / 2, cy: (c + d) / 2, rx: (b - a) / 2, ry: (d - c) / 2 }; }
+  /* widok, w którym krąg wypełnia pole, a nad nim zostaje miejsce na ceny */
+  function dopasuj(){
+    var waski = M.w < 700, v = { x: srodek[0], y: srodek[1], d: 1500, a: -24, p: waski ? 58 : 43 }, gora = waski ? 44 : 60, sw = M.w - (waski ? 20 : 70), sh = M.h - gora - 26, A = v.a * Math.PI / 180;
+    for (var i = 0; i < 14; i++){ M.c = Object.assign({}, v); M.ustawKamere(); var e = elipsa(1); v.d *= Math.max(2 * e.rx / sw, 2 * e.ry / sh); var m = v.d * M.pxNaM, u = (e.cx - M.w / 2) * m, w = (e.cy - (gora + sh / 2)) * m / Math.sin(v.p * Math.PI / 180); v.x += (u * Math.cos(A) - w * Math.sin(A)) * .8; v.y += (-u * Math.sin(A) - w * Math.cos(A)) * .8; }
+    M.c = Object.assign({}, v); M.ustawKamere(); return v;
   }
-  /* cały krąg w kadrze */
-  function widok(){ var s = metry(teraz.lat, teraz.lon), waski = pole.clientWidth < 700, p = waski ? 52 : 40, a = -24, d = Math.max(teraz.promien * 2.3 / pole.clientWidth, teraz.promien * 2.5 * Math.sin(p * Math.PI / 180) / pole.clientHeight) / M.pxNaM, w = d * -.045; return { x: s[0] + Math.sin(a * Math.PI / 180) * w, y: s[1] + Math.cos(a * Math.PI / 180) * w, d: d, a: a, p: p }; }
-  /* kwoty nigdy na sobie: przy tym zbliżeniu widać tyle, ile się mieści, od najbliższych adresu; reszta budynków świeci i pokazuje kwotę po zbliżeniu albo stuknięciu */
-  function przerzedz(mus){
-    var v = M.v, m = v.d * M.pxNaM; if (!teraz || !mus && Math.abs(m / skala - 1) < .12) return; skala = m;
-    var s = metry(teraz.lat, teraz.lon), A = v.a * Math.PI / 180, sp = Math.max(.35, Math.sin(v.p * Math.PI / 180)), W = [[0, 0, 62, 40]], wybr = M.wybrana;
-    M.oferty.slice().sort(function(a, b){ return (b.id === wybr) - (a.id === wybr) || Math.hypot(a.x - s[0], a.y - s[1]) - Math.hypot(b.x - s[0], b.y - s[1]); }).forEach(function(o){
-      var x = o.x - s[0], y = o.y - s[1], u = (x * Math.cos(A) - y * Math.sin(A)) / m, w = (x * Math.sin(A) + y * Math.cos(A)) * sp / m, cicha = o.id !== wybr && W.some(function(q){ return Math.abs(q[0] - u) < q[2] && Math.abs(q[1] - w) < q[3]; });
-      if (!cicha) W.push([u, w, 104, 58]); o.el.classList.toggle("cicha", cicha); o.el.tabIndex = cicha ? -1 : 0; o.sz = cicha ? .1 : 0; }); M.brudne = true; M.obudz();
+  /* kwoty nigdy na sobie ani na adresie: wybieramy tak, żeby zmieściło się ich jak najwięcej; przy brzegu kwota się odsuwa, a jej strzałka zostaje nad budynkiem */
+  function wybierzCeny(){
+    var s = rzut(srodek[0], srodek[1], M.wysD(srodek[0], srodek[1])), pol = M.znak.el.querySelector("b").offsetWidth / 2 + 5, W = [[s[0] - pol, s[1] - 82, s[0] + pol, s[1] - 42], [s[0] - 17, s[1] - 42, s[0] + 17, s[1] + 3]];
+    var zle = function(a, b){ return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; };
+    var L = M.oferty.map(function(o){ var p = dach(o), w = o.cena.offsetWidth, h = o.cena.offsetHeight; o.w = w; o.cena.classList.add("cicha"); var x = bok(o, p[0]); return { o: o, b: [x - w / 2 - 3, p[1] - h - 12, x + w / 2 + 3, p[1] - 3] }; }).filter(function(q){ return !W.some(function(w){ return zle(q.b, w); }); });
+    while (L.length){ L.forEach(function(q){ q.n = L.filter(function(z){ return zle(q.b, z.b); }).length; }); L.sort(function(a, b){ return a.n - b.n || a.o.odl - b.o.odl; }); var t = L[0]; t.o.cena.classList.remove("cicha"); L = L.filter(function(q){ return !zle(q.b, t.b); }); }
   }
-  function punkt(x, y){ var n = null, d = 45; M.oferty.forEach(function(o){ var q = Math.hypot(o.x - x, o.y - y); if (q < d){ d = q; n = o; } }); M.wybierz(n && n.id, false); }
-  function ustawMape(pierwszy){
-    var s = metry(teraz.lat, teraz.lon), K = []; for (var i = 0; i < 72; i++){ var a = i * Math.PI / 36; K.push(s[0] + Math.cos(a) * teraz.promien, s[1] + Math.sin(a) * teraz.promien); }
-    M.wybrana = null; wybrane(null); M.ustawOferty(teraz.transakcje.map(function(t, i){ var q = metry(t.lat, t.lon), c = Math.round(t.m2 * t.cena_m2 / 1000); return { id: i, x: q[0], y: q[1], etykieta: fmt(C.cena_na_mapie, { x: kwota(c) }), opis: fmt(C.szczegoly, { m2: ulamek(t.m2), cena: kwota(c * 1000), zlm2: kwota(t.cena_m2) }) }; }));
-    M.ustawZnak(s[0], s[1]); M.reczne = false; var W = widok();
-    if (RM){ M.v = W; M.c = Object.assign({}, W); M.auto = false; M.granica(K); przerzedz(true); return; }
-    if (pierwszy){ M.v = { x: W.x - 500, y: W.y + 900, d: W.d * 3.2, a: W.a - 46, p: 30 }; M.c = Object.assign({}, M.v); M.auto = false; } else M.lec(W, 2.4); przerzedz(true);
-    if (!pierwszy) M.granica(K); return function(){ M.granica(K); M.lec(widok(), 4.4); };
+  function dach(o){ return rzut(o.x, o.y, M.wysD(o.x, o.y) + o.szczyt + 2); }
+  function bok(o, x){ var z = M.w < 700 ? 4 : 8; return Math.max(o.w / 2 + z, Math.min(M.w - o.w / 2 - z, x)); }
+  function ustawCeny(){ M.oferty.forEach(function(o){ if (!o.cena) return; var p = dach(o), x = bok(o, p[0]), f = gra && gra.koniec ? 0 : 1; if (!f) x = Math.round(x - o.w / 2) + o.w / 2; o.cena.style.transform = "translate(" + x.toFixed(1) + "px," + p[1].toFixed(f) + "px) translate(-50%,-100%)"; o.cena.style.setProperty("--ost", Math.max(-o.w / 2 + 12, Math.min(o.w / 2 - 12, p[0] - x)).toFixed(1) + "px"); o.cena.style.zIndex = Math.round(p[1]) + 10; }); }
+  /* budynek wyrasta z ziemi: 0 = nie ma go, 1 = stoi */
+  function wyrost(o, k){ if (!o.bryla || o.wlasna) return; var s = Math.max(.0001, k); o.bryla.scale.y = .1 * s; o.bryla.position.y = (o.grunt || 0) * (1 - s); }
+  function swiatlo(k){ var e = elipsa(Math.max(k, .0001)), S = pole.style; S.setProperty("--cx", e.cx.toFixed(1) + "px"); S.setProperty("--cy", e.cy.toFixed(1) + "px"); S.setProperty("--rx", e.rx.toFixed(1) + "px"); S.setProperty("--ry", e.ry.toFixed(1) + "px"); S.setProperty("--krag", Math.min(1, k * 4).toFixed(2)); }
+  function klatka(){
+    if (!teraz || !KON) return; ustawCeny();
+    if (!gra){ swiatlo(0); return; } if (gra.koniec){ swiatlo(1); return; }
+    var t = performance.now() - gra.t0, q = Math.min(1, t / CZAS), k = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, stoi = true; swiatlo(k);
+    M.oferty.forEach(function(o){ if (o.od == null && k * teraz.promien >= o.odl) o.od = t; var w = o.od == null ? 0 : Math.min(1, (t - o.od) / 750), s = 1 + 2.1 * Math.pow(w - 1, 3) + 1.1 * Math.pow(w - 1, 2); wyrost(o, w ? s : 0); if (w > .45) o.cena.classList.add("jest"); if (w < 1) stoi = false; });
+    if (q === 1 && stoi && !M.lot){ gra.koniec = true; M.o.ruch = false; ustawCeny(); } M.brudne = true; M.obudz();
   }
-  function mapa(w){
-    if (!pole || !D.mapa) return; teraz = w; if (M){ ustawMape(false); return; } if (rusza) return;
-    var rama = pole.parentNode, tr = trybMapy(rama); rusza = silnik(pole, { naRuch: function(){ if (M){ tr(M); przerzedz(); pole.style.setProperty("--opad", Math.round(.052 * Math.cos(M.c.p * Math.PI / 180) / M.pxNaM) + "px"); } }, naPunkt: punkt, naWybor: wybrane }).then(function(m){
-      M = m; var lot = ustawMape(true); omijaj(M, pole, [rama.querySelector(".mapa-ster")]); odslon(M, pole, 5, lot, true);
-      rama.addEventListener("click", function(e){ var b = e.target.closest("[data-ster]"); if (!b) return; if (b.dataset.ster === "start") M.wybierz(null, false); ster(M, b.dataset.ster, widok); });
-    }).catch(function(x){ pole.classList.add("bez-3d"); wyb.hidden = true; if (window.console) console.warn("mapa:", x); });
+  function start(){
+    if (silnikP) return silnikP; if (!pole || !D.mapa) return silnikP = Promise.resolve(null);
+    if (sek.hidden){ sek.hidden = false; sek.classList.add("czeka", "przed"); }
+    return silnikP = silnik(pole, { ruch: false, naRuch: function(){ if (M) klatka(); }, naPunkt: function(){} }).then(function(m){ M = m; M.auto = false; window.addEventListener("resize", function(){ setTimeout(function(){ if (!teraz) return; M.v = KON = dopasuj(); M.c = Object.assign({}, KON); wybierzCeny(); M.brudne = true; M.obudz(); }, 120); }); return M; }).catch(function(x){ sek.classList.add("bez-obrazu"); if (window.console) console.warn("okolica:", x); return null; });
+  }
+  /* wszystko stoi, zanim cokolwiek się pokaże */
+  function uloz(w, adres){
+    return start().then(function(){
+      if (!M) return; var nowe = teraz !== w; teraz = w; srodek = metry(w.lat, w.lon); gra = null; M.o.ruch = false; M.lot = null;
+      if (nowe){ [].forEach.call(pole.querySelectorAll(".ceny-cena"), function(e){ e.remove(); }); M.ustawOferty(w.transakcje.map(function(t, i){ var q = metry(t.lat, t.lon); return { id: i, x: q[0], y: q[1], etykieta: "" }; })); }
+      M.oferty.forEach(function(o, i){
+        o.odl = Math.hypot(o.x - srodek[0], o.y - srodek[1]); o.od = null;
+        if (nowe){ var t = w.transakcje[i], e = o.cena = el("div", "ceny-cena"), x = el("span", null, fmt(C.cena_na_mapie, { x: kwota(Math.round(t.m2 * t.cena_m2 / 1000)) })); x.appendChild(el("small", null, kwota(t.m2) + "\u00a0" + T.m2)); e.appendChild(x); e.setAttribute("aria-hidden", "true"); pole.appendChild(e); }
+        o.cena.classList.remove("jest");
+      });
+      pole.setAttribute("aria-label", fmt(C.mapa_aria, { adres: adres, promien: kwota(w.promien), ceny: w.transakcje.map(function(t){ return kwota(Math.round(t.m2 * t.cena_m2 / 1000) * 1000); }).join(", ") }));
+      M.v = { x: srodek[0], y: srodek[1], d: 1500, a: -24, p: 45 }; M.c = Object.assign({}, M.v); M.brudne = true; M.obudz();
+      var r = w.promien * 1.1, t0 = Date.now(), stoi = function(){ for (var x = Math.floor((srodek[0] - r) / 2000); x <= Math.floor((srodek[0] + r) / 2000); x++) for (var y = Math.floor((srodek[1] - r) / 2000); y <= Math.floor((srodek[1] + r) / 2000); y++){ var k = M.kafle.get(x + "_" + y); if (M.idx.has(x + "_" + y) && (!k || k.stan !== 2 || k.po < 1)) return false; } return M.w > 0; };
+      return new Promise(function(gotowe){ (function czekaj(){ if (!stoi() && Date.now() - t0 < 9000) return setTimeout(czekaj, 60); gotowe(); })(); });
+    });
+  }
+  function graj(adres){
+    if (!M || !teraz) return; M.ustawZnak(srodek[0], srodek[1]); M.znak.el.appendChild(el("b", null, adres)); KON = dopasuj(); wybierzCeny();
+    if (RM){ M.v = Object.assign({}, KON); gra = { koniec: true }; ustawCeny(); M.oferty.forEach(function(o){ o.cena.classList.add("jest"); wyrost(o, 1); }); M.brudne = true; M.obudz(); return; }
+    M.oferty.forEach(function(o){ wyrost(o, 0); }); M.o.ruch = true; M.v = Object.assign({}, KON, { a: KON.a - 26, p: Math.min(70, KON.p + 14), d: KON.d * 1.12 }); M.c = Object.assign({}, M.v); gra = { t0: performance.now() }; M.lec(KON, 3.6);
   }
   function pokaz(w, q){
-    var ok = w.stan === "ok", M2 = String(q.metraz).replace(".", JEZYK === "en" ? "." : ","); kon.hidden = true; CENY = q;
+    var ok = w.stan === "ok", moje = nr; kon.hidden = true; CENY = q; var adres = q.adres.replace(/^(ul\.|ulica)\s+/i, "");
     if (fc.hidden){ fc.hidden = false; var d = g("d-ceny"); d.classList.remove("show"); d.textContent = ""; }
-    g("ceny-przyklad").hidden = !w.przyklad; g("ceny-przyklad").textContent = w.przyklad ? C.przyklad : "";
-    g("ceny-dla").textContent = fmt(C.wynik_dla, { adres: q.adres, metraz: M2 }) + (ok && !w.dokladnie ? ". " + C.wynik_ulica : "");
-    sek.hidden = false; g("ceny-pelny").hidden = !ok; g("ceny-zakres").textContent = "";
-    if (ok){
-      var z = function(v){ return Math.round(v * q.metraz / 10000) * 10000; };
-      g("ceny-tytul").textContent = C.wynik_tytul; q.zakres = licz(g("ceny-zakres"), z(w.m2_od), z(w.m2_do)); fakty(w); mapa(w);
-    } else g("ceny-tytul").textContent = fmt(C[w.stan] || C.brak_danych, { promien: kwota(w.promien || 1500) });
-    sek.querySelector(".ceny-dol p").hidden = !ok; g("ceny-dalej").hidden = w.stan === "nie_znaleziono"; g("h-wynik").focus({ preventScroll: true });
-    sek.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+    return (ok ? uloz(w, adres) : Promise.resolve()).then(function(){
+      if (moje !== nr) return;
+      g("ceny-przyklad").hidden = !w.przyklad; g("ceny-przyklad").textContent = w.przyklad ? C.przyklad : ""; g("ceny-zakres").textContent = "";
+      g("ceny-dla").textContent = fmt(C.wynik_dla, { adres: q.adres, metraz: String(q.metraz).replace(".", JEZYK === "en" ? "." : ",") }) + (ok && !w.dokladnie ? ". " + C.wynik_ulica : "");
+      g("ceny-tytul").textContent = ok ? C.wynik_tytul : fmt(C[w.stan] || C.brak_danych, { promien: kwota(w.promien || 1500) });
+      g("ceny-dalej").hidden = w.stan === "nie_znaleziono"; sek.classList.toggle("sama", !ok); sek.classList.add("przed"); sek.classList.remove("czeka"); sek.hidden = false;
+      var z = function(v){ return Math.round(v * q.metraz / 10000) * 10000; }; if (ok){ q.zakres = zakres(z(w.m2_od), z(w.m2_do)); wpisz(g("ceny-zakres"), q.zakres); fakty(w); }
+      var wejdz = function(){ if (moje !== nr) return; sek.classList.remove("przed"); if (ok){ licz(g("ceny-zakres"), z(w.m2_od), z(w.m2_do)); graj(adres); } g("h-wynik").focus({ preventScroll: true }); };
+      zjedz(sek, wejdz);
+    });
   }
+  /* płynny zjazd do sceny; światło rusza dopiero, gdy strona stanie */
+  function zjedz(e, potem){
+    var y0 = scrollY, y1 = Math.min(y0 + e.getBoundingClientRect().top - nav.offsetHeight + 1, doc.scrollHeight - innerHeight); if (RM || Math.abs(y1 - y0) < 4){ window.scrollTo({ top: y1, behavior: "instant" }); potem(); return; }
+    var t0 = 0, stop = false, przerwij = function(){ stop = true; }; ["wheel", "touchstart"].forEach(function(n){ window.addEventListener(n, przerwij, { passive: true, once: true }); });
+    requestAnimationFrame(function krok(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1000), q = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; if (!stop) window.scrollTo({ top: y0 + (y1 - y0) * q, behavior: "instant" }); if (k < 1 && !stop) requestAnimationFrame(krok); else { ["wheel", "touchstart"].forEach(function(n){ window.removeEventListener(n, przerwij); }); potem(); } });
+  }
+  /* silnik wczytuje się w tle: gdy strona już stoi albo gdy ktoś zaczyna wpisywać adres */
+  function wczesniej(){ var p = start(); if (D.ceny.przyklad && !teraz) p.then(function(){ if (!teraz) uloz(D.ceny.przyklad, ""); }); }
+  f.addEventListener("focusin", wczesniej, { once: true }); window.addEventListener("load", function(){ setTimeout(wczesniej, 900); });
   f.addEventListener("submit", function(e){
-    e.preventDefault();
-    var m = E.metraz.value.trim().replace(/\s*m(2|²)?$/i, "").replace(",", "."), M = /^\d{1,3}(\.\d{1,2})?$/.test(m) ? +m : 0, okA = req(E.adres), okM = M >= 12 && M <= 250;
+    e.preventDefault(); var p = f.querySelector('[type="submit"]'); if (p.classList.contains("praca")) return;
+    var m = E.metraz.value.trim().replace(/\s*m(2|²)?$/i, "").replace(",", "."), M2 = /^\d{1,3}(\.\d{1,2})?$/.test(m) ? +m : 0, okA = req(E.adres), okM = M2 >= 12 && M2 <= 250;
     E.metraz.setAttribute("aria-invalid", String(!okM)); err.textContent = !okA ? C.blad_adres : !okM ? C.blad_metraz : "";
-    if (!okA || !okM){ (okA ? E.metraz : E.adres).focus(); return; }
-    var q = { adres: E.adres.value.trim(), miejscowosc: E.miejscowosc.value.trim() || E.miejscowosc.defaultValue, metraz: M }, moje = ++nr;
-    if (!D.ceny.adres){ pokaz(D.ceny.przyklad, q); return; }
-    var p = f.querySelector('[type="submit"]'), napis = p.dataset.napis || (p.dataset.napis = p.textContent); p.setAttribute("aria-busy", "true"); p.textContent = C.szukam;
-    fetch(D.ceny.adres, { method: "POST", mode: "cors", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .catch(function(){ return { stan: "brak_danych" }; })
-      .then(function(w){ if (moje !== nr) return; p.removeAttribute("aria-busy"); p.textContent = napis; pokaz(w, q); });
+    if (!okA || !okM){ (okA ? E.metraz : E.adres).focus(); return; } if (document.activeElement) document.activeElement.blur();
+    var q = { adres: E.adres.value.trim(), miejscowosc: E.miejscowosc.value.trim() || E.miejscowosc.defaultValue, metraz: M2 }, napis = p.textContent; nr++;
+    p.classList.add("praca"); p.setAttribute("aria-busy", "true"); p.textContent = C.szukam;
+    var dane = D.ceny.adres ? fetch(D.ceny.adres, { method: "POST", mode: "cors", credentials: "omit", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function(){ return { stan: "brak_danych" }; }) : Promise.resolve(D.ceny.przyklad);
+    Promise.all([dane, new Promise(function(r){ setTimeout(r, RM ? 0 : 650); })]).then(function(x){ return pokaz(x[0], q); }).catch(function(x){ if (window.console) console.error(x); return pokaz({ stan: "brak_danych" }, q); }).then(function(){ p.classList.remove("praca"); p.removeAttribute("aria-busy"); p.textContent = napis; });
   });
   g("ceny-dalej").addEventListener("click", function(){ kon.hidden = false; kon.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); (fc.hidden ? g("d-ceny") : fc.elements.imie).focus({ preventScroll: true }); });
   fc.addEventListener("submit", function(e){ e.preventDefault(); wyslij(fc, g("e-ceny-kontakt")); });
@@ -361,9 +394,9 @@ function silnik(pole, opcje){
   return import(inny(D.mapa.skrypt)).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: inny(D.mapa.pracownik), ruch: !RM, teksty: D.mapa.etykiety, styl: STYL && STYL[0] }, opcje)); window.__mapa = M; if (STYL) proby(pole, M); return M.gotowa; });
 }
 /* mapa gotowa, gdy najbliższe kwartały już stoją: obraz startowy znika, a nad miastem wstaje złota godzina */
-function odslon(M, pole, ile, potem, noc){
+function odslon(M, pole, ile, potem){
   var t0 = Date.now(); (function czekaj(){ var n = 0; M.kafle.forEach(function(k){ if (k.stan === 2) n++; }); if (n < ile && Date.now() - t0 < 9000) return setTimeout(czekaj, 120);
-    pole.classList.add("gotowa"); var wstan = function(){ setTimeout(function(){ if (!noc) M.zaswiec(); if (potem) potem(); }, 350); };
+    pole.classList.add("gotowa"); var wstan = function(){ setTimeout(function(){ M.zaswiec(); if (potem) potem(); }, 350); };
     if (!("IntersectionObserver" in window)) return wstan(); var ob = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })){ ob.disconnect(); wstan(); } }, { threshold: .3 }); ob.observe(pole); })();
 }
 function gdyBlisko(e, f){ if (!("IntersectionObserver" in window)) return f(); var ob = new IntersectionObserver(function(en){ if (en.some(function(x){ return x.isIntersecting; })){ ob.disconnect(); f(); } }, { rootMargin: "60% 0px" }); if (document.readyState === "complete") ob.observe(e); else window.addEventListener("load", function(){ ob.observe(e); }); }

@@ -1375,7 +1375,7 @@
       "wynik_dla": "{adres} · {metraz} m²",
       "zakres": "{od}–{do} zł",
       "wynik_ulica": "Tego numeru nie ma w transakcjach, więc liczymy od środka ulicy.",
-      "przyklad": "Przykład: kwoty są zmyślone, a mapa zawsze pokazuje okolicę ulicy Kobierzyńskiej.",
+      "przyklad": "Przykład: kwoty są zmyślone, a obraz zawsze pokazuje okolicę ulicy Kobierzyńskiej.",
       "brak_danych": "Ceny są chwilowo niedostępne. Mogą Państwo zostawić kontakt, a my je sprawdzimy i odpowiemy.",
       "nie_znaleziono": "Nie znaleźliśmy transakcji przy tej ulicy. Proszę sprawdzić pisownię albo wpisać sąsiednią ulicę.",
       "za_malo": "W promieniu {promien} m było za mało podobnych transakcji, żeby podać uczciwy przedział. Możemy sprawdzić to dokładniej.",
@@ -1385,8 +1385,6 @@
       "tak": "tak",
       "nie": "nie",
       "cena_na_mapie": "{x} tys. zł",
-      "szczegoly": "{m2} m², {cena} zł, {zlm2} zł za m²",
-      "sprzedane": "Sprzedane: {kiedy}",
       "fakty": {
         "transakcje": {
           "one": "transakcja",
@@ -1394,15 +1392,17 @@
           "many": "transakcji",
           "other": "transakcji"
         },
-        "okres": "{okres}",
+        "okres": "Okres {okres}",
         "promien": "{x} m",
-        "promien_opis": "wokół podanego adresu",
+        "promien_opis": "Promień od podanego adresu",
         "m2": "{od}–{do} zł",
-        "m2_opis": "za m² w połowie transakcji"
-      }
+        "m2_opis": "Cena za m², połowa transakcji"
+      },
+      "mapa_aria": "Okolica adresu {adres} w promieniu {promien} m. Ceny sprzedanych mieszkań: {ceny}."
     },
     "przycisk_kontakt": "Chcę dokładniejsze zestawienie",
-    "mapa_opis": "Każda kwota to jedno sprzedane mieszkanie. Po stuknięciu widać szczegóły.",
-    "zastrzezenie": "To zestawienie cen podobnych mieszkań, a nie wycena ani operat szacunkowy."
+    "mapa_opis": "Na złoto: budynki, w których sprzedano podobne mieszkania.",
+    "zastrzezenie": "To zestawienie cen podobnych mieszkań, a nie wycena ani operat szacunkowy.",
+    "mapa_zrodlo": "© autorzy OpenStreetMap"
   }
 }

@@ -230,7 +230,10 @@ Odpowiedź ma kształt pliku `przyklad.json`, bez pola `przyklad`:
 
 - `stan`: `ok`, `za_malo` (z `promien`), `nie_znaleziono`, `brak_danych`,
 - przy `ok`: `m2_od`, `m2_do`, `ile`, `promien`, `okres` (tekst), `dokladnie`, `lat` i `lon` adresu oraz `transakcje`:
-  lista `{lat, lon, m2, cena_m2, kiedy: "2026-05"}`. Punkt leży w budynku, mapa 3D podświetla cały budynek. Nigdy nie oddajemy numeru mieszkania ani stron umowy.
+  lista `{lat, lon, m2, cena_m2}`. Punkt leży w budynku, a na obrazie świeci cały budynek. Nigdy nie oddajemy numeru mieszkania ani stron umowy.
+
+Wynik to gotowy, animowany obraz okolicy, a nie druga mapa (decyzja autora z 2.01.2027): bez przesuwania, przybliżania i przycisków.
+Używa silnika mapy 3D, ale widać tylko krąg wokół adresu. Układa się za stroną i pokazuje dopiero wtedy, gdy wszystko stoi.
 
 Liczy to istniejące `apps/strona/rynek.py` (`ceny_obok`); trzeba tylko oddać listę transakcji. Potrzebny limit zapytań z jednego adresu IP.
 Na mapie najlepiej najwyżej 25 transakcji, po jednej na budynek; `ile` podaje wszystkie.
