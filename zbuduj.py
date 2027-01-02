@@ -458,7 +458,7 @@ def main():
                 bledy.append("ceny: strona jest publiczna, a ceny są zmyślone. Trzeba podać program.ceny albo wyłączyć podstrony.ceny")
             podstrona(
                 "strona/podstrony/ceny.html", c["adres_strony"] + "/", c["meta_tytul"], c["meta_opis"], [{"nazwa": c["menu"], "adres": ""}],
-                {"dane_js": dict(dane_js, ceny={"adres": na_zywo, "przyklad": przyklad_cen, "zgoda": c["zgoda_kontakt"], "teksty": c["js"]})},
+                {"dane_js": dict(dane_js, ceny={"adres": na_zywo, "przyklad": przyklad_cen, "zgoda": c["zgoda_kontakt"], "teksty": c["js"]}, mapa=dane_mapy)},
                 wielojezyczna=True, sciezki={x["kod"]: tresci[x["kod"]]["ceny"]["adres_strony"] + "/" for x in jezyki},
                 strona_plus={"przyklad": bool(przyklad_cen), "klasa": "strona-ceny"},
             )  # fmt: skip

@@ -1096,19 +1096,38 @@ html:not(.js) .dlg-zdjecia,html:not(.js) .of-wszystkie,html:not(.js) #of-udostep
 /* strona ma własny formularz: dolny pasek z drugim przyciskiem by go zasłaniał */
 .strona-ceny .mcta{display:none}
 .ceny .formcard .btn{width:100%}
-.ceny-wynik h2{max-width:none;outline:none}
-.ceny-wynik h2>span{display:block;font-family:var(--text);font-size:clamp(1rem,.5vw + .9rem,1.2rem);line-height:1.4;letter-spacing:0;color:#55534D;margin-bottom:10px}
-.ceny-wynik h2>b{display:block;font-weight:400;font-size:clamp(2.35rem,5.6vw + .7rem,6rem);line-height:1;letter-spacing:-.018em;font-variant-numeric:lining-nums}
-.ceny-wynik h2>b:empty{display:none}
-.ceny-przyklad{display:inline-block;max-width:none;margin:0 0 26px;padding:9px 14px;border:1px solid #8A6A2C;color:#5F4A1C!important;font-weight:500;font-size:.92rem;line-height:1.45}
-.ceny-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(40px,6vw,96px);align-items:start;margin-top:clamp(24px,3vw,40px)}
-.ceny-g p:first-child{color:var(--ink);font-size:clamp(1.05rem,.4vw + .95rem,1.22rem)}
-.ceny-g figure{margin:0}
-.ceny-pole{position:relative;height:118px;border-bottom:1px solid rgba(20,20,22,.35)}
-.ceny-pole u{position:absolute;top:0;bottom:0;background:#DFC78F}
-.ceny-pole i{position:absolute;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--ivory)}
-.ceny-os{display:flex;justify-content:space-between;gap:16px;padding-top:8px;font-size:.88rem;color:#55534D;font-variant-numeric:tabular-nums lining-nums}
-.ceny figcaption{margin-top:12px;font-size:.88rem;line-height:1.5;color:#55534D}
+.strona-ceny .pod-h{min-height:min(100svh,920px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.strona-ceny .pod-h>.wrap{width:100%}
+.ceny-tlo{position:absolute;inset:0;z-index:-1}
+.ceny-tlo img{width:100%;height:100%;object-fit:cover}
+.ceny-tlo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9),rgba(10,10,11,.62) 42%,rgba(10,10,11,.2) 75%),linear-gradient(rgba(10,10,11,.8),transparent 26%,transparent 70%,var(--onyx))}
+.strona-ceny .pod-h .formcard{background:rgba(14,13,12,.9);border-color:rgba(228,207,158,.28)}
+.strona-ceny .okr,.strona-ceny .okr a{color:var(--bone-2)}
+.ceny-wynik{background:#0B0A09;border-top:1px solid var(--line)}
+.ceny-kwota{padding-top:clamp(56px,6vw,104px);padding-bottom:clamp(28px,3vw,48px);text-align:center}
+.ceny-kwota h2{max-width:none;outline:none}
+.ceny-kwota h2>span{display:block;font-family:var(--text);font-size:clamp(1rem,.5vw + .9rem,1.25rem);line-height:1.4;letter-spacing:0;color:var(--bone-2);margin-bottom:14px}
+.ceny-kwota h2>b{display:block;font-weight:400;font-size:clamp(2.5rem,7.4vw + .55rem,9rem);line-height:.96;letter-spacing:-.025em;color:var(--gold-l);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.ceny-kwota h2>b:empty{display:none}
+.ceny-kwota p{max-width:none;margin:22px 0 0;color:var(--bone);font-size:clamp(1.05rem,.4vw + .95rem,1.25rem)}
+.ceny-kwota .ceny-przyklad{margin-top:10px;font-size:.88rem;line-height:1.45;color:var(--ash)}
+.ceny-mapa{position:relative}
+.ceny-mapa .mapa-pole{height:clamp(460px,76vh,900px);height:clamp(460px,76svh,900px)}
+.ceny-mapa::before,.ceny-mapa::after{content:"";position:absolute;left:0;right:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(#0B0A09,transparent)}
+.ceny-mapa::before{top:0}.ceny-mapa::after{bottom:0;transform:scaleY(-1)}
+/* kwota stoi tuż nad dachem swojego budynku */
+.ceny-mapa .m3-oferta{margin-top:var(--opad,0)}
+.ceny-mapa .m3-oferta.cicha{visibility:hidden}
+.ceny-mapa .m3-oferta span{font-size:.84rem;padding:9px 11px}
+.ceny-wybor{min-height:3.2em;margin-top:20px;text-align:center;color:var(--bone-2);font-size:1rem}
+.ceny-wybor b{display:block;font-weight:500;color:var(--gold-l);font-size:1.12rem;font-variant-numeric:lining-nums}
+.ceny-fakty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,3vw,44px);margin-bottom:0}
+.ceny-fakty>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:0 clamp(16px,2.4vw,40px);text-align:center}
+.ceny-fakty>div + div{border-left:1px solid var(--line)}
+.ceny-fakty dd{margin:0;font-family:var(--display);font-size:clamp(1.9rem,2.2vw + .9rem,3.3rem);line-height:1.05;color:var(--bone);font-variant-numeric:lining-nums}
+.ceny-fakty dt{margin-top:10px;color:var(--ash);font-size:.95rem;line-height:1.45}
+.ceny-dol{padding-top:clamp(32px,4vw,60px);padding-bottom:clamp(56px,6vw,104px);text-align:center}
+.ceny-dol p{max-width:none;margin:0 0 26px;color:var(--ash);font-size:.92rem}
 .ceny-zgoda{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;margin:0 0 18px;cursor:pointer;font-size:.92rem;line-height:1.5;color:var(--bone-2)}
 .ceny-zgoda input{width:24px;height:24px;margin:0;accent-color:var(--gold)}
 .ceny-zgoda small{display:block;margin-top:4px;font-size:.84rem;color:var(--ash)}
@@ -1116,4 +1135,5 @@ html:not(.js) .dlg-zdjecia,html:not(.js) .of-wszystkie,html:not(.js) #of-udostep
 .ceny-info h2{font-size:clamp(1.9rem,2vw + 1rem,2.9rem);margin-bottom:28px}
 .ceny-info dl{margin:0}.ceny-info dl>div{padding:18px 0;border-top:1px solid var(--line)}
 .ceny-info dt{font-weight:500;color:var(--bone);margin-bottom:4px}.ceny-info dd{margin:0;color:var(--bone-2);max-width:56ch}
-@media (max-width:900px){.ceny-g,.ceny-info{grid-template-columns:minmax(0,1fr)}.ceny-wynik .btn{width:100%}}
+@media (max-width:900px){.ceny-info{grid-template-columns:minmax(0,1fr)}.ceny-dol .btn{width:100%}}
+@media (max-width:760px){.ceny-tlo::after{background:linear-gradient(rgba(10,10,11,.78),rgba(10,10,11,.74) 45%,rgba(10,10,11,.5) 80%,var(--onyx))}.ceny-mapa .mapa-pole{height:min(70svh,640px)}.ceny-fakty{grid-template-columns:minmax(0,1fr)}.ceny-fakty>div{padding:20px 0}.ceny-fakty>div + div{border-left:0;border-top:1px solid var(--line)}}

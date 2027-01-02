@@ -1352,17 +1352,8 @@
       "wynik_tytul": "Similar flats nearby sold for",
       "wynik_dla": "{adres} · {metraz} m²",
       "zakres": "PLN {od}–{do}",
-      "wynik_m2": "Usually PLN {od}–{do} per m². Half of the transactions fall within this range.",
-      "wynik_podstawa": {
-        "one": "Based on {n} transaction from {okres}, within {promien} m of the address.",
-        "other": "Based on {n} transactions from {okres}, within {promien} m of the address."
-      },
       "wynik_ulica": "This building number does not appear in the transactions, so we measure from the middle of the street.",
-      "wykres": "One dot is one sale. The gold band covers the middle half of prices per m².",
-      "wykres_aria": "Prices of {n} sales: from PLN {min} to {max} per m², half of them between {od} and {do}.",
-      "zl_m2": "PLN {x}/m²",
-      "zastrzezenie": "This is a summary of prices of similar flats, not a valuation or a formal appraisal.",
-      "przyklad": "Example: the figures are made up. Real prices will appear once the agency’s software is connected.",
+      "przyklad": "Example: the amounts are made up and the map always shows the area of Kobierzyńska Street.",
       "brak_danych": "Prices are temporarily unavailable. You can leave your contact details and we will check them and reply.",
       "nie_znaleziono": "We found no transactions on this street. Please check the spelling or enter a neighbouring street.",
       "za_malo": "There were too few similar transactions within {promien} m to give a fair range. We can look into it more closely.",
@@ -1370,8 +1361,26 @@
       "pole_przedzial": "Range shown",
       "pole_zgoda": "Consent to information about services",
       "tak": "yes",
-      "nie": "no"
+      "nie": "no",
+      "cena_na_mapie": "PLN {x}k",
+      "szczegoly": "{m2} m², PLN {cena}, PLN {zlm2} per m²",
+      "sprzedane": "Sold: {kiedy}",
+      "fakty": {
+        "transakcje": {
+          "one": "transaction",
+          "few": "transactions",
+          "many": "transactions",
+          "other": "transactions"
+        },
+        "okres": "{okres}",
+        "promien": "{x} m",
+        "promien_opis": "around the address",
+        "m2": "PLN {od}–{do}",
+        "m2_opis": "per m² in half of the sales"
+      }
     },
-    "przycisk_kontakt": "I want a closer comparison"
+    "przycisk_kontakt": "I want a closer comparison",
+    "mapa_opis": "Each amount is one flat sold. Tap it to see the details.",
+    "zastrzezenie": "This is a summary of prices of similar flats, not a valuation or a formal appraisal."
   }
 }

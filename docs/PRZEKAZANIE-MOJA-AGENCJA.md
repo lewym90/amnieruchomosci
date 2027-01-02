@@ -229,9 +229,11 @@ Po ustawieniu `program.ceny` strona wysyła `POST` z JSON `{"adres": "…", "mie
 Odpowiedź ma kształt pliku `przyklad.json`, bez pola `przyklad`:
 
 - `stan`: `ok`, `za_malo` (z `promien`), `nie_znaleziono`, `brak_danych`,
-- przy `ok`: `m2_od`, `m2_do`, `ile`, `promien`, `okres` (tekst), `dokladnie`, `punkty` (ceny za m² użytych transakcji, bez adresów).
+- przy `ok`: `m2_od`, `m2_do`, `ile`, `promien`, `okres` (tekst), `dokladnie`, `lat` i `lon` adresu oraz `transakcje`:
+  lista `{lat, lon, m2, cena_m2, kiedy: "2026-05"}`. Punkt leży w budynku, mapa 3D podświetla cały budynek. Nigdy nie oddajemy numeru mieszkania ani stron umowy.
 
-Liczy to istniejące `apps/strona/rynek.py` (`ceny_obok`); trzeba tylko oddać `punkty` z listy transakcji. Potrzebny limit zapytań z jednego adresu IP.
+Liczy to istniejące `apps/strona/rynek.py` (`ceny_obok`); trzeba tylko oddać listę transakcji. Potrzebny limit zapytań z jednego adresu IP.
+Na mapie najlepiej najwyżej 25 transakcji, po jednej na budynek; `ile` podaje wszystkie.
 Prośba o kontakt idzie na zwykły adres zapytań z `cel: "ceny_okolicy"`, `zgoda_kontakt` (bool) i `zgoda_kontakt_tekst`; zgodę zapisuje `podmioty/zgody.py`.
 
 ---

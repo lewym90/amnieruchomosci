@@ -1374,17 +1374,8 @@
       "wynik_tytul": "Podobne mieszkania w okolicy sprzedały się za",
       "wynik_dla": "{adres} · {metraz} m²",
       "zakres": "{od}–{do} zł",
-      "wynik_m2": "Zwykle {od}–{do} zł za m². W tym przedziale mieści się połowa transakcji.",
-      "wynik_podstawa": {
-        "one": "Na podstawie {n} transakcji z okresu {okres}, w promieniu {promien} m od podanego adresu.",
-        "other": "Na podstawie {n} transakcji z okresu {okres}, w promieniu {promien} m od podanego adresu."
-      },
       "wynik_ulica": "Tego numeru nie ma w transakcjach, więc liczymy od środka ulicy.",
-      "wykres": "Jedna kropka to jedna sprzedaż. Złoty pas obejmuje środkową połowę cen za m².",
-      "wykres_aria": "Ceny {n} sprzedaży: od {min} do {max} zł za m², połowa między {od} a {do} zł.",
-      "zl_m2": "{x} zł/m²",
-      "zastrzezenie": "To zestawienie cen podobnych mieszkań, a nie wycena ani operat szacunkowy.",
-      "przyklad": "Przykład: liczby są zmyślone. Prawdziwe ceny pojawią się po podłączeniu programu biura.",
+      "przyklad": "Przykład: kwoty są zmyślone, a mapa zawsze pokazuje okolicę ulicy Kobierzyńskiej.",
       "brak_danych": "Ceny są chwilowo niedostępne. Mogą Państwo zostawić kontakt, a my je sprawdzimy i odpowiemy.",
       "nie_znaleziono": "Nie znaleźliśmy transakcji przy tej ulicy. Proszę sprawdzić pisownię albo wpisać sąsiednią ulicę.",
       "za_malo": "W promieniu {promien} m było za mało podobnych transakcji, żeby podać uczciwy przedział. Możemy sprawdzić to dokładniej.",
@@ -1392,8 +1383,26 @@
       "pole_przedzial": "Pokazany przedział",
       "pole_zgoda": "Zgoda na informacje o usługach",
       "tak": "tak",
-      "nie": "nie"
+      "nie": "nie",
+      "cena_na_mapie": "{x} tys. zł",
+      "szczegoly": "{m2} m², {cena} zł, {zlm2} zł za m²",
+      "sprzedane": "Sprzedane: {kiedy}",
+      "fakty": {
+        "transakcje": {
+          "one": "transakcja",
+          "few": "transakcje",
+          "many": "transakcji",
+          "other": "transakcji"
+        },
+        "okres": "{okres}",
+        "promien": "{x} m",
+        "promien_opis": "wokół podanego adresu",
+        "m2": "{od}–{do} zł",
+        "m2_opis": "za m² w połowie transakcji"
+      }
     },
-    "przycisk_kontakt": "Chcę dokładniejsze zestawienie"
+    "przycisk_kontakt": "Chcę dokładniejsze zestawienie",
+    "mapa_opis": "Każda kwota to jedno sprzedane mieszkanie. Po stuknięciu widać szczegóły.",
+    "zastrzezenie": "To zestawienie cen podobnych mieszkań, a nie wycena ani operat szacunkowy."
   }
 }
