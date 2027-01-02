@@ -457,15 +457,9 @@ footer{padding-bottom:0}
 .mapa-pole.m3-trzyma{cursor:grabbing}
 .m3-plotno{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s var(--ease)}
 .gotowa .m3-plotno,.gotowa.mapa-pole .m3-plotno{opacity:1}
-/* podgląd propozycji (?mapa=1…4): góra i dół mapy łagodnie przechodzą w onyks strony */
-html[data-mapa] .mapa-plakat{display:none}
-html[data-mapa] .mapa-pole::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--onyx),rgba(10,10,11,.62) 34px,rgba(10,10,11,.2) 84px,transparent 140px,transparent calc(100% - 84px),rgba(10,10,11,.45) calc(100% - 26px),var(--onyx))}
-html[data-mapa=kosc] .mapa-pole::after{background:none;box-shadow:inset 0 1px #C6A15B,inset 0 -1px #C6A15B}
-html[data-mapa=kosc] .m3-nazwa{color:#15120D;text-shadow:0 0 2px #FBF6EA,0 0 4px #FBF6EA,0 0 8px #FBF6EA,0 0 14px #FBF6EA,0 0 20px #FBF6EA}
-html[data-mapa] .mapa-podp{display:none}
-.mapa-proby{position:absolute;left:16px;bottom:16px;z-index:5;display:grid;grid-template-columns:repeat(2,76px);background:rgba(11,10,9,.92);box-shadow:inset 0 0 0 1px rgba(217,180,110,.55)}
-.mapa-proby button{height:46px;border:0;background:none;color:#FFF6E4;font:600 1rem/1 var(--text);cursor:pointer}.mapa-proby button[aria-pressed=true]{background:#C6A15B;color:#0B0A09}
-.mapa-proby span{order:-1;grid-column:1/-1;padding:10px 12px 9px;font-size:.88rem;line-height:1.2;color:#FFF6E4;border-bottom:1px solid rgba(217,180,110,.35);text-align:center}
+/* mapa wyrasta z tła strony: góra i dół łagodnie przechodzą w onyks */
+.mapa-pole::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--onyx),rgba(10,10,11,.62) 34px,rgba(10,10,11,.2) 84px,transparent 140px,transparent calc(100% - 84px),rgba(10,10,11,.45) calc(100% - 26px),var(--onyx))}
+.m3-etykiety{transition:opacity .9s var(--ease)}.wstep .m3-etykiety{opacity:0;pointer-events:none}.wstep .m3-oferta{pointer-events:none}
 /* obraz startowy to nocne miasto: po nim nad mapą wstaje złota godzina */
 .mapa-plakat{pointer-events:none;transition:opacity 1.2s linear .25s}
 .mapa-plakat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -631,7 +625,7 @@ body.mapa-pelna{overflow:hidden}
   .mapa-miejsca-g{grid-template-columns:1fr;padding-right:36px}.mapa-grupy{grid-template-columns:1fr;gap:24px}.mapa-g:nth-child(1){grid-column:auto}.mapa-g ul{columns:2;column-gap:18px}.mapa-g button{min-height:44px;padding:6px 0;width:100%}
   .mapa-podp{white-space:normal;width:78%;text-align:center}
   .tez ul{grid-template-columns:1fr;gap:22px}
-  .m3-nazwa{font-size:1.02rem}
+  .m3-nazwa{font-size:1.02rem}.m3-oferta span{font-size:.82rem;padding:9px 11px}
 }
 @media (max-height:500px) and (orientation:landscape){.mapa-rama:not(.pelna) .mapa-pole{height:calc(100svh - 84px)}.mapa-rama.pelna .slot-foto{min-height:96px}.mapa-ster{top:10px;right:10px;grid-auto-flow:column}.mapa-ster button + button{border-top:0;border-left:1px solid rgba(237,220,186,.14)}.mapa-rama.pelna .mapa-pasek button{min-height:50px}}
 @media (prefers-reduced-motion:reduce){.mapa-opis,.mapa-miejsca.wid,.slot-w.wjazd,.slot-foto img,.m3-znak::before{animation:none}.m3-plotno,.mapa-plakat,.mapa-slot,.mapa-karta{transition:none}}

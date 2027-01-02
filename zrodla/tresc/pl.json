@@ -436,7 +436,7 @@
     "zobacz_oferte": "Zobacz ofertę",
     "blad": "Mapa trójwymiarowa nie działa w tej przeglądarce. Opisy pod przyciskami są dostępne.",
     "zrodla_przycisk": "Źródła danych",
-    "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone.",
+    "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution), zieleń i pokrycie terenu: zawiera zmodyfikowane dane Copernicus Sentinel z lat 2025–2026. Kształty budynków są uproszczone, a dachy, okna i nocne oświetlenie nie odtwarzają stanu faktycznego.",
     "etykiety": {
       "grupa_2": "oferty",
       "grupa_5": "ofert",

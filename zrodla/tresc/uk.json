@@ -436,7 +436,7 @@
     "zobacz_oferte": "Переглянути пропозицію",
     "blad": "Тривимірна мапа не працює в цьому браузері. Описи під кнопками доступні.",
     "zrodla_przycisk": "Джерела даних",
-    "zrodla": "Будівлі й дороги: [© автори OpenStreetMap](https://www.openstreetmap.org/copyright), висоти будівель: Головне управління геодезії та картографії Польщі (BDOT10k) через [EUBUCCO](https://eubucco.com), рельєф: [Mapterhorn](https://mapterhorn.com/attribution). Форми будівель спрощено.",
+    "zrodla": "Будівлі й дороги: [© автори OpenStreetMap](https://www.openstreetmap.org/copyright), висоти будівель: Головне управління геодезії та картографії Польщі (BDOT10k) через [EUBUCCO](https://eubucco.com), рельєф: [Mapterhorn](https://mapterhorn.com/attribution), зелень і покриття землі: містить змінені дані Copernicus Sentinel за 2025–2026 рр. Форми будівель спрощено, а дахи, вікна й нічне освітлення не відтворюють фактичного стану.",
     "etykiety": {
       "grupa_2": "пропозиції",
       "grupa_5": "пропозицій",

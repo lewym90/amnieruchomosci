@@ -244,24 +244,13 @@ function metry(lat, lon){
 }
 
 var STRZALKA = '<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27M20 4l9 8-9 8"/></svg>';
-/* podgląd propozycji wyglądu mapy: adres z ?mapa=1…4 włącza nowy silnik i przełącznik; bez tego strona działa jak dotąd */
-var PROBY = [["onyks", "Onyks i złoto"], ["zielony", "Zielony Kraków"], ["kosc", "Kość słoniowa"], ["wieczor", "Złoty wieczór"]], STYL = null;
-try { var qm = new URLSearchParams(location.search).get("mapa"); if (qm === "0") sessionStorage.removeItem("am-mapa"); else if (PROBY[+qm - 1]) sessionStorage.setItem("am-mapa", qm); STYL = PROBY[+sessionStorage.getItem("am-mapa") - 1] || null; } catch (x) {}
-if (STYL) document.documentElement.dataset.mapa = STYL[0];
-function proby(pole, M){
-  var b = document.createElement("div"), op = document.createElement("span"); b.className = "mapa-proby"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Wygląd mapy");
-  PROBY.forEach(function(q, i){ if (i === 1 || i === 2) return; var g = document.createElement("button"); g.type = "button"; g.textContent = i + 1; g.dataset.nr = i; g.setAttribute("aria-label", (i + 1) + ". " + q[1]); g.addEventListener("click", function(){ ustaw(i); }); b.appendChild(g); }); b.appendChild(op);
-  function ustaw(i){ STYL = PROBY[i]; try { sessionStorage.setItem("am-mapa", i + 1); } catch (x) {} document.documentElement.dataset.mapa = STYL[0]; M.ustawStyl(STYL[0]); op.textContent = STYL[1]; [].forEach.call(b.querySelectorAll("button"), function(g){ g.setAttribute("aria-pressed", String(+g.dataset.nr === i)); }); }
-  if (!document.getElementById("mapa")) return; pole.appendChild(b); ["pointerdown", "click", "touchstart", "wheel"].forEach(function(n){ b.addEventListener(n, function(e){ e.stopPropagation(); }, { passive: true }); }); ustaw(PROBY.indexOf(STYL));
-}
 function silnik(pole, opcje){
   var gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch (x) {}
   if (!gl || typeof DecompressionStream === "undefined") return Promise.reject(new Error("brak WebGL 2"));
   var z = gl.getExtension("WEBGL_lose_context"); if (z) z.loseContext();
-  var inny = function(a){ return STYL ? a.replace(/\/mapa\/(mapa|kafel)\.js/, "/mapa/p/$1.js") : a; };
-  return import(inny(D.mapa.skrypt)).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: inny(D.mapa.pracownik), ruch: !RM, teksty: D.mapa.etykiety, styl: STYL && STYL[0] }, opcje)); window.__mapa = M; if (STYL) proby(pole, M); return M.gotowa; });
+  return import(D.mapa.skrypt).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, teksty: D.mapa.etykiety }, opcje)); window.__mapa = M; return M.gotowa; });
 }
-/* mapa gotowa, gdy najbliższe kwartały już stoją: obraz startowy znika, a nad miastem wstaje złota godzina */
+/* mapa gotowa, gdy najbliższe kwartały już stoją: obraz startowy znika, a miasto zapala światła */
 function odslon(M, pole, ile, potem){
   var t0 = Date.now(); (function czekaj(){ var n = 0; M.kafle.forEach(function(k){ if (k.stan === 2) n++; }); if (n < ile && Date.now() - t0 < 9000) return setTimeout(czekaj, 120);
     pole.classList.add("gotowa"); var wstan = function(){ setTimeout(function(){ M.zaswiec(); if (potem) potem(); }, 350); };
@@ -394,14 +383,21 @@ var MAPA = { metry: metry };
     var e = slot.el("punkt"), dl = e.querySelector("dl"), st = e.querySelector(".stan"), nr = ++nrP; if (M.wybrana) M.wybierz(null); dl.textContent = ""; st.textContent = D.mapa.punkt.wczytuje; M.reczne = true; M.ustawZnak(x, y);
     M.sprawdz(x, y).then(function(w){ if (nr !== nrP) return; st.textContent = w.obszar ? "" : D.mapa.punkt.poza_obszarem; if (w.obszar) wpiszWiersze(dl, w); slot.ustaw("punkt"); wMiejscu(); });
   }
+  /* otwarcie (raz na wizytę): nisko nad Wisłą z widokiem na Wawel, miasto zapala światła od Rynku, kamera wznosi się do ofert; dotknięcie przerywa */
+  var wstep = false, NISKO = function(){ return tel.matches ? { x: -185, y: -1010, d: 860, a: -12, p: 11 } : { x: -215, y: -1010, d: 840, a: -12, p: 10.5 }; };
+  function widzial(){ try { if (sessionStorage.getItem("am-wstep")) return true; sessionStorage.setItem("am-wstep", "1"); } catch (x) {} return false; }
   /* jedna podpowiedź, gdy mapa jest na ekranie: jak nią ruszać */
   function zacheta(){ if (M.reczne) return; if (palec) podpowiedz(podp.dataset.palec); else pole.addEventListener("mouseenter", function(){ if (!M.reczne) podpowiedz(podp.dataset.mysz); }, { once: true }); }
   gdyBlisko(rama, function(){
     var tr = trybMapy(rama);
     silnik(pole, { naWybor: wybrana, naPunkt: punkt, naCiag: function(){ podp.classList.remove("wid"); }, naRuch: function(){ if (M) tr(M); } }).then(function(m){
-      M = m; M.v = START(); M.c = START(); M.lec(START()); M.auto = !RM; kadr(); window.addEventListener("resize", kadr); if (oferty.length) M.ustawOferty(naMape(oferty)); if (stan){ var s = stan; stan = ""; warstwa(s); }
+      M = m; wstep = !RM && !stan && !poStarcie && !M.reczne && !widzial(); if (wstep){ M.v = NISKO(); M.c = NISKO(); M.auto = false; rama.classList.add("wstep"); } else { M.v = START(); M.c = START(); M.lec(START()); M.auto = !RM; } kadr(); window.addEventListener("resize", kadr); if (oferty.length) M.ustawOferty(naMape(oferty)); if (stan){ var s = stan; stan = ""; warstwa(s); }
       fetch(D.mapa.dane + "miejsca.json").then(function(r){ return r.json(); }).then(function(L){ M.ustawMiejsca(L); }); if (poStarcie) poStarcie();
-      odslon(M, rama, tel.matches ? 5 : 8, function(){ setTimeout(zacheta, RM ? 300 : 2600); });
+      odslon(M, rama, tel.matches ? 5 : 8, function(){
+        if (!wstep) return setTimeout(zacheta, RM ? 300 : 2600);
+        var ruszyl = false; setTimeout(function(){ ruszyl = true; if (!M.reczne) M.lec(START(), 7); }, 1500);
+        var cz = setInterval(function(){ if (!M.reczne && (!ruszyl || M.lot && M.lot.t < .86)) return; rama.classList.remove("wstep"); if (M.lot && !M.reczne) return; clearInterval(cz); if (!M.reczne) M.auto = true; setTimeout(zacheta, 1600); }, 120);
+      });
     }).catch(function(x){ rama.classList.add("bez-3d"); if (window.console) console.warn("mapa:", x); });
   });
 })();

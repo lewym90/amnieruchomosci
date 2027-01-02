@@ -24,16 +24,23 @@ Pojedyncze pozycje w `uklad` mogą mieć `"gdy_mapa": true` (tylko z mapą) albo
 - Włączenie warstwy nie zabiera z wybranego miejsca. Gdy w kadrze nic z niej nie ma, mapa tylko się oddala do najbliższej strefy.
 - Nic nie może leżeć nad mapą i zabierać dotknięć: obraz startowy `.mapa-plakat` ma `pointer-events: none`.
 
-## Złota godzina (2.01.2027)
+## Złoty wieczór (2.01.2027)
 
-Decyzja autora: zwykła złota godzina w naturalnych kolorach, bez przebarwiania na czerń i złoto, oraz jeden duży przycisk pod mapą. Na mapie są tylko
+Decyzja autora: wersja 4 „Złoty wieczór”, czyli Kraków po zmierzchu w czerni i złocie, oraz jeden duży przycisk pod mapą. Na mapie są tylko
 ceny, nazwy miejsc i małe przyciski. Napis stoi nad nią, a przyciski warstw, opisy i wybrana oferta pod nią.
 
-- Słońce: 252°, 13° nad horyzontem (`SLONCE` w `mapa.js`), siła i kolor w `swiatla()`. Domy, ziemia, zieleń i woda mają naturalne kolory zapisane przy swoich shaderach. Złote są tylko budynki z ofertami (`uOf`).
-- Przy pierwszym pokazaniu miasto budzi się z nocy (`zaswiec()`, 3,4 s). Obraz startowy jest przyciemniony w CSS, żeby przejście było płynne.
-- Włączona warstwa gasi miasto do szarości (`uPrzyg`), wybrana oferta gasi otoczenie (`uSnop`) i dostaje złoty krąg na ziemi.
-- Cienie i zaciemnienie podwórek to dwie mapy głębi liczone tylko wtedy, gdy kamera wyjedzie poza ich zasięg albo dojdą budynki (`cienie()`),
-  na telefonie 2048 px, na komputerze 4096 px. Gdy klatki trwają ponad 27 ms, `jakosc()` najpierw zmniejsza liczbę próbek światła, potem rozdzielczość, na końcu wyłącza cienie.
+- **Wygląd w jednym miejscu**: `zrodla/mapa/style.js`. Na stronie jest `wieczor`. W zapasie zostaje dzienny `onyks` (opcja `styl` silnika).
+- **Otwarcie** (raz na wizytę): nisko nad Wisłą z widokiem na Wawel, światła zapalają się falą od Rynku (`zaswiec()`, `uWl`), potem kamera wznosi się do ofert
+  (`NISKO`, `wstep` w `strona.js`). Dotknięcie mapy przerywa przelot. Przy `prefers-reduced-motion` mapa od razu pokazuje oferty.
+- **Latarnie** stoją wzdłuż ulic i alejek z OpenStreetMap w stałych odstępach (`ulice()` w `kafel.js`). Najpierw rysują plamy światła na mapie z góry (`uLampy`, razem z `cienie()`),
+  a z niej biorą światło ziemia, fasady i drzewa.
+- **Budynki** mają rodzaj (0 dom, 1 kamienica, 2 blok, 3 biurowiec, 4 garaż, 5 hala, 6 kościół, 7 zabytek), od którego zależą okna, sklepy na parterze i podświetlenie.
+- **Dachy** są policzone z obrysów (CGAL, `dane-skrypty/dachy.py`, `dach.cpp`, `licz.py`, `zapisz.py` → `dane/x_i_j.bin`): ściany przy sąsiedzie pionowe, połacie od ulicy i podwórka.
+  To przybliżenie, nie pomiar. Mówi o tym podpis pod mapą.
+- **Ziemia i drzewa**: zdjęcia satelitarne Copernicus Sentinel-2 z lat 2025–2026 (`zloz.py`, `kafle_z.py` → `dane/z_i_j.webp`, `ziemia.webp`; drzewa w mieście `drzewa.py` → `dane/d_i_j.bin`).
+- **Obraz końcowy** (`obraz()`): kadr z wygładzonymi krawędziami, poświata i odbicia świateł w wodzie. Kanał alfa kadru oznacza, gdzie jest woda.
+- **Płynność**: dalekie kafle wczytują się lżejsze (`lekki`) i są podmieniane z bliska. Gdy klatki trwają za długo, `jakosc()` zmniejsza liczbę próbek, potem rozdzielczość w ruchu. W spoczynku obraz jest zawsze ostry.
+- Włączona warstwa gasi miasto do szarości (`uPrzyg`), wybrana oferta przygasza otoczenie (`uSnop`) i dostaje złoty krąg na ziemi. Z daleka sąsiednie ceny łączą się w plakietkę „5 ofert”.
 - `obejmij()` dobiera widok startowy tak, żeby zmieściły się w nim wszystkie oferty ze swoimi cenami.
 - Ten sam silnik działa na stronie głównej, na stronie „Oferty” i na stronie każdej oferty (`strona.js`, `silnik()`).
 
@@ -45,7 +52,8 @@ ceny, nazwy miejsc i małe przyciski. Napis stoi nad nią, a przyciski warstw, o
 | Układ sekcji | `zrodla/szablony/strona/sekcje/mapa.html` |
 | Wygląd przycisków, kart i nazw | `strona.css`, część „mapa 3D” |
 | Widoki startowe i widoki warstw | `strona.js`, `widokOfert`, `WIDOK`, `WIDOK_TEL` |
-| Światło, kolory miasta i warstw | `zrodla/mapa/mapa.js`, shadery na górze pliku |
+| Światło i kolory miasta | `zrodla/mapa/style.js` |
+| Kolory warstw, wygląd fasad, ulic i drzew | `zrodla/mapa/mapa.js`, shadery na górze pliku |
 | Obraz widoczny przed wczytaniem | `zrodla/statyczne/strona/mapa/plakat*.webp` |
 
 Po zmianie w `zrodla/mapa/*.js`: `cd zrodla/mapa && npm install && npm run build`, potem `python zbuduj.py`.
@@ -78,6 +86,8 @@ Strony przykładów mają na stałe `noindex`, także po włączeniu strony w Go
 | Budynki, drogi, woda, zieleń, granice | OpenStreetMap (ODbL, wymagany podpis © autorzy OpenStreetMap) | grudzień 2026 |
 | Wysokości budynków | GUGiK BDOT10k przez EUBUCCO (ODbL) | EUBUCCO 0.2 |
 | Rzeźba terenu | Mapterhorn (numeryczny model terenu GUGiK) | 2026 |
+| Zieleń, pokrycie terenu, drzewa w mieście | Copernicus Sentinel-2, mediana pięciu bezchmurnych dni (wymagany podpis) | 2025–2026 |
+| Alejki w parkach, rodzaje budynków | OpenStreetMap przez Overture Maps | grudzień 2026 |
 | Powódź: 1%, 0,2%, zniszczenie wału | Wody Polskie, mapy zagrożenia powodziowego (WFS) | wersja 7.09.2022 |
 | Rejestr zabytków, zasięg kopalni soli w Wieliczce (wpis A-580) | Narodowy Instytut Dziedzictwa | pobrano w grudniu 2026 |
 | Osuwiska (12 156) i tereny zagrożone ruchami ziemi (13 346) | Państwowy Instytut Geologiczny, SOPO, usługa pobierania INSPIRE (WFS) | pobrano 1.01.2027 |

@@ -436,7 +436,7 @@
     "zobacz_oferte": "See the listing",
     "blad": "The three-dimensional map does not work in this browser. The descriptions under the buttons are still available.",
     "zrodla_przycisk": "Data sources",
-    "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution). Building shapes are simplified.",
+    "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution), greenery and land cover: contains modified Copernicus Sentinel data 2025–2026. Building shapes are simplified, and the roofs, windows and night lighting do not show the actual state.",
     "etykiety": {
       "grupa_2": "listings",
       "grupa_5": "listings",
