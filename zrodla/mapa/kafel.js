@@ -35,8 +35,8 @@ function budynki(D, nb, punkty) {
   const P = new Bufor(Int16Array, nb * 60), A = new Bufor(Uint8Array, nb * 60), I = new Bufor(Uint32Array, nb * 80), K = new Bufor(Uint32Array, nb * 40);
   const start = new Uint32Array(nb + 1), startK = new Uint32Array(nb + 1), info = new Int16Array(nb * 4), obj = new Float32Array(nb);
   let p = 0, maxY = -1e9, minY = 1e9;
-  let zabytek = 0;
-  const v = (x, y, z, w, los, wys) => { P.push4(x, z, -y, 0); A.push4(w, los, wys, zabytek); return P.n / 4 - 1; };
+  let zabytek = 0, srodek = 0;
+  const v = (x, y, z, w, los, wys) => { P.push4(x, z, -y, srodek); A.push4(w, los, wys, zabytek); return P.n / 4 - 1; };
   for (let b = 0; b < nb; b++) {
     const f = D[p++], typ = f & 15, zr = (f >> 4) & 3, zab = f & 64 ? 255 : 0, nr = D[p++], g = D[p++], h = D[p++], mh = D[p++]; let rh = D[p++];
     const R = [];
@@ -45,7 +45,7 @@ function budynki(D, nb, punkty) {
     const e = R[0]; if (!e) continue;
     if (punkty) for (const q of punkty) { const d = wielokat(e, q[1], q[2]) ? 0 : odleglosc(e, q[1], q[2]); if (d <= 120 && (!trafienia[q[0]] || d < trafienia[q[0]].d || (d === 0 && h > trafienia[q[0]].h))) trafienia[q[0]] = { d, b, h, g, obrys: e }; }
     const los = (Math.abs(e[0] * 73 + e[1] * 151) % 255), wys = Math.min(255, h / 4), ar = Math.abs(pole2(e)) / 200; obj[b] = ar * h / 10;
-    let x0 = 0, y0 = 0; for (let i = 0; i < e.length; i += 2) { x0 += e[i]; y0 += e[i + 1]; } const nE = e.length / 2; x0 /= nE; y0 /= nE;
+    let x0 = 0, y0 = 0; for (let i = 0; i < e.length; i += 2) { x0 += e[i]; y0 += e[i + 1]; } const nE = e.length / 2; x0 /= nE; y0 /= nE; { const q = t => Math.max(0, Math.min(255, Math.round((t + H) / (2 * H) * 255))); srodek = q(x0) + q(y0) * 256 - 32768; } // środek budynku: jeden kolor dachu na cały budynek
     info[b * 4] = h; info[b * 4 + 1] = g; info[b * 4 + 2] = zr; info[b * 4 + 3] = mh;
     let ksz = typ; if (R.length > 1) ksz = 0; if ((ksz === 1 || ksz === 2) && nE !== 4) ksz = 0;
     const bok = Math.sqrt(ar) * 10;
@@ -148,12 +148,13 @@ function plamy(D, n, T, drz) {
   return O.map(o => ({ P: o.P.koniec(), I: o.I.koniec() }));
 }
 self.onmessage = async ev => {
-  const { url, id, punkty, pole } = ev.data;
+  const { url, id, punkty, pole, drz: urlD } = ev.data;
   if (pole) return polewarstwy(ev.data);
   try {
-    const b = await czytaj(url), g = new Uint32Array(b, 0, 8), N = g[1]; let o = 32; const cz = l => { const a = new Int16Array(b, o, l); o += l * 2; return a; };
+    const [b, bd] = await Promise.all([czytaj(url), urlD ? czytaj(urlD).catch(() => null) : null]), g = new Uint32Array(b, 0, 8), N = g[1]; let o = 32; const cz = l => { const a = new Int16Array(b, o, l); o += l * 2; return a; };
     const dt = cz((N + 2) * (N + 2)), db = cz(g[3]), dd = cz(g[4]), dw = cz(g[5]);
-    const T = teren(dt, N), B = budynki(db, g[2], punkty), U = ulice(dd, g[6], T), drz = new Bufor(Float32Array, 4000), [W, Z] = plamy(dw, g[7], T, drz), Dr = drz.koniec();
+    const T = teren(dt, N), B = budynki(db, g[2], punkty), U = ulice(dd, g[6], T), drz = new Bufor(Float32Array, 4000), [W, Z] = plamy(dw, g[7], T, drz);
+    if (bd) { const q = new Int16Array(bd), n = q.length / 3; for (let i = 0; i < n; i++) { const x = q[i], y = q[n + i], l = Math.abs(x * 31 + y * 17) % 127; drz.push4(x, T.z(x, y), -y, Math.min(250, q[2 * n + i]) + l * 256); } } const Dr = drz.koniec();
     const h = new Int16Array(N * N); for (let i = 0; i < N * N; i++) h[i] = T.P[i * 4 + 1];
     const w = { id, T: { P: T.P, No: T.No, I: T.I, mn: T.mn, mx: T.mx }, siatka: { N, h }, B, U, W, Z, D: Dr };
     const tr = [T.P, T.No, T.I, B.P, B.A, B.I, B.K, B.start, B.startK, B.info, B.obj, U.P, U.A, U.I, W.P, W.I, Z.P, Z.I, Dr].map(a => a.buffer);

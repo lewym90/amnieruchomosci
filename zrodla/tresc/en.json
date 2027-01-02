@@ -438,6 +438,8 @@
     "zrodla_przycisk": "Data sources",
     "zrodla": "Buildings and roads: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), building heights: Head Office of Geodesy and Cartography (BDOT10k) via [EUBUCCO](https://eubucco.com), terrain: [Mapterhorn](https://mapterhorn.com/attribution). Building shapes are simplified.",
     "etykiety": {
+      "grupa_2": "listings",
+      "grupa_5": "listings",
       "lotnisko": "Kraków-Balice Airport",
       "wieliczka": "Wieliczka Salt Mine",
       "bochnia": "Bochnia Salt Mine"

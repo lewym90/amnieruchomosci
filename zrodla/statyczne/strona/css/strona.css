@@ -457,6 +457,10 @@ footer{padding-bottom:0}
 .mapa-pole.m3-trzyma{cursor:grabbing}
 .m3-plotno{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.1s var(--ease)}
 .gotowa .m3-plotno,.gotowa.mapa-pole .m3-plotno{opacity:1}
+/* mapa wyrasta z tła strony: góra i dół łagodnie przechodzą w onyks */
+.mapa-pole::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--onyx),rgba(10,10,11,.62) 34px,rgba(10,10,11,.2) 84px,transparent 140px,transparent calc(100% - 84px),rgba(10,10,11,.45) calc(100% - 26px),var(--onyx))}
+html[data-mapa=kosc] .mapa-pole::after{background:none;box-shadow:inset 0 1px #C6A15B,inset 0 -1px #C6A15B}
+html[data-mapa=kosc] .m3-nazwa{color:#15120D;text-shadow:0 0 2px #FBF6EA,0 0 4px #FBF6EA,0 0 8px #FBF6EA,0 0 14px #FBF6EA,0 0 20px #FBF6EA}
 /* obraz startowy to nocne miasto: po nim nad mapą wstaje złota godzina */
 .mapa-plakat{pointer-events:none;transition:opacity 1.2s linear .25s}
 .mapa-plakat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

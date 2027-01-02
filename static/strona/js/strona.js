@@ -244,11 +244,12 @@ function metry(lat, lon){
 }
 
 var STRZALKA = '<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27M20 4l9 8-9 8"/></svg>';
+var STYL = new URLSearchParams(location.search).get("mapa"); try { if (STYL) sessionStorage.setItem("am-mapa", STYL); else STYL = sessionStorage.getItem("am-mapa"); } catch (x) {} STYL = STYL || "zielony"; document.documentElement.dataset.mapa = STYL;
 function silnik(pole, opcje){
   var gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch (x) {}
   if (!gl || typeof DecompressionStream === "undefined") return Promise.reject(new Error("brak WebGL 2"));
   var z = gl.getExtension("WEBGL_lose_context"); if (z) z.loseContext();
-  return import(D.mapa.skrypt).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, teksty: D.mapa.etykiety }, opcje)); window.__mapa = M; return M.gotowa; });
+  return import(D.mapa.skrypt).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, teksty: D.mapa.etykiety, styl: STYL }, opcje)); window.__mapa = M; return M.gotowa; });
 }
 /* mapa gotowa, gdy najbliższe kwartały już stoją: obraz startowy znika, a nad miastem wstaje złota godzina */
 function odslon(M, pole, ile, potem){

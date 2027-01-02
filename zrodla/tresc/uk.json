@@ -438,6 +438,8 @@
     "zrodla_przycisk": "Джерела даних",
     "zrodla": "Будівлі й дороги: [© автори OpenStreetMap](https://www.openstreetmap.org/copyright), висоти будівель: Головне управління геодезії та картографії Польщі (BDOT10k) через [EUBUCCO](https://eubucco.com), рельєф: [Mapterhorn](https://mapterhorn.com/attribution). Форми будівель спрощено.",
     "etykiety": {
+      "grupa_2": "пропозиції",
+      "grupa_5": "пропозицій",
       "lotnisko": "Аеропорт Краків-Баліце",
       "wieliczka": "Соляна шахта Величка",
       "bochnia": "Соляна шахта Бохня"
