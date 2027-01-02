@@ -277,7 +277,7 @@ function daneCen(form){
     if (!gra){ swiatlo(0); return; } if (gra.koniec){ swiatlo(1); return; }
     var t = performance.now() - gra.t0, q = Math.min(1, t / CZAS), k = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, stoi = true; swiatlo(k);
     M.oferty.forEach(function(o){ if (o.od == null && k * teraz.promien >= o.odl) o.od = t; var w = o.od == null ? 0 : Math.min(1, (t - o.od) / 750), s = 1 + 2.1 * Math.pow(w - 1, 3) + 1.1 * Math.pow(w - 1, 2); wyrost(o, w ? s : 0); if (w > .45) o.cena.classList.add("jest"); if (w < 1) stoi = false; });
-    if (q === 1 && stoi && !M.lot){ gra.koniec = true; M.o.ruch = false; ustawCeny(); } M.brudne = true; M.obudz();
+    if (q === 1 && stoi && !M.lot){ gra.koniec = true; M.o.ruch = false; ustawCeny(); setTimeout(function(){ if (gra && gra.koniec) pole.classList.add("stoi"); }, 700); } M.brudne = true; M.obudz();
   }
   function start(){
     if (silnikP) return silnikP; if (!pole || !D.mapa) return silnikP = Promise.resolve(null);
@@ -287,7 +287,7 @@ function daneCen(form){
   /* wszystko stoi, zanim cokolwiek się pokaże */
   function uloz(w, adres){
     return start().then(function(){
-      if (!M) return; var nowe = teraz !== w; teraz = w; srodek = metry(w.lat, w.lon); gra = null; M.o.ruch = false; M.lot = null;
+      if (!M) return; var nowe = teraz !== w; teraz = w; srodek = metry(w.lat, w.lon); gra = null; pole.classList.remove("stoi"); M.o.ruch = false; M.lot = null;
       if (nowe){ [].forEach.call(pole.querySelectorAll(".ceny-cena"), function(e){ e.remove(); }); M.ustawOferty(w.transakcje.map(function(t, i){ var q = metry(t.lat, t.lon); return { id: i, x: q[0], y: q[1], etykieta: "" }; })); }
       M.oferty.forEach(function(o, i){
         o.odl = Math.hypot(o.x - srodek[0], o.y - srodek[1]); o.od = null;

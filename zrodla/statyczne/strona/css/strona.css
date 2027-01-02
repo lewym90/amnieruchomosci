@@ -1124,6 +1124,8 @@ html:not(.js) .dlg-zdjecia,html:not(.js) .of-wszystkie,html:not(.js) #of-udostep
 .ceny-pole .m3-oferta{display:none!important}
 .ceny-pole .m3-etykiety{z-index:900}
 .ceny-cena{position:absolute;left:0;top:0;padding-bottom:9px;will-change:transform}
+/* po animacji napisy rysują się na nowo, żeby były ostre */
+.stoi .ceny-cena{will-change:auto}.stoi .ceny-cena span{transition:none}
 .ceny-cena.cicha{visibility:hidden}
 .ceny-cena span{display:block;position:relative;padding:8px 11px 7px;background:#0B0A09;color:#FFF6E4;box-shadow:inset 0 0 0 1px #D9B46E,0 12px 26px -8px #000;text-align:center;white-space:nowrap;font-weight:600;font-size:.9rem;line-height:1;font-variant-numeric:lining-nums tabular-nums;opacity:0;transform:translateY(12px) scale(.9);transform-origin:50% 100%;transition:opacity .4s var(--ease),transform .6s var(--ease)}
 .ceny-cena span::after{content:"";position:absolute;left:calc(50% + var(--ost,0px));bottom:-5px;width:9px;height:9px;margin-left:-4.5px;background:inherit;border:solid #D9B46E;border-width:0 1px 1px 0;transform:rotate(45deg)}
