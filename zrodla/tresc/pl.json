@@ -438,6 +438,8 @@
     "zrodla_przycisk": "Źródła danych",
     "zrodla": "Budynki i drogi: [© autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), wysokości budynków: Główny Urząd Geodezji i Kartografii (BDOT10k) przez [EUBUCCO](https://eubucco.com), rzeźba terenu: [Mapterhorn](https://mapterhorn.com/attribution). Kształty budynków są uproszczone.",
     "etykiety": {
+      "grupa_2": "oferty",
+      "grupa_5": "ofert",
       "lotnisko": "Lotnisko Kraków-Balice",
       "wieliczka": "Kopalnia soli Wieliczka",
       "bochnia": "Kopalnia soli Bochnia"

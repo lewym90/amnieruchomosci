@@ -317,11 +317,22 @@ function metry(lat, lon){
 }
 
 var STRZALKA = '<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27M20 4l9 8-9 8"/></svg>';
+/* podgląd propozycji wyglądu mapy: adres z ?mapa=1…4 włącza nowy silnik i przełącznik; bez tego strona działa jak dotąd */
+var PROBY = [["onyks", "Onyks i złoto"], ["zielony", "Zielony Kraków"], ["kosc", "Kość słoniowa"], ["wieczor", "Złoty wieczór"]], STYL = null;
+try { var qm = new URLSearchParams(location.search).get("mapa"); if (qm === "0") sessionStorage.removeItem("am-mapa"); else if (PROBY[+qm - 1]) sessionStorage.setItem("am-mapa", qm); STYL = PROBY[+sessionStorage.getItem("am-mapa") - 1] || null; } catch (x) {}
+if (STYL) document.documentElement.dataset.mapa = STYL[0];
+function proby(pole, M){
+  var b = document.createElement("div"), op = document.createElement("span"); b.className = "mapa-proby"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Wygląd mapy");
+  PROBY.forEach(function(q, i){ var g = document.createElement("button"); g.type = "button"; g.textContent = i + 1; g.setAttribute("aria-label", (i + 1) + ". " + q[1]); g.addEventListener("click", function(){ ustaw(i); }); b.appendChild(g); }); b.appendChild(op);
+  function ustaw(i){ STYL = PROBY[i]; try { sessionStorage.setItem("am-mapa", i + 1); } catch (x) {} document.documentElement.dataset.mapa = STYL[0]; M.ustawStyl(STYL[0]); op.textContent = STYL[1]; [].forEach.call(b.querySelectorAll("button"), function(g, k){ g.setAttribute("aria-pressed", String(k === i)); }); }
+  if (!document.getElementById("mapa")) return; pole.appendChild(b); ["pointerdown", "click", "touchstart", "wheel"].forEach(function(n){ b.addEventListener(n, function(e){ e.stopPropagation(); }, { passive: true }); }); ustaw(PROBY.indexOf(STYL));
+}
 function silnik(pole, opcje){
   var gl = null; try { gl = document.createElement("canvas").getContext("webgl2"); } catch (x) {}
   if (!gl || typeof DecompressionStream === "undefined") return Promise.reject(new Error("brak WebGL 2"));
   var z = gl.getExtension("WEBGL_lose_context"); if (z) z.loseContext();
-  return import(D.mapa.skrypt).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: D.mapa.pracownik, ruch: !RM, teksty: D.mapa.etykiety }, opcje)); window.__mapa = M; return M.gotowa; });
+  var inny = function(a){ return STYL ? a.replace(/\/mapa\/(mapa|kafel)\.js/, "/mapa/p/$1.js") : a; };
+  return import(inny(D.mapa.skrypt)).then(function(m){ var M = new m.Mapa(pole, Object.assign({ dane: D.mapa.dane, pracownik: inny(D.mapa.pracownik), ruch: !RM, teksty: D.mapa.etykiety, styl: STYL && STYL[0] }, opcje)); window.__mapa = M; if (STYL) proby(pole, M); return M.gotowa; });
 }
 /* mapa gotowa, gdy najbliższe kwartały już stoją: obraz startowy znika, a nad miastem wstaje złota godzina */
 function odslon(M, pole, ile, potem){
